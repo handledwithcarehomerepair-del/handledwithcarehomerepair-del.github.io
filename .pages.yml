@@ -108,7 +108,6 @@ content:
                 - "Wallpaper removal"
                 - "Interior door hanging & adjusting"
                 - "Lock & door hardware replacement"
-                - "Weatherstripping"
                 - "Baseboard & trim install"
                 - "Cabinet hinge & drawer repair"
                 - "Cabinet installation"
@@ -138,12 +137,10 @@ content:
                 - "Built-in shelving & storage"
                 - "Window seats & reading nooks"
                 - "Custom closet & pantry builds"
-                - "Basement finishing"
                 - "Bathroom refresh (tile, paint, trim and accessories)"
                 - "Kitchen refresh (backsplash, cabinets, hardware and paint)"
                 - "Room makeovers (flooring, trim and paint)"
                 - "Rental unit refresh between tenants"
-                - "Demolition & tear-out"
 
   - name: reviews
     label: Reviews

@@ -26,7 +26,6 @@ groups:
   items:
   - Interior door hanging & adjusting
   - Lock & door hardware replacement
-  - Weatherstripping
   - Baseboard & trim install
   - Cabinet hinge & drawer repair
   - Cabinet installation
@@ -71,12 +70,10 @@ groups:
 - name: Small renovations
   description: When a room needs more than a quick fix. We'll walk through it together, plan the work, and you get a written quote before anything starts.
   items:
-  - Basement finishing
   - Bathroom refresh (tile, paint, trim and accessories)
   - Kitchen refresh (backsplash, cabinets, hardware and paint)
   - Room makeovers (flooring, trim and paint)
   - Rental unit refresh between tenants
-  - Demolition & tear-out
 who_i_help:
 - name: Homeowners
   description: 'The to-do list that keeps growing: repairs, painting and the projects you’ve been meaning to get to.'
