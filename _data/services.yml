@@ -31,7 +31,6 @@ groups:
   - Cabinet hinge & drawer repair
   - Cabinet installation
   - Squeaky floor & stair repair
-  - Feature wall (trim, wood slat or board and batten)
 - name: Flooring & tile
   description: New floors, tile repairs, backsplashes and tidy transitions.
   items:
@@ -62,6 +61,15 @@ groups:
   - Seasonal home check-ups
   - Rental turnover repairs
   - Junk removal & disposal
+- name: Feature walls & custom builds
+  description: One-of-a-kind projects that make a space your own, designed with you and built to fit.
+  items:
+  - Feature walls (trim, wood slat or board and batten)
+  - Hidden bookshelf doors
+  - Mudroom benches & cubbies
+  - Built-in shelving & storage
+  - Window seats & reading nooks
+  - Custom closet & pantry builds
 - name: Small renovations
   description: When a room needs more than a quick fix. We'll walk through it together, plan the work, and you get a written quote before anything starts.
   items:
