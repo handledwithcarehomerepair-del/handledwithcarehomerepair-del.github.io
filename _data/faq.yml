@@ -4,7 +4,7 @@ questions:
 - question: What if the job changes once it starts?
   answer: If I find something unexpected, or you ask for extra work, I’ll write up a change order with the added cost and time. Nothing extra gets done until you approve it, so your final bill is always the quote plus any change orders you signed off on.
 - question: Is my job too small?
-  answer: Small jobs are what I do best. Put a few together on one list and I’ll take care of them in a single visit.
+  answer: Small jobs are what I do best. There is a minimum charge per visit, so it’s often worth putting a few small jobs together on one list and having them all done in a single visit. Your quote will show it.
 - question: Do you do electrical work?
   answer: I handle small electrical jobs on existing wiring, like swapping a light fixture. Anything that legally needs a licensed electrician, plumber or gas fitter goes to a licensed partner.
 - question: Who supplies the materials?
@@ -12,6 +12,8 @@ questions:
 - question: Are you insured and covered by WSIB?
   answer: Yes. Proof of WSIB coverage and liability insurance is available on request.
 - question: What areas do you serve?
-  answer: London, Ontario. Jobs outside the city may be possible for an added travel charge, so call or text and ask.
+  answer: London, Ontario. A travel fee applies to jobs outside the city, and it’s always shown on your quote before you book. Not sure if you’re in range? Call or text and ask.
 - question: When are you available?
   answer: Monday to Friday, 9 a.m. to 5 p.m. I answer calls and send quotes before and after those hours.
+- question: How can I pay?
+  answer: 'Credit or debit card through Stripe, e-transfer to handledwithcarehomerepair@gmail.com, cash or cheque. Card payments carry a processing fee from Stripe, which is added to your invoice; e-transfer, cash and cheque have no added fee. The minimum charge per visit and any travel fee are listed on your quote.'
