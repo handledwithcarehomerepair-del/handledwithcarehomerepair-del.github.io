@@ -84,11 +84,12 @@ content:
         label: Jobs
         type: object
         list: true
-        description: Add a before photo, an after photo, or just one of them. Photos are shrunk automatically after you save, so phone photos are fine. Jobs with no photos show a "photo to add" box, so delete those once you have real ones.
+        description: Add a before photo, an after photo, or just one of them. A single photo that already shows before and after side by side works too, just put it in After photo. You can also add a short video. Photos are shrunk automatically after you save, so phone photos are fine. Jobs with no photos show a "photo to add" box, so delete those once you have real ones.
         fields:
           - { name: caption, type: string }
           - { name: before, label: Before photo, type: image }
           - { name: after, label: After photo, type: image }
+          - { name: video, label: Video (optional), type: file, description: 'A short video clip (MP4 from your phone works). Keep it under about 1 minute; GitHub refuses files over 100 MB. For longer videos, put them on YouTube and add the link to a caption instead.' }
           - name: services
             label: Services shown in this photo
             description: Pick every service this job shows. That service then becomes a link on the site that opens these photos.

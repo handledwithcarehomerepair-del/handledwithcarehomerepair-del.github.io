@@ -1,5 +1,6 @@
 # Shrinks photos uploaded through Pages CMS so the site stays fast and small.
-# Photos wider or taller than 1600px are resized, rotated upright, and stripped
+# Photos wider than 2400px or taller than 1600px are resized (wide side-by-side
+# before/after shots keep their detail), rotated upright, and stripped
 # of hidden data (like GPS location). File names stay the same.
 name: Shrink uploaded photos
 
@@ -27,8 +28,8 @@ jobs:
             w=$(identify -format '%w' "$f[0]") || continue
             h=$(identify -format '%h' "$f[0]") || continue
             size=$(stat -c %s "$f")
-            if [ "$w" -gt 1600 ] || [ "$h" -gt 1600 ] || [ "$size" -gt 600000 ]; then
-              mogrify -auto-orient -resize '1600x1600>' -strip -quality 82 "$f"
+            if [ "$w" -gt 2400 ] || [ "$h" -gt 1600 ] || [ "$size" -gt 900000 ]; then
+              mogrify -auto-orient -resize '2400x1600>' -strip -quality 82 "$f"
               echo "Shrunk $f ($size bytes -> $(stat -c %s "$f") bytes)"
               changed=1
             fi

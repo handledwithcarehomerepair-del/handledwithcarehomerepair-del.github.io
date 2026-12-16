@@ -1,25 +1,31 @@
 photos:
-- caption: Drywall patch
+- caption: Hidden bookshelf door
   before: ''
-  after: ''
-  services: []
-- caption: Interior painting
+  after: /assets/uploads/hidden-bookshelf-door.jpg
+  video: ''
+  services:
+  - Interior door hanging & adjusting
+  - Drywall taping & mudding
+- caption: Patio doors repainted
   before: ''
-  after: ''
-  services: []
-- caption: Deck staining
+  after: /assets/uploads/patio-door-painting.jpg
+  video: ''
+  services:
+  - Exterior painting & staining
+- caption: Rotted door trim replaced
   before: ''
-  after: ''
-  services: []
-- caption: TV mounting
+  after: /assets/uploads/door-trim-rot-repair.jpg
+  video: ''
+  services:
+  - Baseboard & trim install
+- caption: Front step tile repair
   before: ''
-  after: ''
-  services: []
-- caption: Tile backsplash
+  after: /assets/uploads/front-step-tile-repair.jpg
+  video: ''
+  services:
+  - Tile repair & regrouting
+- caption: Flagstone path and front steps
   before: ''
-  after: ''
-  services: []
-- caption: Door and trim
-  before: ''
-  after: ''
+  after: /assets/uploads/flagstone-path-front-steps.jpg
+  video: ''
   services: []
