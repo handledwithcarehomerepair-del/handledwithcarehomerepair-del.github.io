@@ -13,6 +13,7 @@ content:
       - { name: draft_banner_text, label: Draft banner text, type: string }
       - { name: business_name, label: Business name, type: string }
       - { name: business_name_script, label: Second line under the name (script font), type: string }
+      - { name: legal_name, label: Legal company name (shown in the footer), type: string }
       - { name: top_line, label: Small line above the name, type: string }
       - { name: tagline, label: Tagline, type: string }
       - { name: intro, label: Intro paragraph, type: text }
@@ -23,7 +24,6 @@ content:
       - { name: service_area, label: Service area, type: string }
       - { name: quote_link, label: Quote request form link, type: string, description: "Paste a link to a form (for example a free Google Form). Leave empty and the button texts you instead." }
       - { name: google_review_link, label: Google review link, type: string, description: 'From your Google Business Profile (Ask for reviews). Leave empty to hide the button.' }
-      - { name: contact_text, label: Contact section text, type: text }
 
   - name: services
     label: Services

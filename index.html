@@ -1,7 +1,7 @@
 ---
 ---
 {%- assign b = site.data.business -%}
-{%- if b.quote_link.size > 0 %}{% assign qhref = b.quote_link %}{% else %}{% assign qhref = "#quote" %}{% endif -%}
+{%- if b.quote_link.size > 0 %}{% assign qhref = b.quote_link %}{% else %}{% assign qhref = "#contact" %}{% endif -%}
 {%- assign tel = b.phone | remove: "(" | remove: ")" | remove: " " | remove: "-" | remove: "." -%}
 <!DOCTYPE html>
 <html lang="en">
@@ -193,14 +193,13 @@ figcaption{margin-top:8px;font-style:italic;font-size:16px}
 .quote .btn:hover{background:#5D5D3F}
 .url{display:block;margin-top:12px;font-size:15px;overflow-wrap:anywhere}
 /* contact */
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.contact p{margin:0 0 10px}.contact .btn{margin-top:14px}
 .cbox{padding:clamp(40px,4vw,56px) clamp(24px,4vw,44px) clamp(28px,3vw,40px)}
 dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 18px}
 dt{font:500 13px/1.6 Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--olive)}
 dd{margin:0;overflow-wrap:anywhere}
 .big{font:600 24px/1.2 Oswald,sans-serif;letter-spacing:.05em;white-space:nowrap}
 .blank{font-style:italic;color:var(--muted);border-bottom:2px dashed var(--gold);padding-bottom:1px}
-@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
 footer{background:var(--deeper);color:var(--cream);text-align:center;padding:36px 16px 44px}
 footer .script{font-size:38px;color:var(--gold2);margin:0}
 footer p{margin:6px auto;font-size:15px;max-width:none}
@@ -224,6 +223,9 @@ a.cta-mail{overflow-wrap:anywhere}
 .gfilter[hidden]{display:none}
 .gfilter button{font:600 13px/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--deep);color:var(--cream);border:0;border-radius:999px;padding:10px 16px;cursor:pointer;min-height:40px}
 .strip>figure.off{display:none}
+.band,.card,.cred,.feat>div,.sgrid>section{background-image:url("{{ '/assets/paper.svg' | relative_url }}");background-size:300px 300px}
+footer{background-image:url("{{ '/assets/paper-light.svg' | relative_url }}");background-size:300px 300px}
+footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 </style>
 </head>
 <body>
@@ -237,7 +239,7 @@ a.cta-mail{overflow-wrap:anywhere}
 <header>
 <div class="bar">
 <nav aria-label="Sections"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#faq">FAQ</a><a href="#credentials">Credentials</a></nav>
-<a class="btn gold" href="{{ qhref }}">Get a quote</a>
+<a class="btn gold" href="{{ qhref }}">Request a quote</a>
 </div>
 </header>
 
@@ -375,35 +377,15 @@ a.cta-mail{overflow-wrap:anywhere}
 </div>
 </section>
 
-<section class="band quote" id="quote">
-<div class="wrap">
-<div class="lab">Free, no obligation</div>
-<h2>Get a quote</h2>
-<p>Snap a photo of your to-do list or the job, send it over, and get a written quote back.</p>
-<ol class="steps"><li>Tell me what needs doing and add a photo or two.</li><li>I'll send a written quote with the hours and materials.</li><li>Pick a time that suits you and it's handled.</li></ol>
-{% if b.quote_link.size > 0 %}<a class="btn" href="{{ b.quote_link }}">Request a quote</a>
-<span class="url">Or call or text <a href="tel:+1{{ tel }}">{{ b.phone }}</a>.</span>{% else %}<a class="btn" href="sms:+1{{ tel }}">Text me photos of the job</a>
-<span class="url">Or call <a href="tel:+1{{ tel }}">{{ b.phone }}</a>.</span>{% endif %}
-</div>
-</section>
-
 <section class="band contact" id="contact">
 <div class="wrap">
-<div>
 <div class="lab">Get in touch</div>
 <h2>Contact us</h2>
-<p>{{ b.contact_text }}</p>
+<p><b>Phone:</b> <a href="tel:+1{{ tel }}">{{ b.phone }}</a></p>
+<p><b>Email:</b> {% if b.email.size > 0 %}<a href="mailto:{{ b.email }}">{{ b.email }}</a>{% else %}<span class="blank">Business email to add</span>{% endif %}</p>
+<p><b>Hours:</b> {{ b.hours }}</p>
+<p><b>Area:</b> {{ b.service_area }}</p>
 <a class="btn gold" href="{{ qhref }}">Request a quote</a>
-</div>
-<div class="card cbox">
-<dl>
-<dt>Phone</dt><dd><a class="big" href="tel:+1{{ tel }}">{{ b.phone }}</a></dd>
-<dt>Email</dt><dd>{% if b.email.size > 0 %}<a class="cta-mail" href="mailto:{{ b.email }}">{{ b.email }}</a>{% else %}<span class="blank">Business email to add</span>{% endif %}</dd>
-<dt>Hours</dt><dd>{{ b.hours }}</dd>
-<dt>Area</dt><dd>{{ b.service_area }}</dd>
-{% if b.quote_link.size > 0 %}<dt>Quotes</dt><dd><a href="{{ b.quote_link }}">Quote request form</a></dd>{% endif %}
-</dl>
-</div>
 </div>
 </section>
 
@@ -422,7 +404,7 @@ a.cta-mail{overflow-wrap:anywhere}
 <h2>Credentials, insurance &amp; WSIB</h2>
 <p>{{ c.intro }}</p>
 <div class="creds-grid">{% for i in c.items %}<div class="cred"><svg viewBox="0 0 34 34" aria-hidden="true">{% case i.icon %}{% when "hard hat" %}<path d="M5 24h24M8 24v-4a9 9 0 0 1 18 0v4M14 11V8h6v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>{% when "checkmark" %}<rect x="5" y="5" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m11 17 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>{% else %}<path d="M17 3 30 8v9c0 8-6 13-13 15C10 30 4 25 4 17V8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m11 17 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>{% endcase %}</svg><h3>{{ i.title }}</h3><p>{{ i.description }}</p>{% if i.status.size > 0 %}<span class="st{% if i.done %} ok{% endif %}">{{ i.status }}</span>{% endif %}</div>{% endfor %}</div>
-<p class="fine">{{ c.note }}</p>
+{% if c.note.size > 0 %}<p class="fine">{{ c.note }}</p>{% endif %}
 </div>
 </section>
 </main>
@@ -431,6 +413,7 @@ a.cta-mail{overflow-wrap:anywhere}
 <p class="script">{{ b.business_name }}</p>
 <p>{{ b.business_name_script }} · {{ b.service_area | split: "," | first }}, Ontario · {{ b.phone }}</p>
 <p>{{ b.tagline }}</p>
+{% if b.legal_name.size > 0 %}<p class="legal">© {{ site.time | date: "%Y" }} {{ b.legal_name }}</p>{% endif %}
 </footer>
 
 <script>
