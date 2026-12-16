@@ -246,7 +246,7 @@ a.cta-mail{overflow-wrap:anywhere}
 
 .seeph{display:inline-block;margin-top:10px;font:600 13px/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5D5D3F;text-decoration:none;border-bottom:2px solid var(--gold2);padding-bottom:3px}
 .svlink{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
-.svlink{display:flex;align-items:center;justify-content:space-between;gap:10px}.svth{width:56px;height:40px;object-fit:cover;border-radius:6px;border:1px solid #EFE4CE55;flex:none}
+.svlink:hover{text-decoration-thickness:2px;color:var(--gold2)}
 .gfilter{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;padding:12px 16px;background:var(--bg);border-radius:12px;border:1px solid light-dark(#D8C9A3,#3D4330)}
 .gfilter[hidden]{display:none}
 .gfilter button{font:600 13px/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--deep);color:var(--cream);border:0;border-radius:999px;padding:10px 16px;cursor:pointer;min-height:40px}
@@ -339,9 +339,9 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <div class="wrap">
 <div class="lab">What I do</div>
 <h2>Services</h2>
-<p style="margin:0 0 30px">{{ s.intro }}</p>
+<p style="margin:0 0 30px">{{ s.intro }} Underlined services have job photos. Tap one to see them.</p>
 {%- assign gp = site.data.gallery.photos %}
-<div class="sgrid">{% for g in s.groups %}<section><h3>{{ g.name }}</h3>{% if g.description.size > 0 %}<p class="desc">{{ g.description }}</p>{% endif %}<ul>{% for i in g.items %}{% assign hits = gp | where_exp: "p", "p.services contains i" %}<li>{% if hits.size > 0 %}{% assign h = hits | first %}{% if h.after.size > 0 %}{% assign th = h.after %}{% else %}{% assign th = h.before %}{% endif %}<a class="svlink" href="#work-{{ i | slugify }}" data-svc="{{ i | slugify }}" data-name="{{ i }}"><span>{{ i }}</span><img class="svth" src="{{ th | relative_url }}" alt="" loading="lazy" width="56" height="40"></a>{% else %}{{ i }}{% endif %}</li>{% endfor %}</ul></section>{% endfor %}</div>
+<div class="sgrid">{% for g in s.groups %}<section><h3>{{ g.name }}</h3>{% if g.description.size > 0 %}<p class="desc">{{ g.description }}</p>{% endif %}<ul>{% for i in g.items %}{% assign hits = gp | where_exp: "p", "p.services contains i" %}<li>{% if hits.size > 0 %}{% assign h = hits | first %}{% if h.after.size > 0 %}{% assign th = h.after %}{% else %}{% assign th = h.before %}{% endif %}<a class="svlink" href="#work-{{ i | slugify }}" data-svc="{{ i | slugify }}" data-name="{{ i }}" data-src="{{ th | relative_url }}" title="See photos">{{ i }}</a>{% else %}{{ i }}{% endif %}</li>{% endfor %}</ul></section>{% endfor %}</div>
 </div>
 </section>
 
@@ -474,7 +474,7 @@ let tx=null;lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passi
 lb.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null});
 const idx=src=>pics.findIndex(p=>p.src===src||p.src.endsWith(new URL(src,location.href).pathname));
 strip.querySelectorAll(":scope>figure img").forEach(i=>{i.style.cursor="zoom-in";i.addEventListener("click",()=>open(idx(i.currentSrc||i.src)))});
-document.querySelectorAll(".svth").forEach(t=>t.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();open(Math.max(0,idx(t.src)))}));
+document.querySelectorAll(".svlink").forEach(t=>t.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();open(Math.max(0,idx(t.dataset.src)))}));
 strip.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}if(e.key==="ArrowRight"){e.preventDefault();go(1)}});
 }
 </script>
