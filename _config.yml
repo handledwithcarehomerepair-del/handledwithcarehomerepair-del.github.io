@@ -1,0 +1,6 @@
+title: Handled With Care Home Repair
+# Set baseurl to "/<repository-name>" once the GitHub repository exists.
+baseurl: ""
+exclude:
+  - README.md
+  - .pages.yml

@@ -1,0 +1,90 @@
+intro: Every job gets a written quote before work starts.
+specialties:
+- name: Drywall hole patching
+  description: Dents, doorknob holes and cracks patched, sanded and blended so you can’t tell where they were.
+- name: Interior painting
+  description: Walls, ceilings and trim with clean lines, careful prep and furniture protected.
+- name: Baseboard & trim install
+  description: New baseboards, casings and trim, mitred tight and finished ready to paint.
+- name: Lock & door hardware replacement
+  description: New handles, deadbolts, hinges and strike plates, fitted so the door closes properly.
+- name: Weatherstripping
+  description: Drafty doors and windows sealed to cut heating bills and keep the cold out.
+groups:
+- name: Drywall & painting
+  description: From taping new drywall to exterior paint and stain.
+  items:
+  - Drywall taping & mudding
+  - Exterior painting & staining
+  - Trim painting
+- name: Carpentry & doors
+  description: The finishing carpentry that makes a room feel done.
+  items:
+  - Feature walls (trim, wood slat or board and batten)
+  - Interior door hanging & adjusting
+  - Cabinet installation
+- name: Flooring & tile
+  description: New floors, tile repairs, backsplashes and tidy transitions between rooms.
+  items:
+  - Hardwood install & repair
+  - Tile backsplash
+  - Flooring transitions
+  - Laminate & vinyl plank install
+  - Tile repair & regrouting
+- name: Maintenance & seasonal
+  description: The jobs that keep a house running well and catch small problems early.
+  items:
+  - Seasonal home check-ups
+  - Rental turnover repairs
+  - Smoke & CO alarm replacement
+  - Furnace filter changes
+  - Winterizing outdoor taps
+  - Dryer vent cleaning
+  - Gap sealing & pest proofing
+  - Junk removal & disposal
+- name: Outdoor
+  description: Gutters and yards kept in shape through every London season.
+  items:
+  - Gutter cleaning
+  - Yard clean-up
+- name: Installs
+  description: Small installs done right the first time.
+  items:
+  - Closet organizers & rods
+  - Grab bars & handrails
+  - Playset or shed assembly
+  - Light fixture swap
+  - Faucet replacement
+who_i_help:
+- name: Homeowners
+  description: 'The to-do list that keeps growing: repairs, painting and the projects you’ve been meaning to get to.'
+- name: Landlords & property managers
+  description: Rental turnover repairs, seasonal check-ups and fix-ups between tenants, with written quotes and proof of insurance and WSIB on request.
+- name: Small commercial
+  description: Repairs, painting and maintenance for small offices and shops, with after-hours work available by arrangement.
+seasons_intro: A few jobs at the right time of year save a lot of repairs later. Any of these can go on one visit.
+seasons:
+- name: Spring
+  items:
+  - Clean gutters and check downspouts
+  - Yard clean-up after the snow
+  - Exterior painting and staining
+  - A seasonal home check-up
+- name: Summer
+  items:
+  - Exterior paint and trim touch-ups
+  - Gap sealing and pest proofing
+  - Feature walls and trim projects
+  - Flooring and backsplash projects
+- name: Fall
+  items:
+  - Clean gutters after the leaves drop
+  - Winterize outdoor taps
+  - Weatherstrip drafty doors and windows
+  - Change the furnace filter
+- name: Winter
+  items:
+  - Test and replace smoke and CO alarms
+  - Clean the dryer vent
+  - Interior painting and drywall repairs
+  - Baseboard and trim upgrades

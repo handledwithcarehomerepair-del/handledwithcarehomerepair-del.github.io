@@ -1,0 +1,140 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: business
+    label: Business info & contact
+    icon: store-01
+    type: file
+    path: _data/business.yml
+    fields:
+      - { name: show_draft_banner, label: Show "draft preview" banner at the top, type: boolean, description: Turn this off when the site is ready for customers. }
+      - { name: draft_banner_text, label: Draft banner text, type: string }
+      - { name: business_name, label: Business name, type: string }
+      - { name: business_name_script, label: Second line under the name (script font), type: string }
+      - { name: top_line, label: Small line above the name, type: string }
+      - { name: tagline, label: Tagline, type: string }
+      - { name: intro, label: Intro paragraph, type: text }
+      - { name: highlights, label: Highlights under the buttons, type: string, list: true }
+      - { name: phone, label: Phone number, type: string, description: "Write it like (519) 521-2273. The call and text buttons use this number." }
+      - { name: email, label: Business email, type: string, description: Leave empty to show "to add". }
+      - { name: hours, label: Hours, type: string }
+      - { name: service_area, label: Service area, type: string }
+      - { name: quote_link, label: Quote request form link, type: string, description: "Paste a link to a form (for example a free Google Form). Leave empty and the button texts you instead." }
+      - { name: google_review_link, label: Google review link, type: string, description: 'From your Google Business Profile (Ask for reviews). Leave empty to hide the button.' }
+      - { name: contact_text, label: Contact section text, type: text }
+
+  - name: services
+    label: Services
+    icon: wrench-01
+    type: file
+    path: _data/services.yml
+    fields:
+      - { name: intro, label: Intro line, type: string }
+      - name: specialties
+        label: Specialties (big cards)
+        type: object
+        list: true
+        fields:
+          - { name: name, type: string }
+          - { name: description, type: text }
+      - name: groups
+        label: Also on the list (service groups)
+        type: object
+        list: true
+        fields:
+          - { name: name, type: string }
+          - { name: description, type: string }
+          - { name: items, label: Services in this group, type: string, list: true }
+      - name: who_i_help
+        label: Who I help
+        type: object
+        list: true
+        fields:
+          - { name: name, type: string }
+          - { name: description, type: text }
+      - { name: seasons_intro, label: Seasonal checklist intro, type: text }
+      - name: seasons
+        label: Seasonal checklist
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Season, type: string }
+          - { name: items, label: Jobs, type: string, list: true }
+
+  - name: about
+    label: About me
+    icon: user
+    type: file
+    path: _data/about.yml
+    fields:
+      - { name: heading, type: string }
+      - { name: photo, label: Your photo, type: image, description: A photo of you on the job. Leave empty to show a placeholder. }
+      - { name: paragraphs, type: text, list: true }
+      - { name: how_i_work, label: How I work, type: string, list: true }
+
+  - name: gallery
+    label: Gallery
+    icon: image-01
+    type: file
+    path: _data/gallery.yml
+    fields:
+      - name: photos
+        label: Jobs
+        type: object
+        list: true
+        description: Add a before photo, an after photo, or just one of them. Jobs with no photos show a "photo to add" box, so delete those once you have real ones.
+        fields:
+          - { name: caption, type: string }
+          - { name: before, label: Before photo, type: image }
+          - { name: after, label: After photo, type: image }
+
+  - name: reviews
+    label: Reviews
+    icon: star
+    type: file
+    path: _data/reviews.yml
+    fields:
+      - { name: intro, label: Text above the reviews, type: text }
+      - name: reviews
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Client name, type: string, description: "For example: Sarah, London" }
+          - { name: text, label: What they said, type: text }
+
+  - name: credentials
+    label: Credentials, insurance & WSIB
+    icon: shield-01
+    type: file
+    path: _data/credentials.yml
+    fields:
+      - { name: intro, type: text }
+      - name: items
+        label: Credentials
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: description, type: text }
+          - { name: status, label: Status label, type: string, description: "For example: In progress, In place, Certificate on file. Leave empty to hide." }
+          - { name: done, label: Done (shows the status in dark green), type: boolean }
+          - name: icon
+            type: select
+            options:
+              values: [shield, hard hat, checkmark]
+      - { name: note, label: Small print under the cards, type: text }
+
+  - name: faq
+    label: FAQ
+    icon: help-circle
+    type: file
+    path: _data/faq.yml
+    fields:
+      - name: questions
+        type: object
+        list: true
+        fields:
+          - { name: question, type: string }
+          - { name: answer, type: text }
