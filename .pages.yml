@@ -13,6 +13,7 @@ content:
       - { name: draft_banner_text, label: Draft banner text, type: string }
       - { name: business_name, label: Business name, type: string }
       - { name: business_name_script, label: Second line under the name (script font), type: string }
+      - { name: phone_word, label: Phone word (shows as 521-CARE; leave empty to show digits), type: string }
       - { name: legal_name, label: Legal company name (shown in the footer), type: string }
       - { name: top_line, label: Small line above the name, type: string }
       - { name: tagline, label: Tagline, type: string }
@@ -113,17 +114,6 @@ content:
                 - "Cabinet installation"
                 - "Squeaky floor & stair repair"
                 - "Feature wall (trim, wood slat or board and batten)"
-                - "Faucet replacement"
-                - "Toilet repair (flapper, fill valve)"
-                - "Toilet replacement"
-                - "Showerhead & small leak fixes"
-                - "Drain unclogging"
-                - "Sink & P-trap replacement"
-                - "Light fixture swap"
-                - "Ceiling fan install"
-                - "Smart thermostat or switch install"
-                - "Doorbell & video doorbell"
-                - "Exhaust fan replacement"
                 - "Laminate & vinyl plank install"
                 - "Tile repair & regrouting"
                 - "Tile backsplash"
@@ -134,7 +124,6 @@ content:
                 - "Fence & gate repair"
                 - "Gutter cleaning"
                 - "Gutter repair"
-                - "Pressure washing"
                 - "Siding & exterior caulking repair"
                 - "Yard clean-up"
                 - "Smoke & CO alarm replacement"
@@ -147,7 +136,11 @@ content:
                 - "Rental turnover repairs"
                 - "Junk removal & disposal"
                 - "Basement finishing"
-                - "Demolition"
+                - "Bathroom refresh (tile, paint, trim and accessories)"
+                - "Kitchen refresh (backsplash, cabinets, hardware and paint)"
+                - "Room makeovers (flooring, trim and paint)"
+                - "Rental unit refresh between tenants"
+                - "Demolition & tear-out"
 
   - name: reviews
     label: Reviews

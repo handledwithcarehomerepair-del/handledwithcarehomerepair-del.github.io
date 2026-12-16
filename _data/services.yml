@@ -32,23 +32,6 @@ groups:
   - Cabinet installation
   - Squeaky floor & stair repair
   - Feature wall (trim, wood slat or board and batten)
-- name: Plumbing fixtures & small repairs
-  description: Fixture swaps and small fixes, no big plumbing jobs.
-  items:
-  - Faucet replacement
-  - Toilet repair (flapper, fill valve)
-  - Toilet replacement
-  - Showerhead & small leak fixes
-  - Drain unclogging
-  - Sink & P-trap replacement
-- name: Electrical
-  description: Swaps on existing wiring. New circuits go to a licensed electrician.
-  items:
-  - Light fixture swap
-  - Ceiling fan install
-  - Smart thermostat or switch install
-  - Doorbell & video doorbell
-  - Exhaust fan replacement
 - name: Flooring & tile
   description: New floors, tile repairs, backsplashes and tidy transitions.
   items:
@@ -65,7 +48,6 @@ groups:
   - Fence & gate repair
   - Gutter cleaning
   - Gutter repair
-  - Pressure washing
   - Siding & exterior caulking repair
   - Yard clean-up
 - name: Maintenance & seasonal
@@ -81,10 +63,14 @@ groups:
   - Rental turnover repairs
   - Junk removal & disposal
 - name: Small renovations
-  description: Bigger projects, scoped and quoted in writing.
+  description: When a room needs more than a quick fix. We'll walk through it together, plan the work, and you get a written quote before anything starts.
   items:
   - Basement finishing
-  - Demolition
+  - Bathroom refresh (tile, paint, trim and accessories)
+  - Kitchen refresh (backsplash, cabinets, hardware and paint)
+  - Room makeovers (flooring, trim and paint)
+  - Rental unit refresh between tenants
+  - Demolition & tear-out
 who_i_help:
 - name: Homeowners
   description: 'The to-do list that keeps growing: repairs, painting and the projects you’ve been meaning to get to.'

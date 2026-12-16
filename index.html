@@ -2,6 +2,7 @@
 ---
 {%- assign b = site.data.business -%}
 {%- if b.quote_link.size > 0 %}{% assign qhref = b.quote_link %}{% else %}{% assign qhref = "#contact" %}{% endif -%}
+{%- capture ph %}{% if b.phone_word.size > 0 %}{{ b.phone | slice: 0, 10 }}<span class="pw">{{ b.phone_word }}</span> <span class="pn">({{ b.phone | slice: 10, 4 }})</span>{% else %}{{ b.phone }}{% endif %}{% endcapture -%}
 {%- assign tel = b.phone | remove: "(" | remove: ")" | remove: " " | remove: "-" | remove: "." -%}
 <!DOCTYPE html>
 <html lang="en">
@@ -75,10 +76,10 @@ background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 60p
 .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;padding:0;list-style:none;font:500 14px/1.3 Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#E5CFA6}
 .facts li::before{content:"◆";color:var(--gold);margin-right:8px;font-size:11px;vertical-align:2px}
 .now{position:absolute;z-index:2;right:max(5vw,16px);bottom:22px;font:500 13px/1 Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E5CFA6;background:#39392799;border:1px solid #E5CFA655;border-radius:999px;padding:10px 16px;display:flex;gap:8px;align-items:center}
-.now span{display:grid}.now i{font-style:normal;grid-area:1/1;opacity:0;animation:cyc 25s infinite;white-space:nowrap;color:#E5B35A}
-.sc{opacity:0;animation:cyc 25s infinite}
+.now span{display:grid}.now i{font-style:normal;grid-area:1/1;opacity:0;animation:cyc 20s infinite;white-space:nowrap;color:#E5B35A}
+.sc{opacity:0;animation:cyc 20s infinite}
 .d1{animation-delay:5s!important}.d2{animation-delay:10s!important}.d3{animation-delay:15s!important}.d4{animation-delay:20s!important}
-@keyframes cyc{0%{opacity:0}3%{opacity:1}19%{opacity:1}22%{opacity:0}100%{opacity:0}}
+@keyframes cyc{0%{opacity:0}3.75%{opacity:1}23.75%{opacity:1}27.5%{opacity:0}100%{opacity:0}}
 @keyframes kb{0%{opacity:0;transform:scale(1)}3%{opacity:1}19%{opacity:1}22%{opacity:0;transform:scale(1.05)}100%{opacity:0;transform:scale(1.05)}}
 .reel .sc{animation-name:cyc}
 .reel .sc [fill]{fill:none}
@@ -106,21 +107,17 @@ background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 60p
 .bead{stroke-dasharray:620;animation:bead 4.6s linear infinite}@keyframes bead{from{stroke-dashoffset:620}to{stroke-dashoffset:0}}
 .gun{animation:gun 4.6s linear infinite}@keyframes gun{from{transform:translateX(0)}to{transform:translateX(620px)}}
 @media(max-width:760px){.hero{min-height:0}.hero::after{background:linear-gradient(180deg,#393927e6 0,#393927cc 60%,#39392799 100%)}.now{display:none}}
-.act{animation-duration:25s;animation-iteration-count:infinite;animation-timing-function:ease-in-out;transform-box:view-box}
+.act{animation-duration:20s;animation-iteration-count:infinite;animation-timing-function:ease-in-out;transform-box:view-box}
 .d1 .act{animation-delay:5s}.d2 .act{animation-delay:10s}.d3 .act{animation-delay:15s}.d4 .act{animation-delay:20s}
-.coat,.coat2{transform-box:fill-box;transform-origin:50% 0}.coat{animation-name:coat}.coat2{animation-name:coat2}@keyframes coat{0%,3%{transform:scaleY(0)}10%,100%{transform:scaleY(1)}}@keyframes coat2{0%,11.5%{transform:scaleY(0)}18%,100%{transform:scaleY(1)}}
-.brushmv{animation-name:brushmv}@keyframes brushmv{0%,3%{transform:translate(0,0)}10%{transform:translate(0,600px)}11.5%{transform:translate(150px,0)}18%,100%{transform:translate(150px,600px)}}
-.mudrev{transform-origin:1060px 450px;animation-name:mudrev;animation-delay:5s}@keyframes mudrev{0%,4%{transform:scaleX(0)}11%,100%{transform:scaleX(1)}}
-.knifemv{animation-name:knifemv}@keyframes knifemv{0%,4%{transform:translateX(0)}11%{transform:translateX(240px)}14%{transform:translateX(240px) translateY(-30px)}18%,100%{transform:translateX(0) translateY(0)}}
-.nail{animation-name:nail;animation-timing-function:step-end}@keyframes nail{0%{transform:translateY(0)}5%{transform:translateY(16px)}10%{transform:translateY(32px)}15%,100%{transform:translateY(48px)}}
-.ham4{transform-origin:1425px 590px;animation-name:ham4;animation-timing-function:linear}@keyframes ham4{0%{transform:rotate(-30deg)}2.5%{transform:rotate(-20deg)}5%{transform:rotate(-72deg)}7.5%{transform:rotate(-20deg)}10%{transform:rotate(-74deg)}12.5%{transform:rotate(-20deg)}15%{transform:rotate(-77deg)}18%,100%{transform:rotate(-35deg)}}
-.screwmv,.drivermv{animation-name:sink;animation-timing-function:linear}@keyframes sink{0%,3%{transform:translateY(0)}16%,100%{transform:translateY(200px)}}
+.coat,.coat2,.coat3{transform-box:fill-box;transform-origin:50% 0}.coat{animation-name:coat}.coat2{animation-name:coat2}.coat3{animation-name:coat3}@keyframes coat{0%,3%{transform:scaleY(0)}9.5%,100%{transform:scaleY(1)}}@keyframes coat2{0%,10.75%{transform:scaleY(0)}17%,100%{transform:scaleY(1)}}@keyframes coat3{0%,18.25%{transform:scaleY(0)}24.5%,100%{transform:scaleY(1)}}
+.brushmv{animation-name:brushmv}@keyframes brushmv{0%,3%{transform:translate(0,0)}9.5%{transform:translate(0,600px)}10.75%{transform:translate(150px,0)}17%{transform:translate(150px,600px)}18.25%{transform:translate(300px,0)}24.5%,100%{transform:translate(300px,600px)}}
+.mudrev{transform-box:fill-box;transform-origin:0 50%;animation-delay:5s}.mr1{animation-name:mr1}.mr2{animation-name:mr2}.mr3{animation-name:mr3}@keyframes mr1{0%,3%{transform:scaleX(0)}8%,100%{transform:scaleX(1)}}@keyframes mr2{0%,9.5%{transform:scaleX(0)}14.5%,100%{transform:scaleX(1)}}@keyframes mr3{0%,16%{transform:scaleX(0)}21%,100%{transform:scaleX(1)}}
+.knifemv{animation-name:knifemv}@keyframes knifemv{0%,3%{transform:translate(-160px,-260px)}8%{transform:translate(80px,-260px)}9.5%{transform:translate(120px,-20px)}14.5%{transform:translate(360px,-20px)}16%{transform:translate(-120px,220px)}21%{transform:translate(120px,220px)}23%,100%{transform:translate(120px,190px)}}
+.nail{animation-name:nail;animation-timing-function:step-end}@keyframes nail{0%{transform:translateY(0)}6.25%{transform:translateY(16px)}12.5%{transform:translateY(32px)}18.75%,100%{transform:translateY(48px)}}
+.ham4{transform-origin:1425px 590px;animation-name:ham4;animation-timing-function:linear}@keyframes ham4{0%{transform:rotate(-30deg)}3.125%{transform:rotate(-20deg)}6.25%{transform:rotate(-72deg)}9.375%{transform:rotate(-20deg)}12.5%{transform:rotate(-74deg)}15.625%{transform:rotate(-20deg)}18.75%{transform:rotate(-77deg)}22.5%,100%{transform:rotate(-35deg)}}
+.screwmv,.drivermv{animation-name:sink;animation-timing-function:linear}@keyframes sink{0%,3.75%{transform:translateY(0)}20%,100%{transform:translateY(200px)}}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin .3s steps(2) infinite}@keyframes spin{from{transform:scaleX(1)}to{transform:scaleX(-3)}}
 .twist{transform-box:fill-box;transform-origin:center;animation:twist .3s ease-in-out infinite alternate}@keyframes twist{from{transform:scaleX(1)}to{transform:scaleX(.7)}}
-.nut{transform-origin:1150px 450px;animation-name:nut;animation-timing-function:linear}
-.wrench{transform-origin:1150px 450px;animation-name:wrench;animation-timing-function:linear}
-@keyframes nut{0%,3%{transform:rotate(0)}7%{transform:rotate(60deg)}7.01%,8%{transform:rotate(0)}12%{transform:rotate(60deg)}12.01%,13%{transform:rotate(0)}17%{transform:rotate(60deg)}17.01%,100%{transform:rotate(0)}}
-@keyframes wrench{0%,3%{transform:rotate(0)}7%{transform:rotate(60deg)}8%{transform:rotate(0)}12%{transform:rotate(60deg)}13%{transform:rotate(0)}17%{transform:rotate(60deg)}18%,100%{transform:rotate(0)}}
 .lb{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#14140ef2;color:#EFE4CE}
 .lb[open]{display:flex;align-items:center;justify-content:center}
 .lb::backdrop{background:#000000b3}
@@ -131,6 +128,7 @@ background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 60p
 .lbn{top:50%;transform:translateY(-50%)}.lbp{left:14px}.lbnx{right:14px}.lbx{top:14px;right:14px}
 .lbn:hover,.lbx:hover{background:#EFE4CE33}
 @media(max-width:760px){.lb figure{max-width:100vw}.lbn{top:auto;bottom:18px;transform:none}}
+.pw{letter-spacing:.06em}.pn{font-size:.72em;opacity:.8}
 @media(prefers-reduced-motion:reduce){.sc,.grain,.now i,.roll,.knife,.ham,.ham2,.ham3,.drive,.walk,.stroke,.paint,.act,.spin,.twist,.draw *,.lever,.bead,.gun{animation:none}.sc.d0,.now i.d0{opacity:1}.bead{stroke-dashoffset:0}}
 /* services */
 .services{background:var(--deep);color:var(--cream)}
@@ -280,16 +278,16 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <radialGradient id="vg" cx="62%" cy="50%" r="70%"><stop offset="55%" stop-color="#1E1F16" stop-opacity="0"/><stop offset="100%" stop-color="#1E1F16" stop-opacity=".75"/></radialGradient>
 </defs>
 <g class="art" stroke="#2A2A1C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-<g class="sc d0"><g transform="translate(60 0)">
+<g class="sc d0"><g transform="translate(-20 0)">
 <rect x="700" y="0" width="900" height="900" fill="#4A4A33" stroke="none"/>
-<g filter="url(#rough)" opacity=".6"><g class="act coat"><rect x="1035" y="150" width="150" height="600" style="fill:#C9BA8E" stroke="none"/><rect x="1035" y="150" width="150" height="600" style="fill:url(#streak)" stroke="none"/></g><g class="act coat2"><rect x="1185" y="150" width="150" height="600" style="fill:#C9BA8E" stroke="none"/><rect x="1185" y="150" width="150" height="600" style="fill:url(#streak)" stroke="none"/></g></g>
+<g filter="url(#rough)" opacity=".6"><g class="act coat"><rect x="1035" y="150" width="150" height="600" style="fill:#C9BA8E" stroke="none"/><rect x="1035" y="150" width="150" height="600" style="fill:url(#streak)" stroke="none"/></g><g class="act coat2"><rect x="1185" y="150" width="150" height="600" style="fill:#C9BA8E" stroke="none"/><rect x="1185" y="150" width="150" height="600" style="fill:url(#streak)" stroke="none"/></g><g class="act coat3"><rect x="1335" y="150" width="150" height="600" style="fill:#C9BA8E" stroke="none"/><rect x="1335" y="150" width="150" height="600" style="fill:url(#streak)" stroke="none"/></g></g>
 <g class="act brushmv"><g transform="translate(1135 150) rotate(130) scale(.8) translate(-314 -70)"><image href="{{ '/assets/tools/brush.png' | relative_url }}" width="387" height="449"/></g></g></g>
 </g>
-<g class="sc d1"><g transform="translate(-110 -90)">
-<rect x="700" y="0" width="900" height="900" fill="#4A4A33" stroke="none"/>
-<path d="M1120 410 l40 -22 34 30 -8 40 26 28 -42 22 -40 -22 -32 10 -18 -44z" style="fill:#1E1E14"/>
-<g clip-path="url(#mudclip)"><g filter="url(#grit)"><path d="M1080 380 q90 -60 170 0 q30 80 -10 150 q-90 40 -160 -10 q-30 -70 0 -140z" style="fill:#CFC29C" stroke="none"/><path d="M1092 404 q50 -16 96 -4 M1150 436 q50 -10 104 6 M1086 462 q40 -12 82 -2 M1120 500 q60 -14 118 2 M1096 528 q30 -8 64 0" style="fill:none;stroke:#A99B72;stroke-width:3"/><path d="M1110 420 q60 -14 120 0 M1094 484 q44 -10 90 2" style="fill:none;stroke:#E4DAB9;stroke-width:2"/></g></g>
-<g class="act knifemv"><g transform="translate(1000 375) rotate(-18) scale(.62)"><image href="{{ '/assets/tools/putty.png' | relative_url }}" width="261" height="510"/></g></g></g>
+<g class="sc d1">
+<g transform="translate(-160 -260)"><path d="M1120 410 l40 -22 34 30 -8 40 26 28 -42 22 -40 -22 -32 10 -18 -44z" style="fill:#1E1E14"/><g clip-path="url(#mudclip1)"><g filter="url(#grit)"><path d="M1080 380 q90 -60 170 0 q30 80 -10 150 q-90 40 -160 -10 q-30 -70 0 -140z" style="fill:#CFC29C" stroke="none"/><path d="M1092 404 q50 -16 96 -4 M1150 436 q50 -10 104 6 M1086 462 q40 -12 82 -2 M1120 500 q60 -14 118 2 M1096 528 q30 -8 64 0" style="fill:none;stroke:#A99B72;stroke-width:3"/><path d="M1110 420 q60 -14 120 0 M1094 484 q44 -10 90 2" style="fill:none;stroke:#E4DAB9;stroke-width:2"/></g></g></g>
+<g transform="translate(120 -20)"><path d="M1120 410 l40 -22 34 30 -8 40 26 28 -42 22 -40 -22 -32 10 -18 -44z" style="fill:#1E1E14"/><g clip-path="url(#mudclip2)"><g filter="url(#grit)"><path d="M1080 380 q90 -60 170 0 q30 80 -10 150 q-90 40 -160 -10 q-30 -70 0 -140z" style="fill:#CFC29C" stroke="none"/><path d="M1092 404 q50 -16 96 -4 M1150 436 q50 -10 104 6 M1086 462 q40 -12 82 -2 M1120 500 q60 -14 118 2 M1096 528 q30 -8 64 0" style="fill:none;stroke:#A99B72;stroke-width:3"/><path d="M1110 420 q60 -14 120 0 M1094 484 q44 -10 90 2" style="fill:none;stroke:#E4DAB9;stroke-width:2"/></g></g></g>
+<g transform="translate(-120 220)"><path d="M1120 410 l40 -22 34 30 -8 40 26 28 -42 22 -40 -22 -32 10 -18 -44z" style="fill:#1E1E14"/><g clip-path="url(#mudclip3)"><g filter="url(#grit)"><path d="M1080 380 q90 -60 170 0 q30 80 -10 150 q-90 40 -160 -10 q-30 -70 0 -140z" style="fill:#CFC29C" stroke="none"/><path d="M1092 404 q50 -16 96 -4 M1150 436 q50 -10 104 6 M1086 462 q40 -12 82 -2 M1120 500 q60 -14 118 2 M1096 528 q30 -8 64 0" style="fill:none;stroke:#A99B72;stroke-width:3"/><path d="M1110 420 q60 -14 120 0 M1094 484 q44 -10 90 2" style="fill:none;stroke:#E4DAB9;stroke-width:2"/></g></g></g>
+<g class="act knifemv"><g transform="translate(1000 375) rotate(-18) scale(.62)"><image href="{{ '/assets/tools/putty.png' | relative_url }}" width="261" height="510"/></g></g>
 </g>
 <g class="sc d2">
 <rect x="700" y="0" width="900" height="720" fill="#4A4A33" stroke="none"/><rect x="700" y="720" width="900" height="180" fill="#2F2F21" stroke="none"/>
@@ -304,16 +302,11 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <rect x="540" y="580" width="1100" height="140" style="fill:#34342A;stroke:#E5CFA6;stroke-width:2"/>
 <rect x="700" y="721" width="900" height="179" style="fill:#43432E" stroke="none"/></g>
 </g>
-<g class="sc d4"><g transform="translate(-60 60)">
-<rect x="700" y="0" width="900" height="900" fill="#4A4A33" stroke="none"/>
-<g class="act nut"><path d="M1150 393 l49.4 28.5 v57 l-49.4 28.5 -49.4 -28.5 v-57z" style="fill:#BDB18E;stroke:#2A2A1C;stroke-width:3"/><circle cx="1150" cy="450" r="24" style="fill:#4A4A33;stroke:#2A2A1C;stroke-width:3"/></g>
-<g class="act wrench"><path style="fill:#E5CFA6;stroke:#2A2A1C;stroke-width:3" fill-rule="evenodd" d="M1150 362 a88 88 0 1 1 -0.1 0z M1150 389 l52.8 30.5 v61 l-52.8 30.5 -52.8 -30.5 v-61z"/><path d="M1225 422 L1530 352 q30 -6 36 22 l4 18 q6 28 -22 34 L1243 496z" style="fill:#E5CFA6;stroke:#2A2A1C;stroke-width:3"/><path d="M1262 440 L1520 382 M1268 462 L1526 404" style="stroke:#2A2A1C;stroke-width:3" fill="none"/><text x="1395" y="430" transform="rotate(-12.8 1395 430)" font-family="Oswald,sans-serif" font-size="22" style="fill:#2A2A1C" stroke="none" text-anchor="middle" letter-spacing="3">19 MM</text></g></g>
-</g>
 </g>
 <defs><pattern id="streak" patternUnits="userSpaceOnUse" width="38" height="300"><rect width="38" height="300" style="fill:#C9BA8E" stroke="none"/><rect x="3" width="4" height="300" style="fill:#B3A478" stroke="none"/><rect x="11" width="2" height="300" style="fill:#DCCFA6" stroke="none"/><rect x="18" width="6" height="300" style="fill:#BBAD80" stroke="none"/><rect x="28" width="2" height="300" style="fill:#D8CAA0" stroke="none"/><rect x="33" width="3" height="300" style="fill:#AFA073" stroke="none"/></pattern>
 <filter id="rough" x="-10%" y="-5%" width="120%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035 .4" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
 <filter id="grit" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="8" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .28  0 0 0 2.2 -1.15" result="sp"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sp2"/></feMerge></filter>
-<clipPath id="mudclip"><rect class="act mudrev" x="1060" y="340" width="230" height="240"/></clipPath></defs>
+<clipPath id="mudclip1"><rect class="act mudrev mr1" x="1060" y="340" width="230" height="240"/></clipPath><clipPath id="mudclip2"><rect class="act mudrev mr2" x="1060" y="340" width="230" height="240"/></clipPath><clipPath id="mudclip3"><rect class="act mudrev mr3" x="1060" y="340" width="230" height="240"/></clipPath></defs>
 <rect class="grain" width="1600" height="900" filter="url(#gr)"/>
 <rect width="1600" height="900" fill="url(#vg)"/>
 </svg>
@@ -326,13 +319,13 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <p class="tag">{{ b.tagline }}</p>
 <p class="lede">{{ b.intro }}</p>
 <div class="ctas">
-<a class="btn gold" href="{{ qhref }}">Request a free quote</a>
-<a class="phone" href="tel:+1{{ tel }}">{{ b.phone }}</a>
+<a class="btn gold" href="{{ qhref }}">Request a quote</a>
+<a class="phone" href="tel:+1{{ tel }}" aria-label="Call {{ b.phone }}">{{ ph }}</a>
 </div>
 <ul class="facts">{% for h in b.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
 </div>
 </div>
-<div class="now" aria-hidden="true">Specialty<span><i class="d0">Interior painting</i><i class="d1">Drywall hole patching</i><i class="d2">Trim &amp; carpentry</i><i class="d3">Assembly &amp; mounting</i><i class="d4">Fixtures &amp; small repairs</i></span></div>
+<div class="now" aria-hidden="true">Specialty<span><i class="d0">Interior painting</i><i class="d1">Drywall hole patching</i><i class="d2">Trim &amp; carpentry</i><i class="d3">Assembly &amp; mounting</i></span></div>
 </section>
 
 {%- assign s = site.data.services %}
@@ -406,7 +399,7 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <div class="wrap">
 <div class="lab">Get in touch</div>
 <h2>Contact us</h2>
-<p><b>Phone:</b> <a href="tel:+1{{ tel }}">{{ b.phone }}</a></p>
+<p><b>Phone:</b> <a href="tel:+1{{ tel }}" aria-label="Call {{ b.phone }}">{{ ph }}</a></p>
 <p><b>Email:</b> {% if b.email.size > 0 %}<a href="mailto:{{ b.email }}">{{ b.email }}</a>{% else %}<span class="blank">Business email to add</span>{% endif %}</p>
 <p><b>Hours:</b> {{ b.hours }}</p>
 <p><b>Area:</b> {{ b.service_area }}</p>
@@ -436,7 +429,7 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 
 <footer>
 <p class="script">{{ b.business_name }}</p>
-<p>{{ b.business_name_script }} · {{ b.service_area | split: "," | first }}, Ontario · <a href="tel:+1{{ tel }}">{{ b.phone }}</a></p>
+<p>{{ b.business_name_script }} · {{ b.service_area | split: "," | first }}, Ontario · <a href="tel:+1{{ tel }}" aria-label="Call {{ b.phone }}">{{ ph }}</a></p>
 <p>{{ b.tagline }}</p>
 {% if b.legal_name.size > 0 %}<p class="legal">© {{ site.time | date: "%Y" }} {{ b.legal_name }}</p>{% endif %}
 </footer>
