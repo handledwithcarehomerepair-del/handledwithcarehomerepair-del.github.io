@@ -1,0 +1,44 @@
+# Shrinks photos uploaded through Pages CMS so the site stays fast and small.
+# Photos wider or taller than 1600px are resized, rotated upright, and stripped
+# of hidden data (like GPS location). File names stay the same.
+name: Shrink uploaded photos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/uploads/**"
+
+permissions:
+  contents: write
+
+jobs:
+  shrink:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ImageMagick
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+      - name: Resize large photos
+        run: |
+          shopt -s nullglob nocaseglob
+          changed=0
+          for f in assets/uploads/*.{jpg,jpeg,png,webp}; do
+            w=$(identify -format '%w' "$f[0]") || continue
+            h=$(identify -format '%h' "$f[0]") || continue
+            size=$(stat -c %s "$f")
+            if [ "$w" -gt 1600 ] || [ "$h" -gt 1600 ] || [ "$size" -gt 600000 ]; then
+              mogrify -auto-orient -resize '1600x1600>' -strip -quality 82 "$f"
+              echo "Shrunk $f ($size bytes -> $(stat -c %s "$f") bytes)"
+              changed=1
+            fi
+          done
+          echo "changed=$changed" >> "$GITHUB_ENV"
+      - name: Save the smaller photos
+        if: env.changed == '1'
+        run: |
+          git config user.name "photo-shrinker"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/uploads
+          git diff --cached --quiet || git commit -m "Shrink uploaded photos"
+          git push

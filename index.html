@@ -43,7 +43,7 @@ header{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--cream)
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand svg{width:40px;height:40px;flex:none}
 .brand span{font:400 17px/1 Bevan,serif;letter-spacing:.02em}
-nav{display:flex;flex-wrap:wrap;gap:2px 4px}
+nav{display:flex;flex-wrap:wrap;gap:2px 4px;margin-right:auto}
 nav a{font:500 14px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:12px 8px;border-radius:6px}
 nav a:hover{background:#ffffff1a}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font:600 15px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;cursor:pointer}
@@ -134,7 +134,7 @@ background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 60p
 .how li::before{content:"◆";position:absolute;left:4px;top:1px;color:var(--gold);font-size:13px}
 .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:10px}
 .who div,.season{background:var(--paper);border-radius:14px;padding:20px 22px;border:1px solid light-dark(#D8C9A3,#3D4330)}
-.alt .season{background:var(--bg)}
+.alt .season,.alt .who div{background:var(--bg)}
 .who p,.season p{margin:0;font-size:16px}
 .season ul{margin:10px 0 0;padding-left:20px;font-size:16px}
 .seasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:10px}
@@ -194,7 +194,7 @@ dd{margin:0;overflow-wrap:anywhere}
 footer{background:var(--deeper);color:var(--cream);text-align:center;padding:36px 16px 44px}
 footer .script{font-size:38px;color:var(--gold2);margin:0}
 footer p{margin:6px auto;font-size:15px;max-width:none}
-@media(max-width:600px){nav a{padding:12px 6px;font-size:13px;letter-spacing:.1em}header .btn{order:2;min-height:40px;padding:8px 14px;font-size:13px;letter-spacing:.1em}nav{order:3;width:100%;justify-content:space-between}.brand span{font-size:15px}}
+@media(max-width:600px){nav a{padding:12px 6px;font-size:13px;letter-spacing:.1em}header .btn{order:-1;width:100%;min-height:42px;padding:8px 14px;font-size:14px;letter-spacing:.12em}nav{width:100%;justify-content:center}.brand span{font-size:15px}}
 .portrait.has-photo{padding:0;border:0;overflow:hidden;background:none}
 .portrait img{width:100%;height:100%;object-fit:cover;display:block}
 .shot{aspect-ratio:4/3;border-radius:14px;overflow:hidden;display:grid;grid-auto-flow:column;gap:4px;background:var(--line)}
@@ -206,6 +206,14 @@ footer p{margin:6px auto;font-size:15px;max-width:none}
 .rlist p{margin:0;text-align:left;max-width:none}
 .rlist cite{display:block;margin-top:8px;font:500 13px/1.3 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);font-style:normal}
 a.cta-mail{overflow-wrap:anywhere}
+
+.seeph{display:inline-block;margin-top:10px;font:600 13px/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5D5D3F;text-decoration:none;border-bottom:2px solid var(--gold2);padding-bottom:3px}
+.svlink{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.svlink span{font-size:13px}
+.gfilter{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;padding:12px 16px;background:var(--bg);border-radius:12px;border:1px solid light-dark(#D8C9A3,#3D4330)}
+.gfilter[hidden]{display:none}
+.gfilter button{font:600 13px/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--deep);color:var(--cream);border:0;border-radius:999px;padding:10px 16px;cursor:pointer;min-height:40px}
+.strip>figure.off{display:none}
 </style>
 </head>
 <body>
@@ -218,8 +226,7 @@ a.cta-mail{overflow-wrap:anywhere}
 {% if b.show_draft_banner %}<div class="draft">{{ b.draft_banner_text }}</div>{% endif %}
 <header>
 <div class="bar">
-<a class="brand" href="#top" aria-label="{{ b.business_name }} {{ b.business_name_script }}, back to top"><svg viewBox="0 0 360 360" aria-hidden="true"><circle cx="180" cy="180" r="176" fill="#EFE4CE"/><svg x="40" y="40" width="280" height="280" viewBox="0 0 300 300"><use href="#tools"/></svg></svg><span>{{ b.business_name }}</span></a>
-<nav aria-label="Sections"><a href="#services">Services</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#credentials">Credentials</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#faq">FAQ</a><a href="#credentials">Credentials</a></nav>
 <a class="btn gold" href="{{ qhref }}">Get a quote</a>
 </div>
 </header>
@@ -298,26 +305,23 @@ a.cta-mail{overflow-wrap:anywhere}
 <h2>Services</h2>
 <p style="margin:0 0 30px">{{ s.intro }}</p>
 <h3 class="sub3">Specialties</h3>
-<div class="feat">{% for f in s.specialties %}<div><h3>{{ f.name }}</h3><p>{{ f.description }}</p></div>{% endfor %}</div>
+{%- assign gp = site.data.gallery.photos %}
+<div class="feat">{% for f in s.specialties %}{% assign hits = gp | where_exp: "p", "p.services contains f.name" %}<div><h3>{{ f.name }}</h3><p>{{ f.description }}</p>{% if hits.size > 0 %}<a class="seeph" href="#work-{{ f.name | slugify }}" data-svc="{{ f.name | slugify }}" data-name="{{ f.name }}">See photos ›</a>{% endif %}</div>{% endfor %}</div>
 <h3 class="sub3">Also on the list</h3>
-<div class="sgrid">{% for g in s.groups %}<section><h3>{{ g.name }}</h3>{% if g.description.size > 0 %}<p class="desc">{{ g.description }}</p>{% endif %}<ul>{% for i in g.items %}<li>{{ i }}</li>{% endfor %}</ul></section>{% endfor %}</div>
+<div class="sgrid">{% for g in s.groups %}<section><h3>{{ g.name }}</h3>{% if g.description.size > 0 %}<p class="desc">{{ g.description }}</p>{% endif %}<ul>{% for i in g.items %}{% assign hits = gp | where_exp: "p", "p.services contains i" %}<li>{% if hits.size > 0 %}<a class="svlink" href="#work-{{ i | slugify }}" data-svc="{{ i | slugify }}" data-name="{{ i }}">{{ i }} <span aria-hidden="true">📷</span></a>{% else %}{{ i }}{% endif %}</li>{% endfor %}</ul></section>{% endfor %}</div>
 </div>
 </section>
 
-<section class="band" id="who">
+<section class="band gallery" id="gallery">
 <div class="wrap">
-<div class="lab">Who I help</div>
-<h2>Homes, rentals and small businesses</h2>
-<div class="who">{% for w in s.who_i_help %}<div><h3>{{ w.name }}</h3><p>{{ w.description }}</p></div>{% endfor %}</div>
+<div class="ghead">
+<div><div class="lab">Recent work</div><h2>Gallery</h2></div>
+<div class="gnav"><button type="button" id="gprev" aria-label="Previous photo">‹</button><button type="button" id="gnext" aria-label="Next photo">›</button></div>
 </div>
-</section>
-
-<section class="band alt" id="seasons">
-<div class="wrap">
-<div class="lab">Home care through the year</div>
-<h2>A season-by-season checklist</h2>
-<p>{{ s.seasons_intro }}</p>
-<div class="seasons">{% for x in s.seasons %}<div class="season"><h3><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m11 17 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ x.name }}</h3><ul>{% for i in x.items %}<li>{{ i }}</li>{% endfor %}</ul></div>{% endfor %}</div>
+<div class="gfilter" id="gfilter" hidden><span>Showing photos of <b id="gfname"></b></span><button type="button" id="gfall">Show all photos</button></div>
+<div class="strip" id="strip" tabindex="0" aria-label="Photo gallery">
+{% for g in site.data.gallery.photos %}<figure class="gitem" data-services="{% for x in g.services %}{{ x | slugify }} {% endfor %}">{% if g.before.size > 0 or g.after.size > 0 %}<div class="shot">{% if g.before.size > 0 %}<figure><img src="{{ g.before | relative_url }}" alt="{{ g.caption }}, before" loading="lazy">{% if g.after.size > 0 %}<span class="tagl">Before</span>{% endif %}</figure>{% endif %}{% if g.after.size > 0 %}<figure><img src="{{ g.after | relative_url }}" alt="{{ g.caption }}, after" loading="lazy">{% if g.before.size > 0 %}<span class="tagl">After</span>{% endif %}</figure>{% endif %}</div>{% else %}<div class="ph"><div><div class="pair"><i>Before</i><i>After</i></div><span>Photo to add</span></div></div>{% endif %}<figcaption>{{ g.caption }}</figcaption></figure>
+{% endfor %}</div>
 </div>
 </section>
 
@@ -335,15 +339,20 @@ a.cta-mail{overflow-wrap:anywhere}
 </div>
 </section>
 
-<section class="band gallery" id="gallery">
+<section class="band alt" id="who">
 <div class="wrap">
-<div class="ghead">
-<div><div class="lab">Recent work</div><h2>Gallery</h2></div>
-<div class="gnav"><button type="button" id="gprev" aria-label="Previous photo">‹</button><button type="button" id="gnext" aria-label="Next photo">›</button></div>
+<div class="lab">Who I help</div>
+<h2>Homes, rentals and small businesses</h2>
+<div class="who">{% for w in s.who_i_help %}<div><h3>{{ w.name }}</h3><p>{{ w.description }}</p></div>{% endfor %}</div>
 </div>
-<div class="strip" id="strip" tabindex="0" aria-label="Photo gallery">
-{% for g in site.data.gallery.photos %}<figure>{% if g.before.size > 0 or g.after.size > 0 %}<div class="shot">{% if g.before.size > 0 %}<figure><img src="{{ g.before | relative_url }}" alt="{{ g.caption }}, before" loading="lazy">{% if g.after.size > 0 %}<span class="tagl">Before</span>{% endif %}</figure>{% endif %}{% if g.after.size > 0 %}<figure><img src="{{ g.after | relative_url }}" alt="{{ g.caption }}, after" loading="lazy">{% if g.before.size > 0 %}<span class="tagl">After</span>{% endif %}</figure>{% endif %}</div>{% else %}<div class="ph"><div><div class="pair"><i>Before</i><i>After</i></div><span>Photo to add</span></div></div>{% endif %}<figcaption>{{ g.caption }}</figcaption></figure>
-{% endfor %}</div>
+</section>
+
+<section class="band" id="seasons">
+<div class="wrap">
+<div class="lab">Home care through the year</div>
+<h2>A season-by-season checklist</h2>
+<p>{{ s.seasons_intro }}</p>
+<div class="seasons">{% for x in s.seasons %}<div class="season"><h3><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m11 17 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ x.name }}</h3><ul>{% for i in x.items %}<li>{{ i }}</li>{% endfor %}</ul></div>{% endfor %}</div>
 </div>
 </section>
 
@@ -357,25 +366,6 @@ a.cta-mail{overflow-wrap:anywhere}
 {% if r.reviews.size > 0 %}<div class="rlist">{% for q in r.reviews %}<blockquote><p>“{{ q.text }}”</p><cite>{{ q.name }}</cite></blockquote>{% endfor %}</div>{% endif %}
 {% if b.google_review_link.size > 0 %}<a class="btn gold" href="{{ b.google_review_link }}" target="_blank" rel="noopener">Read or leave a Google review</a>{% endif %}
 </div>
-</section>
-
-{%- assign c = site.data.credentials %}
-<section class="band" id="credentials">
-<div class="wrap">
-<div class="lab">Peace of mind</div>
-<h2>Credentials, insurance &amp; WSIB</h2>
-<p>{{ c.intro }}</p>
-<div class="creds-grid">{% for i in c.items %}<div class="cred"><svg viewBox="0 0 34 34" aria-hidden="true">{% case i.icon %}{% when "hard hat" %}<path d="M5 24h24M8 24v-4a9 9 0 0 1 18 0v4M14 11V8h6v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>{% when "checkmark" %}<rect x="5" y="5" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m11 17 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>{% else %}<path d="M17 3 30 8v9c0 8-6 13-13 15C10 30 4 25 4 17V8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m11 17 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>{% endcase %}</svg><h3>{{ i.title }}</h3><p>{{ i.description }}</p>{% if i.status.size > 0 %}<span class="st{% if i.done %} ok{% endif %}">{{ i.status }}</span>{% endif %}</div>{% endfor %}</div>
-<p class="fine">{{ c.note }}</p>
-</div>
-</section>
-
-<section class="band alt faq" id="faq">
-<div class="wrap">
-<div class="lab">Questions</div>
-<h2>Frequently asked questions</h2>
-{% for q in site.data.faq.questions %}<details><summary>{{ q.question }}</summary><p>{{ q.answer }}</p></details>
-{% endfor %}</div>
 </section>
 
 <section class="band quote" id="quote">
@@ -409,6 +399,25 @@ a.cta-mail{overflow-wrap:anywhere}
 </div>
 </div>
 </section>
+
+<section class="band alt faq" id="faq">
+<div class="wrap">
+<div class="lab">Questions</div>
+<h2>Frequently asked questions</h2>
+{% for q in site.data.faq.questions %}<details><summary>{{ q.question }}</summary><p>{{ q.answer }}</p></details>
+{% endfor %}</div>
+</section>
+
+{%- assign c = site.data.credentials %}
+<section class="band" id="credentials">
+<div class="wrap">
+<div class="lab">Peace of mind</div>
+<h2>Credentials, insurance &amp; WSIB</h2>
+<p>{{ c.intro }}</p>
+<div class="creds-grid">{% for i in c.items %}<div class="cred"><svg viewBox="0 0 34 34" aria-hidden="true">{% case i.icon %}{% when "hard hat" %}<path d="M5 24h24M8 24v-4a9 9 0 0 1 18 0v4M14 11V8h6v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>{% when "checkmark" %}<rect x="5" y="5" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m11 17 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>{% else %}<path d="M17 3 30 8v9c0 8-6 13-13 15C10 30 4 25 4 17V8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m11 17 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>{% endcase %}</svg><h3>{{ i.title }}</h3><p>{{ i.description }}</p>{% if i.status.size > 0 %}<span class="st{% if i.done %} ok{% endif %}">{{ i.status }}</span>{% endif %}</div>{% endfor %}</div>
+<p class="fine">{{ c.note }}</p>
+</div>
+</section>
 </main>
 
 <footer>
@@ -420,9 +429,17 @@ a.cta-mail{overflow-wrap:anywhere}
 <script>
 {
 const strip=document.getElementById("strip");
-const go=d=>{const f=strip.querySelector(":scope>figure");if(!f)return;strip.scrollBy({left:d*(f.getBoundingClientRect().width+18),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+const go=d=>{const f=strip.querySelector(":scope>figure:not(.off)");if(!f)return;strip.scrollBy({left:d*(f.getBoundingClientRect().width+18),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
 document.getElementById("gprev").addEventListener("click",()=>go(-1));
 document.getElementById("gnext").addEventListener("click",()=>go(1));
+
+const gf=document.getElementById("gfilter"),gfn=document.getElementById("gfname");
+const items=[...strip.querySelectorAll(":scope>figure")];
+const show=(slug,name)=>{let n=0;items.forEach(f=>{const on=!slug||f.dataset.services.split(" ").includes(slug);f.classList.toggle("off",!on);if(on)n++});
+ if(slug){gfn.textContent=name||slug.replace(/-/g," ");gf.hidden=false}else{gf.hidden=true}strip.scrollLeft=0;};
+const fromHash=()=>{const m=location.hash.match(/^#work-(.+)$/);if(!m)return;const a=document.querySelector('[data-svc="'+CSS.escape(m[1])+'"]');show(m[1],a&&a.dataset.name);document.getElementById("gallery").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});};
+document.getElementById("gfall").addEventListener("click",()=>{show(null);history.replaceState(null,"","#gallery")});
+addEventListener("hashchange",fromHash);fromHash();
 strip.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}if(e.key==="ArrowRight"){e.preventDefault();go(1)}});
 }
 </script>

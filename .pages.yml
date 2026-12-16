@@ -84,11 +84,49 @@ content:
         label: Jobs
         type: object
         list: true
-        description: Add a before photo, an after photo, or just one of them. Jobs with no photos show a "photo to add" box, so delete those once you have real ones.
+        description: Add a before photo, an after photo, or just one of them. Photos are shrunk automatically after you save, so phone photos are fine. Jobs with no photos show a "photo to add" box, so delete those once you have real ones.
         fields:
           - { name: caption, type: string }
           - { name: before, label: Before photo, type: image }
           - { name: after, label: After photo, type: image }
+          - name: services
+            label: Services shown in this photo
+            description: Pick every service this job shows. That service then becomes a link on the site that opens these photos.
+            type: select
+            options:
+              multiple: true
+              values:
+                - "Drywall hole patching"
+                - "Interior painting"
+                - "Baseboard & trim install"
+                - "Lock & door hardware replacement"
+                - "Weatherstripping"
+                - "Drywall taping & mudding"
+                - "Exterior painting & staining"
+                - "Trim painting"
+                - "Feature walls (trim, wood slat or board and batten)"
+                - "Interior door hanging & adjusting"
+                - "Cabinet installation"
+                - "Hardwood install & repair"
+                - "Tile backsplash"
+                - "Flooring transitions"
+                - "Laminate & vinyl plank install"
+                - "Tile repair & regrouting"
+                - "Seasonal home check-ups"
+                - "Rental turnover repairs"
+                - "Smoke & CO alarm replacement"
+                - "Furnace filter changes"
+                - "Winterizing outdoor taps"
+                - "Dryer vent cleaning"
+                - "Gap sealing & pest proofing"
+                - "Junk removal & disposal"
+                - "Gutter cleaning"
+                - "Yard clean-up"
+                - "Closet organizers & rods"
+                - "Grab bars & handrails"
+                - "Playset or shed assembly"
+                - "Light fixture swap"
+                - "Faucet replacement"
 
   - name: reviews
     label: Reviews
