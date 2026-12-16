@@ -2,7 +2,7 @@
 ---
 {%- assign b = site.data.business -%}
 {%- if b.quote_link.size > 0 %}{% assign qhref = b.quote_link %}{% else %}{% assign qhref = "#contact" %}{% endif -%}
-{%- capture ph %}{% if b.phone_word.size > 0 %}{{ b.phone | slice: 0, 10 }}<span class="pw">{{ b.phone_word }}</span> <span class="pn">({{ b.phone | slice: 10, 4 }})</span>{% else %}{{ b.phone }}{% endif %}{% endcapture -%}
+{%- capture ph %}{% if b.phone_word.size > 0 %}{{ b.phone | slice: 1, 3 }}-{{ b.phone | slice: 6, 3 }}-{{ b.phone_word }} ({{ b.phone | slice: 10, 4 }}){% else %}{{ b.phone }}{% endif %}{% endcapture -%}
 {%- assign tel = b.phone | remove: "(" | remove: ")" | remove: " " | remove: "-" | remove: "." -%}
 <!DOCTYPE html>
 <html lang="en">
@@ -128,7 +128,6 @@ background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 60p
 .lbn{top:50%;transform:translateY(-50%)}.lbp{left:14px}.lbnx{right:14px}.lbx{top:14px;right:14px}
 .lbn:hover,.lbx:hover{background:#EFE4CE33}
 @media(max-width:760px){.lb figure{max-width:100vw}.lbn{top:auto;bottom:18px;transform:none}}
-.pw{letter-spacing:.06em}.pn{font-size:.72em;opacity:.8}
 @media(prefers-reduced-motion:reduce){.sc,.grain,.now i,.roll,.knife,.ham,.ham2,.ham3,.drive,.walk,.stroke,.paint,.act,.spin,.twist,.draw *,.lever,.bead,.gun{animation:none}.sc.d0,.now i.d0{opacity:1}.bead{stroke-dashoffset:0}}
 /* services */
 .services{background:var(--deep);color:var(--cream)}
