@@ -172,14 +172,14 @@ header,.hero::before{background-image:url("{{ '/assets/paper-light.svg' | relati
 .who div,.season{background:var(--paper);border-radius:14px;padding:20px 22px;border:1px solid light-dark(#D8C9A3,#3D4330)}
 .alt .season,.alt .who div{background:var(--bg)}
 .who p,.season p{margin:0;font-size:16px}
-.season ul{margin:10px 0 0;padding-left:20px;font-size:16px}
+.season ul{margin:10px 0 0;padding:0;list-style:none;font-size:16px}.season li{position:relative;padding:2px 0 2px 20px}.season li::before{content:"◆";position:absolute;left:0;top:5px;font-size:10px;color:var(--gold)}
 .seasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:10px}
 .season h3{display:flex;align-items:center;gap:10px}
 .season svg{width:28px;height:28px;color:var(--gold);flex:none}
 .faq details{background:var(--bg);border:1px solid light-dark(#D8C9A3,#3D4330);border-radius:12px;margin-bottom:10px;max-width:860px}
 .faq summary{cursor:pointer;padding:16px 20px;font:600 18px/1.3 Oswald,sans-serif;letter-spacing:.03em;color:var(--olive);list-style:none;min-height:44px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";float:right;font-size:22px;line-height:1}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px}.faq summary::after{content:"+";flex:none;font-size:22px;line-height:1}
 .faq details[open] summary::after{content:"–"}
 .faq details p{margin:0;padding:0 20px 18px}
 .reviews{background:var(--deep);color:var(--cream);text-align:center}
@@ -231,7 +231,7 @@ footer a{color:inherit}
 footer{background:var(--deeper);color:var(--cream);text-align:center;padding:36px 16px 44px}
 footer .script{font-size:38px;color:var(--gold2);margin:0}
 footer p{margin:6px auto;font-size:15px;max-width:none}
-@media(max-width:600px){nav a{padding:12px 6px;font-size:13px;letter-spacing:.1em}header .btn{order:-1;width:100%;min-height:42px;padding:8px 14px;font-size:14px;letter-spacing:.12em}nav{width:100%;justify-content:center}.brand span{font-size:15px}}
+@media(max-width:600px){nav a{padding:12px 6px;font-size:13px;letter-spacing:.1em}header .btn{order:-1;width:100%;min-height:42px;padding:8px 14px;font-size:14px;letter-spacing:.12em}nav{width:100%;justify-content:center}.brand span{font-size:15px}.bar{flex-wrap:nowrap;gap:8px;padding:8px 12px}nav{width:auto;flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;flex:none}header .btn{order:0;width:auto;flex:none;padding:8px 14px;font-size:13px;letter-spacing:.1em}.hero .lab{line-height:1.6;margin-bottom:6px}}
 .portrait.has-photo{padding:0;border:0;overflow:hidden;background:none}
 .portrait img{width:100%;height:100%;object-fit:cover;display:block}
 .shot{aspect-ratio:4/3;border-radius:14px;overflow:hidden;display:grid;grid-auto-flow:column;gap:4px;background:var(--line)}
@@ -253,6 +253,7 @@ a.cta-mail{overflow-wrap:anywhere}
 .strip>figure.off{display:none}
 .band,.card,.cred,.feat>div,.sgrid>section{background-image:url("{{ '/assets/paper.svg' | relative_url }}");background-size:300px 300px}
 footer{background-image:url("{{ '/assets/paper-light.svg' | relative_url }}");background-size:300px 300px}
+a[href^="tel:"]{white-space:nowrap}
 footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 </style>
 </head>
@@ -330,7 +331,7 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <ul class="facts">{% for h in b.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
 </div>
 </div>
-<div class="now" aria-hidden="true">Specialty<span><i class="d0">Interior painting</i><i class="d1">Drywall hole patching</i><i class="d2">Trim &amp; carpentry</i><i class="d3">Assembly &amp; mounting</i></span></div>
+<div class="now" aria-hidden="true">On the job<span><i class="d0">Interior painting</i><i class="d1">Drywall hole patching</i><i class="d2">Trim &amp; carpentry</i><i class="d3">Assembly &amp; mounting</i></span></div>
 </section>
 
 {%- assign s = site.data.services %}
