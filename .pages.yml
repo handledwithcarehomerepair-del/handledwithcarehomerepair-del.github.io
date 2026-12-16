@@ -32,15 +32,8 @@ content:
     path: _data/services.yml
     fields:
       - { name: intro, label: Intro line, type: string }
-      - name: specialties
-        label: Specialties (big cards)
-        type: object
-        list: true
-        fields:
-          - { name: name, type: string }
-          - { name: description, type: text }
       - name: groups
-        label: Also on the list (service groups)
+        label: Service list (groups)
         type: object
         list: true
         fields:
@@ -97,37 +90,64 @@ content:
             options:
               multiple: true
               values:
-                - "Drywall hole patching"
-                - "Interior painting"
-                - "Baseboard & trim install"
-                - "Lock & door hardware replacement"
-                - "Weatherstripping"
-                - "Drywall taping & mudding"
-                - "Exterior painting & staining"
-                - "Trim painting"
-                - "Feature walls (trim, wood slat or board and batten)"
-                - "Interior door hanging & adjusting"
-                - "Cabinet installation"
-                - "Hardwood install & repair"
-                - "Tile backsplash"
-                - "Flooring transitions"
-                - "Laminate & vinyl plank install"
-                - "Tile repair & regrouting"
-                - "Seasonal home check-ups"
-                - "Rental turnover repairs"
-                - "Smoke & CO alarm replacement"
-                - "Furnace filter changes"
-                - "Winterizing outdoor taps"
-                - "Dryer vent cleaning"
-                - "Gap sealing & pest proofing"
-                - "Junk removal & disposal"
-                - "Gutter cleaning"
-                - "Yard clean-up"
+                - "Flat-pack furniture assembly"
+                - "TV mounting"
+                - "Shelving & floating shelves"
+                - "Curtain rods & blinds"
+                - "Mirror & picture hanging"
                 - "Closet organizers & rods"
                 - "Grab bars & handrails"
                 - "Playset or shed assembly"
-                - "Light fixture swap"
+                - "Drywall hole patching"
+                - "Drywall taping & mudding"
+                - "Interior painting"
+                - "Exterior painting & staining"
+                - "Trim painting"
+                - "Caulking & sealing"
+                - "Wallpaper removal"
+                - "Interior door hanging & adjusting"
+                - "Lock & door hardware replacement"
+                - "Weatherstripping"
+                - "Baseboard & trim install"
+                - "Cabinet hinge & drawer repair"
+                - "Cabinet installation"
+                - "Squeaky floor & stair repair"
+                - "Feature wall (trim, wood slat or board and batten)"
                 - "Faucet replacement"
+                - "Toilet repair (flapper, fill valve)"
+                - "Toilet replacement"
+                - "Showerhead & small leak fixes"
+                - "Drain unclogging"
+                - "Sink & P-trap replacement"
+                - "Light fixture swap"
+                - "Ceiling fan install"
+                - "Smart thermostat or switch install"
+                - "Doorbell & video doorbell"
+                - "Exhaust fan replacement"
+                - "Laminate & vinyl plank install"
+                - "Tile repair & regrouting"
+                - "Tile backsplash"
+                - "Hardwood install & repair"
+                - "Flooring transitions"
+                - "Deck repair"
+                - "Deck staining & sealing"
+                - "Fence & gate repair"
+                - "Gutter cleaning"
+                - "Gutter repair"
+                - "Pressure washing"
+                - "Siding & exterior caulking repair"
+                - "Yard clean-up"
+                - "Smoke & CO alarm replacement"
+                - "Furnace filter changes"
+                - "Winterizing outdoor taps"
+                - "Window or portable AC install"
+                - "Dryer vent cleaning"
+                - "Gap sealing & pest proofing"
+                - "Seasonal home check-ups"
+                - "Rental turnover repairs"
+                - "Junk removal & disposal"
+                - "Basement finishing"
+                - "Demolition"
 
   - name: reviews
     label: Reviews

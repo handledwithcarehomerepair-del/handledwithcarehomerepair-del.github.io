@@ -200,6 +200,7 @@ dt{font:500 13px/1.6 Oswald,sans-serif;letter-spacing:.16em;text-transform:upper
 dd{margin:0;overflow-wrap:anywhere}
 .big{font:600 24px/1.2 Oswald,sans-serif;letter-spacing:.05em;white-space:nowrap}
 .blank{font-style:italic;color:var(--muted);border-bottom:2px dashed var(--gold);padding-bottom:1px}
+footer a{color:inherit}
 footer{background:var(--deeper);color:var(--cream);text-align:center;padding:36px 16px 44px}
 footer .script{font-size:38px;color:var(--gold2);margin:0}
 footer p{margin:6px auto;font-size:15px;max-width:none}
@@ -218,7 +219,7 @@ a.cta-mail{overflow-wrap:anywhere}
 
 .seeph{display:inline-block;margin-top:10px;font:600 13px/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5D5D3F;text-decoration:none;border-bottom:2px solid var(--gold2);padding-bottom:3px}
 .svlink{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
-.svlink span{font-size:13px}
+.svlink{display:flex;align-items:center;justify-content:space-between;gap:10px}.svth{width:56px;height:40px;object-fit:cover;border-radius:6px;border:1px solid #EFE4CE55;flex:none}
 .gfilter{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;padding:12px 16px;background:var(--bg);border-radius:12px;border:1px solid light-dark(#D8C9A3,#3D4330)}
 .gfilter[hidden]{display:none}
 .gfilter button{font:600 13px/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--deep);color:var(--cream);border:0;border-radius:999px;padding:10px 16px;cursor:pointer;min-height:40px}
@@ -313,11 +314,8 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <div class="lab">What I do</div>
 <h2>Services</h2>
 <p style="margin:0 0 30px">{{ s.intro }}</p>
-<h3 class="sub3">Specialties</h3>
 {%- assign gp = site.data.gallery.photos %}
-<div class="feat">{% for f in s.specialties %}{% assign hits = gp | where_exp: "p", "p.services contains f.name" %}<div><h3>{{ f.name }}</h3><p>{{ f.description }}</p>{% if hits.size > 0 %}<a class="seeph" href="#work-{{ f.name | slugify }}" data-svc="{{ f.name | slugify }}" data-name="{{ f.name }}">See photos ›</a>{% endif %}</div>{% endfor %}</div>
-<h3 class="sub3">Also on the list</h3>
-<div class="sgrid">{% for g in s.groups %}<section><h3>{{ g.name }}</h3>{% if g.description.size > 0 %}<p class="desc">{{ g.description }}</p>{% endif %}<ul>{% for i in g.items %}{% assign hits = gp | where_exp: "p", "p.services contains i" %}<li>{% if hits.size > 0 %}<a class="svlink" href="#work-{{ i | slugify }}" data-svc="{{ i | slugify }}" data-name="{{ i }}">{{ i }} <span aria-hidden="true">📷</span></a>{% else %}{{ i }}{% endif %}</li>{% endfor %}</ul></section>{% endfor %}</div>
+<div class="sgrid">{% for g in s.groups %}<section><h3>{{ g.name }}</h3>{% if g.description.size > 0 %}<p class="desc">{{ g.description }}</p>{% endif %}<ul>{% for i in g.items %}{% assign hits = gp | where_exp: "p", "p.services contains i" %}<li>{% if hits.size > 0 %}{% assign h = hits | first %}{% if h.after.size > 0 %}{% assign th = h.after %}{% else %}{% assign th = h.before %}{% endif %}<a class="svlink" href="#work-{{ i | slugify }}" data-svc="{{ i | slugify }}" data-name="{{ i }}"><span>{{ i }}</span><img class="svth" src="{{ th | relative_url }}" alt="" loading="lazy" width="56" height="40"></a>{% else %}{{ i }}{% endif %}</li>{% endfor %}</ul></section>{% endfor %}</div>
 </div>
 </section>
 
@@ -411,7 +409,7 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 
 <footer>
 <p class="script">{{ b.business_name }}</p>
-<p>{{ b.business_name_script }} · {{ b.service_area | split: "," | first }}, Ontario · {{ b.phone }}</p>
+<p>{{ b.business_name_script }} · {{ b.service_area | split: "," | first }}, Ontario · <a href="tel:+1{{ tel }}">{{ b.phone }}</a></p>
 <p>{{ b.tagline }}</p>
 {% if b.legal_name.size > 0 %}<p class="legal">© {{ site.time | date: "%Y" }} {{ b.legal_name }}</p>{% endif %}
 </footer>

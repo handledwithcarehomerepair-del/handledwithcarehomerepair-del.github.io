@@ -1,60 +1,90 @@
 intro: Every job gets a written quote before work starts.
-specialties:
-- name: Drywall hole patching
-  description: Dents, doorknob holes and cracks patched, sanded and blended so you can’t tell where they were.
-- name: Interior painting
-  description: Walls, ceilings and trim with clean lines, careful prep and furniture protected.
-- name: Baseboard & trim install
-  description: New baseboards, casings and trim, mitred tight and finished ready to paint.
-- name: Lock & door hardware replacement
-  description: New handles, deadbolts, hinges and strike plates, fitted so the door closes properly.
-- name: Weatherstripping
-  description: Drafty doors and windows sealed to cut heating bills and keep the cold out.
 groups:
-- name: Drywall & painting
-  description: From taping new drywall to exterior paint and stain.
+- name: Assembly & mounting
+  description: Furniture, TVs, shelves and everything that needs to go on a wall.
   items:
-  - Drywall taping & mudding
-  - Exterior painting & staining
-  - Trim painting
-- name: Carpentry & doors
-  description: The finishing carpentry that makes a room feel done.
-  items:
-  - Feature walls (trim, wood slat or board and batten)
-  - Interior door hanging & adjusting
-  - Cabinet installation
-- name: Flooring & tile
-  description: New floors, tile repairs, backsplashes and tidy transitions between rooms.
-  items:
-  - Hardwood install & repair
-  - Tile backsplash
-  - Flooring transitions
-  - Laminate & vinyl plank install
-  - Tile repair & regrouting
-- name: Maintenance & seasonal
-  description: The jobs that keep a house running well and catch small problems early.
-  items:
-  - Seasonal home check-ups
-  - Rental turnover repairs
-  - Smoke & CO alarm replacement
-  - Furnace filter changes
-  - Winterizing outdoor taps
-  - Dryer vent cleaning
-  - Gap sealing & pest proofing
-  - Junk removal & disposal
-- name: Outdoor
-  description: Gutters and yards kept in shape through every London season.
-  items:
-  - Gutter cleaning
-  - Yard clean-up
-- name: Installs
-  description: Small installs done right the first time.
-  items:
+  - Flat-pack furniture assembly
+  - TV mounting
+  - Shelving & floating shelves
+  - Curtain rods & blinds
+  - Mirror & picture hanging
   - Closet organizers & rods
   - Grab bars & handrails
   - Playset or shed assembly
-  - Light fixture swap
+- name: Drywall, painting & finishing
+  description: Holes patched, walls finished and paint done with clean lines.
+  items:
+  - Drywall hole patching
+  - Drywall taping & mudding
+  - Interior painting
+  - Exterior painting & staining
+  - Trim painting
+  - Caulking & sealing
+  - Wallpaper removal
+- name: Carpentry, doors & windows
+  description: The finishing carpentry that makes a room feel done.
+  items:
+  - Interior door hanging & adjusting
+  - Lock & door hardware replacement
+  - Weatherstripping
+  - Baseboard & trim install
+  - Cabinet hinge & drawer repair
+  - Cabinet installation
+  - Squeaky floor & stair repair
+  - Feature wall (trim, wood slat or board and batten)
+- name: Plumbing fixtures & small repairs
+  description: Fixture swaps and small fixes, no big plumbing jobs.
+  items:
   - Faucet replacement
+  - Toilet repair (flapper, fill valve)
+  - Toilet replacement
+  - Showerhead & small leak fixes
+  - Drain unclogging
+  - Sink & P-trap replacement
+- name: Electrical
+  description: Swaps on existing wiring. New circuits go to a licensed electrician.
+  items:
+  - Light fixture swap
+  - Ceiling fan install
+  - Smart thermostat or switch install
+  - Doorbell & video doorbell
+  - Exhaust fan replacement
+- name: Flooring & tile
+  description: New floors, tile repairs, backsplashes and tidy transitions.
+  items:
+  - Laminate & vinyl plank install
+  - Tile repair & regrouting
+  - Tile backsplash
+  - Hardwood install & repair
+  - Flooring transitions
+- name: Exterior & outdoor
+  description: Decks, fences, gutters and yards kept in shape through every season.
+  items:
+  - Deck repair
+  - Deck staining & sealing
+  - Fence & gate repair
+  - Gutter cleaning
+  - Gutter repair
+  - Pressure washing
+  - Siding & exterior caulking repair
+  - Yard clean-up
+- name: Maintenance & seasonal
+  description: The jobs that keep a house running well and catch small problems early.
+  items:
+  - Smoke & CO alarm replacement
+  - Furnace filter changes
+  - Winterizing outdoor taps
+  - Window or portable AC install
+  - Dryer vent cleaning
+  - Gap sealing & pest proofing
+  - Seasonal home check-ups
+  - Rental turnover repairs
+  - Junk removal & disposal
+- name: Small renovations
+  description: Bigger projects, scoped and quoted in writing.
+  items:
+  - Basement finishing
+  - Demolition
 who_i_help:
 - name: Homeowners
   description: 'The to-do list that keeps growing: repairs, painting and the projects you’ve been meaning to get to.'
