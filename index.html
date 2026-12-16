@@ -1,6 +1,7 @@
 ---
 ---
 {%- assign b = site.data.business -%}
+{%- if b.quote_link.size > 0 %}{% assign qhref = b.quote_link %}{% else %}{% assign qhref = "#quote" %}{% endif -%}
 {%- assign tel = b.phone | remove: "(" | remove: ")" | remove: " " | remove: "-" | remove: "." -%}
 <!DOCTYPE html>
 <html lang="en">
@@ -219,7 +220,7 @@ a.cta-mail{overflow-wrap:anywhere}
 <div class="bar">
 <a class="brand" href="#top" aria-label="{{ b.business_name }} {{ b.business_name_script }}, back to top"><svg viewBox="0 0 360 360" aria-hidden="true"><circle cx="180" cy="180" r="176" fill="#EFE4CE"/><svg x="40" y="40" width="280" height="280" viewBox="0 0 300 300"><use href="#tools"/></svg></svg><span>{{ b.business_name }}</span></a>
 <nav aria-label="Sections"><a href="#services">Services</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#credentials">Credentials</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
-<a class="btn gold" href="#quote">Get a quote</a>
+<a class="btn gold" href="{{ qhref }}">Get a quote</a>
 </div>
 </header>
 
@@ -281,7 +282,7 @@ a.cta-mail{overflow-wrap:anywhere}
 <p class="tag">{{ b.tagline }}</p>
 <p class="lede">{{ b.intro }}</p>
 <div class="ctas">
-<a class="btn gold" href="#quote">Request a free quote</a>
+<a class="btn gold" href="{{ qhref }}">Request a free quote</a>
 <a class="phone" href="tel:+1{{ tel }}">{{ b.phone }}</a>
 </div>
 <ul class="facts">{% for h in b.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
@@ -383,7 +384,7 @@ a.cta-mail{overflow-wrap:anywhere}
 <h2>Get a quote</h2>
 <p>Snap a photo of your to-do list or the job, send it over, and get a written quote back.</p>
 <ol class="steps"><li>Tell me what needs doing and add a photo or two.</li><li>I'll send a written quote with the hours and materials.</li><li>Pick a time that suits you and it's handled.</li></ol>
-{% if b.quote_link.size > 0 %}<a class="btn" href="{{ b.quote_link }}" target="_blank" rel="noopener">Request a quote</a>
+{% if b.quote_link.size > 0 %}<a class="btn" href="{{ b.quote_link }}">Request a quote</a>
 <span class="url">Or call or text <a href="tel:+1{{ tel }}">{{ b.phone }}</a>.</span>{% else %}<a class="btn" href="sms:+1{{ tel }}">Text me photos of the job</a>
 <span class="url">Or call <a href="tel:+1{{ tel }}">{{ b.phone }}</a>.</span>{% endif %}
 </div>
@@ -395,7 +396,7 @@ a.cta-mail{overflow-wrap:anywhere}
 <div class="lab">Get in touch</div>
 <h2>Contact us</h2>
 <p>{{ b.contact_text }}</p>
-<a class="btn gold" href="#quote">Request a quote</a>
+<a class="btn gold" href="{{ qhref }}">Request a quote</a>
 </div>
 <div class="card cbox">
 <dl>
@@ -403,7 +404,7 @@ a.cta-mail{overflow-wrap:anywhere}
 <dt>Email</dt><dd>{% if b.email.size > 0 %}<a class="cta-mail" href="mailto:{{ b.email }}">{{ b.email }}</a>{% else %}<span class="blank">Business email to add</span>{% endif %}</dd>
 <dt>Hours</dt><dd>{{ b.hours }}</dd>
 <dt>Area</dt><dd>{{ b.service_area }}</dd>
-{% if b.quote_link.size > 0 %}<dt>Quotes</dt><dd><a href="{{ b.quote_link }}" target="_blank" rel="noopener">Quote request form</a></dd>{% endif %}
+{% if b.quote_link.size > 0 %}<dt>Quotes</dt><dd><a href="{{ b.quote_link }}">Quote request form</a></dd>{% endif %}
 </dl>
 </div>
 </div>
