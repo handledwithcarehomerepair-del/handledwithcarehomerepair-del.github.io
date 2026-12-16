@@ -106,7 +106,22 @@ background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 60p
 .bead{stroke-dasharray:620;animation:bead 4.6s linear infinite}@keyframes bead{from{stroke-dashoffset:620}to{stroke-dashoffset:0}}
 .gun{animation:gun 4.6s linear infinite}@keyframes gun{from{transform:translateX(0)}to{transform:translateX(620px)}}
 @media(max-width:760px){.hero{min-height:0}.hero::after{background:linear-gradient(180deg,#393927e6 0,#393927cc 60%,#39392799 100%)}.now{display:none}}
-@media(prefers-reduced-motion:reduce){.sc,.grain,.now i,.roll,.knife,.ham,.ham2,.ham3,.drive,.walk,.stroke,.paint,.draw *,.lever,.bead,.gun{animation:none}.sc.d0,.now i.d0{opacity:1}.bead{stroke-dashoffset:0}}
+.act{animation-duration:25s;animation-iteration-count:infinite;animation-timing-function:ease-in-out;transform-box:view-box}
+.d1 .act{animation-delay:5s}.d2 .act{animation-delay:10s}.d3 .act{animation-delay:15s}.d4 .act{animation-delay:20s}
+.coat{transform-origin:1110px 150px;animation-name:coat}@keyframes coat{0%,3%{transform:scaleY(0)}17%,100%{transform:scaleY(1)}}
+.brushmv{animation-name:brushmv}@keyframes brushmv{0%,3%{transform:translateY(0)}17%{transform:translateY(600px)}22%,100%{transform:translateY(600px)}}
+.mudrev{transform-origin:1060px 450px;animation-name:mudrev;animation-delay:5s}@keyframes mudrev{0%,4%{transform:scaleX(0)}11%,100%{transform:scaleX(1)}}
+.knifemv{animation-name:knifemv}@keyframes knifemv{0%,4%{transform:translateX(0)}11%{transform:translateX(240px)}14%{transform:translateX(240px) translateY(-30px)}18%,100%{transform:translateX(0) translateY(0)}}
+.nail{animation-name:nail;animation-timing-function:step-end}@keyframes nail{0%{transform:translateY(0)}5%{transform:translateY(16px)}10%{transform:translateY(32px)}15%,100%{transform:translateY(48px)}}
+.ham4{transform-origin:1425px 590px;animation-name:ham4;animation-timing-function:linear}@keyframes ham4{0%{transform:rotate(-30deg)}2.5%{transform:rotate(-20deg)}5%{transform:rotate(-72deg)}7.5%{transform:rotate(-20deg)}10%{transform:rotate(-74deg)}12.5%{transform:rotate(-20deg)}15%{transform:rotate(-77deg)}18%,100%{transform:rotate(-35deg)}}
+.screwmv,.drivermv{animation-name:sink;animation-timing-function:linear}@keyframes sink{0%,3%{transform:translateY(0)}16%,100%{transform:translateY(200px)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin .3s steps(2) infinite}@keyframes spin{from{transform:scaleX(1)}to{transform:scaleX(-3)}}
+.twist{transform-box:fill-box;transform-origin:center;animation:twist .3s ease-in-out infinite alternate}@keyframes twist{from{transform:scaleX(1)}to{transform:scaleX(.7)}}
+.nut{transform-origin:1150px 450px;animation-name:nut;animation-timing-function:linear}
+.wrench{transform-origin:1150px 450px;animation-name:wrench;animation-timing-function:linear}
+@keyframes nut{0%,3%{transform:rotate(0)}7%{transform:rotate(60deg)}7.01%,8%{transform:rotate(0)}12%{transform:rotate(60deg)}12.01%,13%{transform:rotate(0)}17%{transform:rotate(60deg)}17.01%,100%{transform:rotate(0)}}
+@keyframes wrench{0%,3%{transform:rotate(0)}7%{transform:rotate(60deg)}8%{transform:rotate(0)}12%{transform:rotate(60deg)}13%{transform:rotate(0)}17%{transform:rotate(60deg)}18%,100%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.sc,.grain,.now i,.roll,.knife,.ham,.ham2,.ham3,.drive,.walk,.stroke,.paint,.act,.spin,.twist,.draw *,.lever,.bead,.gun{animation:none}.sc.d0,.now i.d0{opacity:1}.bead{stroke-dashoffset:0}}
 /* services */
 .services{background:var(--deep);color:var(--cream)}
 .services h2,.services .lab{color:var(--cream)}
@@ -257,36 +272,40 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <g class="art" stroke="#2A2A1C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
 <g class="sc d0">
 <rect x="700" y="0" width="900" height="900" fill="#4A4A33" stroke="none"/>
-<rect x="840" y="110" width="250" height="600" fill="#B9AC86" opacity=".3" stroke="none"/>
-<rect class="paint" x="1100" y="110" width="270" height="600" fill="#B9AC86" opacity=".55" stroke="none"/>
-<g class="stroke"><image href="{{ '/assets/tools/brush.png' | relative_url }}" x="1080" y="40" width="350" height="406"/></g>
+<rect x="880" y="150" width="160" height="600" fill="#B9AC86" opacity=".45" stroke="none"/>
+<rect class="act coat" x="1035" y="150" width="150" height="600" style="fill:#C9BA8E" opacity=".55" stroke="none"/>
+<g class="act brushmv"><g transform="translate(1135 150) rotate(130) scale(.8) translate(-314 -70)"><image href="{{ '/assets/tools/brush.png' | relative_url }}" width="387" height="449"/></g></g>
 </g>
 <g class="sc d1">
 <rect x="700" y="0" width="900" height="900" fill="#4A4A33" stroke="none"/>
-<path d="M1060 360 l40 -20 30 30 -10 40 30 30 -40 20 -40 -20 -30 10 -20 -40z" fill="#2A2A1C"/>
-<rect x="990" y="300" width="230" height="230" fill="#BFB494" opacity=".85"/>
-<g class="knife"><image href="{{ '/assets/tools/putty.png' | relative_url }}" x="1040" y="420" width="160" height="313"/></g>
+<rect x="900" y="200" width="500" height="500" fill="#5D5D3F" stroke="none"/>
+<path d="M1120 410 l40 -22 34 30 -8 40 26 28 -42 22 -40 -22 -32 10 -18 -44z" style="fill:#1E1E14"/>
+<g clip-path="url(#mudclip)"><path d="M1080 380 q90 -60 170 0 q30 80 -10 150 q-90 40 -160 -10 q-30 -70 0 -140z" style="fill:#CFC29C" opacity=".9" stroke="none"/></g>
+<g class="act knifemv"><g transform="translate(1000 375) rotate(-18) scale(.62)"><image href="{{ '/assets/tools/putty.png' | relative_url }}" width="261" height="510"/></g></g>
 </g>
 <g class="sc d2">
 <rect x="700" y="0" width="900" height="720" fill="#4A4A33" stroke="none"/><rect x="700" y="720" width="900" height="180" fill="#2F2F21" stroke="none"/>
-<rect x="700" y="610" width="900" height="110" fill="#B8894A"/><path d="M700 632 H1600" stroke="#E5B35A" stroke-width="4"/>
-<circle cx="900" cy="666" r="7" fill="#E5CFA6"/><circle cx="1060" cy="666" r="7" fill="#E5CFA6"/>
-<rect x="1006" y="560" width="10" height="52" fill="#E5CFA6"/><rect x="994" y="552" width="34" height="10" rx="3" fill="#E5CFA6"/>
-<g class="ham3"><image href="{{ '/assets/tools/hammer.png' | relative_url }}" x="1330" y="170" width="190" height="424"/></g>
+<g class="act nail"><rect x="1006" y="560" width="10" height="60" style="fill:#E5CFA6" stroke="none"/><rect x="994" y="552" width="34" height="10" rx="3" style="fill:#E5CFA6" stroke="none"/></g>
+<rect x="700" y="610" width="900" height="110" style="fill:#4A4A33" stroke="none"/><rect x="700" y="610" width="900" height="110" fill="#B8894A"/><path d="M700 632 H1600" stroke="#E5B35A" stroke-width="4"/>
+<circle cx="900" cy="666" r="7" fill="#E5CFA6"/><circle cx="1180" cy="666" r="7" fill="#E5CFA6"/>
+<g class="act ham4"><image href="{{ '/assets/tools/hammer.png' | relative_url }}" x="1330" y="170" width="190" height="424"/></g>
 </g>
 <g class="sc d3">
 <rect x="700" y="0" width="900" height="900" fill="#43432E" stroke="none"/>
-<rect x="960" y="0" width="320" height="900" fill="#5D5D3F"/>
-<rect x="1060" y="130" width="120" height="240" rx="8" fill="#E5CFA6" opacity=".9"/>
-<circle cx="1120" cy="180" r="10" fill="#2A2A1C" stroke="none"/><circle cx="1120" cy="320" r="10" fill="#2A2A1C" stroke="none"/>
-<g class="drive"><image href="{{ '/assets/tools/screwdriver.png' | relative_url }}" x="1082" y="322" width="76" height="513"/></g>
+<g class="act screwmv"><g class="spin"><image href="{{ '/assets/tools/screw.png' | relative_url }}" x="1128" y="376" width="44" height="204"/></g></g>
+<g class="act drivermv"><g class="twist"><image href="{{ '/assets/tools/screwdriver.png' | relative_url }}" x="1124" y="24" width="52" height="351" transform="rotate(180 1150 200)"/></g></g>
+<rect x="760" y="580" width="840" height="140" style="fill:#43432E" stroke="none"/><rect x="760" y="580" width="840" height="140" fill="#B8894A"/><path d="M760 604 H1600 M760 690 H1600" stroke="#E5B35A" stroke-width="3"/>
+<rect x="700" y="720" width="900" height="180" fill="#2F2F21" stroke="none"/>
 </g>
 <g class="sc d4">
-<rect x="700" y="0" width="900" height="720" fill="#4A4A33" stroke="none"/><rect x="700" y="720" width="900" height="180" fill="#2F2F21" stroke="none"/>
-<g class="walk"><image href="{{ '/assets/tools/boots.png' | relative_url }}" x="1020" y="420" width="333" height="305"/></g>
-<image href="{{ '/assets/tools/pliers.png' | relative_url }}" x="900" y="120" width="404" height="154" opacity=".7" transform="rotate(-8 1100 200)"/>
+<rect x="700" y="0" width="900" height="900" fill="#4A4A33" stroke="none"/>
+<rect x="960" y="300" width="380" height="300" rx="14" fill="#5D5D3F"/>
+<circle cx="1010" cy="350" r="10" fill="#2F2F21"/><circle cx="1290" cy="350" r="10" fill="#2F2F21"/><circle cx="1010" cy="550" r="10" fill="#2F2F21"/><circle cx="1290" cy="550" r="10" fill="#2F2F21"/>
+<g class="act nut"><path d="M1150 393 l49.4 28.5 v57 l-49.4 28.5 -49.4 -28.5 v-57z" fill="#E5CFA6"/><circle cx="1150" cy="450" r="24" fill="#8C8466"/><circle cx="1150" cy="450" r="24" fill="none" stroke-width="3"/></g>
+<g class="act wrench"><path fill="#E5CFA6" fill-rule="evenodd" d="M1150 362 a88 88 0 1 1 -0.1 0z M1150 389 l52.8 30.5 v61 l-52.8 30.5 -52.8 -30.5 v-61z"/><path d="M1225 422 L1530 352 q30 -6 36 22 l4 18 q6 28 -22 34 L1243 496z" fill="#E5CFA6"/><path d="M1262 440 L1520 382 M1268 462 L1526 404" stroke-width="3" fill="none"/><text x="1395" y="430" transform="rotate(-12.8 1395 430)" font-family="Oswald,sans-serif" font-size="22" fill="#2A2A1C" stroke="none" text-anchor="middle" letter-spacing="3">19 MM</text></g>
 </g>
 </g>
+<defs><clipPath id="mudclip"><rect class="act mudrev" x="1060" y="340" width="230" height="240"/></clipPath></defs>
 <rect class="grain" width="1600" height="900" filter="url(#gr)"/>
 <rect width="1600" height="900" fill="url(#vg)"/>
 </svg>
@@ -305,7 +324,7 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <ul class="facts">{% for h in b.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
 </div>
 </div>
-<div class="now" aria-hidden="true">Specialty<span><i class="d0">Interior painting</i><i class="d1">Drywall hole patching</i><i class="d2">Baseboard &amp; trim</i><i class="d3">Door hardware</i><i class="d4">On time, every time</i></span></div>
+<div class="now" aria-hidden="true">Specialty<span><i class="d0">Interior painting</i><i class="d1">Drywall hole patching</i><i class="d2">Trim &amp; carpentry</i><i class="d3">Assembly &amp; mounting</i><i class="d4">Fixtures &amp; small repairs</i></span></div>
 </section>
 
 {%- assign s = site.data.services %}
