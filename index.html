@@ -231,7 +231,7 @@ dd{margin:0;overflow-wrap:anywhere}
 .blank{font-style:italic;color:var(--muted);border-bottom:2px dashed var(--gold);padding-bottom:1px}
 footer a{color:inherit}
 footer{background:var(--deeper);color:var(--cream);text-align:center;padding:36px 16px 44px}
-footer .script{font-size:38px;color:var(--gold2);margin:0}
+footer .fname{font:400 30px/1.1 Bevan,Georgia,serif;color:#EFE4CE;margin:0}footer .script{font-size:36px;color:var(--gold2);margin:0 auto 6px}footer .ftag{font-style:italic}
 footer p{margin:6px auto;font-size:15px;max-width:none}
 @media(max-width:600px){nav a{padding:12px 6px;font-size:13px;letter-spacing:.1em}header .btn{order:-1;width:100%;min-height:42px;padding:8px 14px;font-size:14px;letter-spacing:.12em}nav{width:100%;justify-content:center}.brand span{font-size:15px}.bar{flex-wrap:nowrap;gap:8px;padding:8px 12px}nav{width:auto;flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;flex:none}header .btn{order:0;width:auto;flex:none;padding:8px 14px;font-size:13px;letter-spacing:.1em}.hero .lab{line-height:1.6}header .btn{display:none}.tlsep{display:none}.tlp{display:block}nav{flex-wrap:wrap;justify-content:center;overflow:visible;-webkit-mask-image:none;gap:0 2px}nav a{padding:10px 7px;letter-spacing:.1em}}
 .portrait.has-photo{padding:0;border:0;overflow:hidden;background:none}
@@ -437,9 +437,10 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 </main>
 
 <footer>
-<p class="script">{{ b.business_name }}</p>
-<p>{{ b.business_name_script }} · {{ b.service_area | split: "," | first }}, Ontario · <a href="tel:+1{{ tel }}" aria-label="Call {{ b.phone }}">{{ ph }}</a></p>
-<p>{{ b.tagline }}</p>
+<p class="fname">{{ b.business_name }}</p>
+<p class="script">{{ b.business_name_script }}</p>
+<p class="ftag">{{ b.tagline }}</p>
+<p><a href="tel:+1{{ tel }}" aria-label="Call {{ b.phone }}">{{ ph }}</a></p>
 {% if b.legal_name.size > 0 %}<p class="legal">© {{ site.time | date: "%Y" }} {{ b.legal_name }}</p>{% endif %}
 </footer>
 <script>(()=>{const mq=matchMedia("(max-width:760px)");const secs=[...document.querySelectorAll(".sgrid section")];const set=(sec,open)=>{sec.classList.toggle("shut",!open);sec.querySelector(".sgt").setAttribute("aria-expanded",open)};const apply=()=>secs.forEach(x=>set(x,!mq.matches));apply();mq.addEventListener("change",apply);secs.forEach(x=>x.querySelector(".sgt").addEventListener("click",()=>{if(mq.matches)set(x,x.classList.contains("shut"))}))})()</script>
