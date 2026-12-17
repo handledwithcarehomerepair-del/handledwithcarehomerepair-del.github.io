@@ -1,0 +1,29 @@
+# Copies 5-star Google reviews onto the website once a day.
+# Set up once: add the secrets GOOGLE_PLACES_API_KEY and GOOGLE_PLACE_ID
+# (Settings > Secrets and variables > Actions). Until then this does nothing.
+name: Update Google reviews
+
+on:
+  schedule:
+    - cron: "17 11 * * *" # every day, about 6 a.m. in London, Ontario
+  workflow_dispatch: # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  reviews:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch 5-star reviews from Google
+        env:
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          GOOGLE_PLACE_ID: ${{ secrets.GOOGLE_PLACE_ID }}
+        run: python3 scripts/fetch_google_reviews.py
+      - name: Save new reviews
+        run: |
+          git config user.name "google-reviews"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/google_reviews.json
+          git diff --cached --quiet || { git commit -m "Update Google reviews"; git push; }
