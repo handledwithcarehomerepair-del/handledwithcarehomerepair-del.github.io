@@ -1,4 +1,4 @@
-show_draft_banner: true
+show_draft_banner: false
 draft_banner_text: Draft preview, not live. Dashed boxes mark photos and details still to add.
 business_name: Handled With Care
 business_name_script: Home Repair
