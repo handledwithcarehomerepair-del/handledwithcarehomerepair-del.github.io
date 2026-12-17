@@ -150,7 +150,7 @@ header,.hero::before{background-image:url("{{ '/assets/paper-light.svg' | relati
 .feat p{margin:0;font-size:15px}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .sgrid section{background:#ffffff0d;border:1px solid #EFE4CE33;border-radius:14px;padding:20px 22px}
-.sgrid h3{color:var(--gold2)}
+.sgrid h3{color:var(--gold2)}.sgt{all:unset;display:block;width:100%;cursor:default}@media(max-width:760px){.sgrid{gap:12px}.sgrid section{padding:16px 18px}.sgt{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}.sgt::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold2);background:no-repeat center/12px url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 8%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 fill=%27none%27 stroke=%27%23E5B35A%27 stroke-width=%272%27/%3E%3C/svg%3E");transition:transform .2s}.sgt[aria-expanded=true]::after{transform:rotate(180deg)}.sgt:focus-visible{outline:2px solid var(--gold2);outline-offset:4px;border-radius:6px}.sgrid section.shut ul{display:none}.sgrid section .desc{margin-bottom:0}.sgrid section:not(.shut) .desc{margin-bottom:10px}}
 .sgrid ul{margin:0;padding:0;list-style:none}
 .sgrid li{padding:5px 0 5px 20px;position:relative;border-bottom:1px dashed #EFE4CE26}
 .sgrid li:last-child{border:0}
@@ -343,7 +343,7 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <h2>Services</h2>
 <p style="margin:0 0 30px">{{ s.intro }} Underlined services have job photos. Tap one to see them.</p>
 {%- assign gp = site.data.gallery.photos %}
-<div class="sgrid">{% for g in s.groups %}<section><h3>{{ g.name }}</h3>{% if g.description.size > 0 %}<p class="desc">{{ g.description }}</p>{% endif %}<ul>{% for i in g.items %}{% assign hits = gp | where_exp: "p", "p.services contains i" %}<li>{% if hits.size > 0 %}{% assign h = hits | first %}{% if h.after.size > 0 %}{% assign th = h.after %}{% else %}{% assign th = h.before %}{% endif %}<a class="svlink" href="#work-{{ i | slugify }}" data-svc="{{ i | slugify }}" data-name="{{ i }}" data-src="{{ th | relative_url }}" title="See photos">{{ i }}</a>{% else %}{{ i }}{% endif %}</li>{% endfor %}</ul></section>{% endfor %}</div>
+<div class="sgrid">{% for g in s.groups %}<section><h3><button class="sgt" type="button" aria-expanded="true">{{ g.name }}</button></h3>{% if g.description.size > 0 %}<p class="desc">{{ g.description }}</p>{% endif %}<ul>{% for i in g.items %}{% assign hits = gp | where_exp: "p", "p.services contains i" %}<li>{% if hits.size > 0 %}{% assign h = hits | first %}{% if h.after.size > 0 %}{% assign th = h.after %}{% else %}{% assign th = h.before %}{% endif %}<a class="svlink" href="#work-{{ i | slugify }}" data-svc="{{ i | slugify }}" data-name="{{ i }}" data-src="{{ th | relative_url }}" title="See photos">{{ i }}</a>{% else %}{{ i }}{% endif %}</li>{% endfor %}</ul></section>{% endfor %}</div>
 </div>
 </section>
 
@@ -441,6 +441,7 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <p>{{ b.tagline }}</p>
 {% if b.legal_name.size > 0 %}<p class="legal">© {{ site.time | date: "%Y" }} {{ b.legal_name }}</p>{% endif %}
 </footer>
+<script>(()=>{const mq=matchMedia("(max-width:760px)");const secs=[...document.querySelectorAll(".sgrid section")];const set=(sec,open)=>{sec.classList.toggle("shut",!open);sec.querySelector(".sgt").setAttribute("aria-expanded",open)};const apply=()=>secs.forEach(x=>set(x,!mq.matches));apply();mq.addEventListener("change",apply);secs.forEach(x=>x.querySelector(".sgt").addEventListener("click",()=>{if(mq.matches)set(x,x.classList.contains("shut"))}))})()</script>
 <a class="totop" href="#top" aria-label="Back to the top">&uarr; Back to top</a>
 <script>(()=>{const t=document.querySelector(".totop");const f=()=>t.classList.toggle("show",scrollY>600);addEventListener("scroll",f,{passive:true});f();t.addEventListener("click",e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})})})()</script>
 
