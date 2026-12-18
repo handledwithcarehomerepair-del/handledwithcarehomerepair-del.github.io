@@ -34,6 +34,7 @@ content:
     path: _data/services.yml
     fields:
       - { name: intro, label: Intro line, type: string }
+      - { name: intro_note, label: Second intro line, type: string }
       - name: groups
         label: Service list (groups)
         type: object
