@@ -80,7 +80,7 @@ who_i_help:
 - name: Landlords & property managers
   description: Repairs between tenants, seasonal check-ups and the ongoing upkeep that keeps your units ready to rent.
 - name: Small commercial
-  description: Repairs, painting and maintenance for small offices and shops, with after-hours work available by arrangement.
+  description: Repairs, painting and maintenance for small offices and shops.
 seasons_intro: A few jobs at the right time of year save a lot of repairs later. Any of these can go on one visit.
 seasons:
 - name: Spring
