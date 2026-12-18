@@ -483,7 +483,7 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <script>(()=>{const d=document.getElementById("qd"),f=document.getElementById("qf");if(!d||!d.showModal)return;
 document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(!f.src)f.src=a.href;d.showModal()}));
 document.getElementById("qx").addEventListener("click",()=>d.close());
-addEventListener("blur",()=>setTimeout(()=>{if(d.open&&document.activeElement===f)d.classList.add("open")},0));
+addEventListener("blur",()=>setTimeout(()=>{if(d.open&&document.activeElement===f)d.classList.add("open")},400));
 d.addEventListener("click",e=>{if(e.target===d)d.close()})})()</script>
 {% endif %}
 <dialog id="lb" class="lb" aria-label="Photo viewer">
