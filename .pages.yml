@@ -149,13 +149,14 @@ content:
     type: file
     path: _data/reviews.yml
     fields:
-      - { name: intro, label: Text above the reviews, type: text }
+      - { name: intro, label: Text above the reviews, type: text, description: "5-star reviews from your Google profile are added on their own once a day, next to any you type here." }
       - name: reviews
         type: object
         list: true
         fields:
           - { name: name, label: Client name, type: string, description: "For example: Sarah, London" }
           - { name: text, label: What they said, type: text }
+          - { name: rating, label: Stars (1 to 5), type: number, description: "Only 5-star reviews show on the site. Leave empty for 5." }
 
   - name: credentials
     label: Credentials, insurance & WSIB
