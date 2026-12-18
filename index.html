@@ -130,7 +130,7 @@ background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 60p
 .qd.open .qw{height:min(820px,100dvh)}
 .qd.open iframe{top:0;height:100%}
 @media(max-width:760px){.qd{width:100vw}.qd .qw{border-radius:0}}
-@media(max-width:599px){.qd .qw{height:min(640px,100dvh)}.qd iframe{top:-73px;height:calc(100% + 240px)}}
+@media(max-width:599px){.qd .qw{height:calc(560px * var(--qs,.625))}.qd iframe{width:600px;height:877px;transform:scale(var(--qs,.625));transform-origin:0 0}.qd.open .qw{height:100dvh}.qd.open iframe{width:100%;height:100%;transform:none}}
 .lb{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#14140ef2;color:#EFE4CE}
 .lb[open]{display:flex;align-items:center;justify-content:center}
 .lb::backdrop{background:#000000b3}
@@ -482,7 +482,8 @@ document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click"
 document.getElementById("qx").addEventListener("click",()=>d.close());
 d.addEventListener("close",()=>{if(d.classList.contains("open")){d.classList.remove("open");f.src=f.src}});
 addEventListener("blur",()=>setTimeout(()=>{if(d.open&&document.activeElement===f)d.classList.add("open")},400));
-d.addEventListener("click",e=>{if(e.target===d)d.close()})})()</script>
+d.addEventListener("click",e=>{if(e.target===d)d.close()});
+const sc=()=>d.style.setProperty("--qs",Math.min(1,(d.clientWidth||innerWidth)/600));addEventListener("resize",sc);d.addEventListener("toggle",sc);document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click",sc))})()</script>
 {% endif %}
 <dialog id="lb" class="lb" aria-label="Photo viewer">
 <button type="button" class="lbx" id="lbx" aria-label="Close">×</button>
