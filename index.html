@@ -121,13 +121,18 @@ background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 60p
 .flute{animation:flute 0.36s linear infinite}.f0{animation-delay:-0.000s}.f1{animation-delay:-0.060s}.f2{animation-delay:-0.120s}.f3{animation-delay:-0.180s}.f4{animation-delay:-0.240s}.f5{animation-delay:-0.300s}@keyframes flute{0.00%{transform:translateX(0.0px);opacity:1.00}8.33%{transform:translateX(16.5px);opacity:0.87}16.67%{transform:translateX(28.6px);opacity:0.50}25.00%{transform:translateX(33.0px);opacity:0.00}33.33%{transform:translateX(28.6px);opacity:0.00}41.67%{transform:translateX(16.5px);opacity:0.00}50.00%{transform:translateX(0.0px);opacity:0.00}58.33%{transform:translateX(-16.5px);opacity:0.00}66.67%{transform:translateX(-28.6px);opacity:0.00}75.00%{transform:translateX(-33.0px);opacity:0.00}83.33%{transform:translateX(-28.6px);opacity:0.50}91.67%{transform:translateX(-16.5px);opacity:0.87}100.00%{transform:translateX(-0.0px);opacity:1.00}}.slotspin,.tipspin{transform-box:fill-box;transform-origin:50% 0;animation:slotspin 0.18s linear infinite}@keyframes slotspin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.2)}}.d3 .rot{opacity:0;animation:rotvis 32s infinite;animation-delay:27s}.d3 .still{animation:stillvis 32s infinite;animation-delay:27s}@keyframes rotvis{0%,2.34%{opacity:0}2.35%,12.49%{opacity:1}12.5%,100%{opacity:0}}@keyframes stillvis{0%,2.34%{opacity:1}2.35%,12.49%{opacity:0}12.5%,100%{opacity:1}}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin .3s steps(2) infinite}@keyframes spin{from{transform:scaleX(1)}to{transform:scaleX(-3)}}
 .twist{transform-box:fill-box;transform-origin:center;animation:twist .3s ease-in-out infinite alternate}@keyframes twist{from{transform:scaleX(1)}to{transform:scaleX(.7)}}
-.qd{border:0;padding:0;width:min(720px,100vw);height:min(860px,100dvh);max-width:none;max-height:none;border-radius:16px;background:var(--paper);color:var(--ink);overflow:hidden;box-shadow:0 20px 60px #0008}
+.qd{border:0;padding:0;width:min(720px,100vw);height:auto;max-width:none;max-height:none;border-radius:16px;background:var(--paper);color:var(--ink);overflow:hidden;box-shadow:0 20px 60px #0008}
 .qd::backdrop{background:#14140ecc}
 .qd .qh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 18px;border-bottom:1px solid light-dark(#D8C9A3,#3D4330);font:500 16px/1.2 Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .qd .qh a{font:400 13px/1.2 system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--olive);margin-left:auto}
 .qd .qx{border:0;background:none;color:inherit;font-size:30px;line-height:1;cursor:pointer;padding:4px 8px}
-.qd iframe{display:block;border:0;width:100%;height:calc(100% - 54px);background:#fff}
-@media(max-width:760px){.qd{width:100vw;height:100dvh;border-radius:0}}
+.qd .qw{position:relative;overflow:hidden;height:min(560px,calc(100dvh - 54px));background:#191c28}
+.qd iframe{position:absolute;left:0;top:-77px;display:block;border:0;width:100%;height:calc(100% + 77px)}
+.qd.open{height:min(860px,100dvh)}
+.qd.open .qw{height:calc(100% - 54px)}
+.qd.open iframe{top:0;height:100%}
+@media(max-width:760px){.qd{width:100vw;max-height:100dvh;border-radius:0}.qd.open{height:100dvh}}
+@media(max-width:599px){.qd .qw{height:min(640px,calc(100dvh - 54px))}.qd iframe{top:-73px;height:calc(100% + 73px)}}
 .lb{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#14140ef2;color:#EFE4CE}
 .lb[open]{display:flex;align-items:center;justify-content:center}
 .lb::backdrop{background:#000000b3}
@@ -473,11 +478,12 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 
 {% if b.quote_link.size > 0 %}<dialog id="qd" class="qd" aria-label="Request a quote">
 <div class="qh"><span>Request a quote</span><a href="{{ b.quote_link }}" target="_blank" rel="noopener">Open in a new tab</a><button type="button" class="qx" id="qx" aria-label="Close">×</button></div>
-<iframe id="qf" title="Quote request form" loading="lazy"></iframe>
+<div class="qw"><iframe id="qf" title="Quote request form" loading="lazy"></iframe></div>
 </dialog>
 <script>(()=>{const d=document.getElementById("qd"),f=document.getElementById("qf");if(!d||!d.showModal)return;
 document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(!f.src)f.src=a.href;d.showModal()}));
 document.getElementById("qx").addEventListener("click",()=>d.close());
+addEventListener("blur",()=>setTimeout(()=>{if(d.open&&document.activeElement===f)d.classList.add("open")},0));
 d.addEventListener("click",e=>{if(e.target===d)d.close()})})()</script>
 {% endif %}
 <dialog id="lb" class="lb" aria-label="Photo viewer">
