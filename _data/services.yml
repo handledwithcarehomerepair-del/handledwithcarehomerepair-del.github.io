@@ -1,16 +1,5 @@
 intro: Every job gets a written quote before work starts.
 groups:
-- name: Assembly & mounting
-  description: Furniture, TVs, shelves and everything that needs to go on a wall.
-  items:
-  - Flat-pack furniture assembly
-  - TV mounting
-  - Shelving & floating shelves
-  - Curtain rods & blinds
-  - Mirror & picture hanging
-  - Closet organizers & rods
-  - Grab bars & handrails
-  - Playset or shed assembly
 - name: Drywall, painting & finishing
   description: Holes patched, walls finished and paint done with clean lines.
   items:
@@ -74,6 +63,17 @@ groups:
   - Kitchen refresh (backsplash, cabinets, hardware and paint)
   - Room makeovers (flooring, trim and paint)
   - Rental unit refresh between tenants
+- name: Assembly & mounting
+  description: Furniture, TVs, shelves and everything that needs to go on a wall.
+  items:
+  - Flat-pack furniture assembly
+  - TV mounting
+  - Shelving & floating shelves
+  - Curtain rods & blinds
+  - Mirror & picture hanging
+  - Closet organizers & rods
+  - Grab bars & handrails
+  - Playset or shed assembly
 who_i_help:
 - name: Homeowners
   description: 'The to-do list that keeps growing: repairs, painting and the projects you’ve been meaning to get to.'
