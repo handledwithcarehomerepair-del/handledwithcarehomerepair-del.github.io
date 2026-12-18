@@ -9,14 +9,12 @@ groups:
   - Exterior painting & staining
   - Trim painting
   - Caulking & sealing
-  - Wallpaper removal
 - name: Carpentry, doors & windows
   description: Doors that close properly, trim that lines up, and cabinets that work like new.
   items:
   - Interior door hanging & adjusting
   - Lock & door hardware replacement
   - Baseboard & trim install
-  - Cabinet hinge & drawer repair
   - Cabinet installation
   - Squeaky floor repair
 - name: Flooring & tile
@@ -46,7 +44,6 @@ groups:
   - Dryer vent cleaning
   - Gap sealing & pest proofing
   - Seasonal home check-ups
-  - Rental turnover repairs
 - name: Feature walls & custom builds
   description: One-of-a-kind projects that make a space your own, designed with you and built to fit.
   items:
@@ -57,9 +54,9 @@ groups:
   - Window seats & reading nooks
   - Custom closet & pantry builds
 - name: Small renovations
-  description: When a room needs more than a quick fix. We'll walk through it together and plan the work around how you use the space.
+  description: When a room needs more than a quick fix. We'll walk through and plan it together to create your dream space.
   items:
-  - Bathroom refresh (tile, paint, trim and accessories)
+  - Bathroom refresh (flooring, paint, trim and accessories)
   - Kitchen refresh (backsplash, cabinets, hardware and paint)
   - Room makeovers (flooring, trim and paint)
   - Rental unit refresh between tenants
