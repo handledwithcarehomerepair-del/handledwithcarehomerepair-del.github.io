@@ -352,7 +352,7 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <div class="wrap">
 <div class="lab">What I do</div>
 <h2>Services</h2>
-<p style="margin:0 0 30px">{{ s.intro }} Underlined services have job photos. Tap one to see them.</p>
+<p style="margin:0 0 30px">{{ s.intro }}</p>
 {%- assign gp = site.data.gallery.photos %}
 <div class="sgrid">{% for g in s.groups %}<section><h3><button class="sgt" type="button" aria-expanded="true">{{ g.name }}</button></h3>{% if g.description.size > 0 %}<p class="desc">{{ g.description }}</p>{% endif %}<ul>{% for i in g.items %}{% assign hits = gp | where_exp: "p", "p.services contains i" %}<li>{% if hits.size > 0 %}{% assign h = hits | first %}{% if h.after.size > 0 %}{% assign th = h.after %}{% else %}{% assign th = h.before %}{% endif %}<a class="svlink" href="#work-{{ i | slugify }}" data-svc="{{ i | slugify }}" data-name="{{ i }}" data-src="{{ th | relative_url }}" title="See photos">{{ i }}</a>{% else %}{{ i }}{% endif %}</li>{% endfor %}</ul></section>{% endfor %}</div>
 </div>
