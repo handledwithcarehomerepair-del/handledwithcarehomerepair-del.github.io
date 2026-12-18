@@ -130,7 +130,7 @@ background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 60p
 .qd.open .qw{height:min(820px,100dvh)}
 .qd.open iframe{top:0;height:100%}
 @media(max-width:760px){.qd{width:100vw}.qd .qw{border-radius:0}}
-@media(max-width:599px){.qd .qw{height:calc(560px * var(--qs,.625))}.qd iframe{width:600px;height:877px;transform:scale(var(--qs,.625));transform-origin:0 0}.qd.open .qw{height:100dvh}.qd.open iframe{width:100%;height:100%;transform:none}}
+@media(max-width:599px){.qd .qw{height:calc(560px * var(--qs,.625))}.qd iframe{width:600px;height:877px;top:calc(-77px * var(--qs,.625));transform:scale(var(--qs,.625));transform-origin:0 0}.qd.open .qw{height:100dvh}.qd.open iframe{width:100%;height:100%;top:0;transform:none}}
 .lb{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#14140ef2;color:#EFE4CE}
 .lb[open]{display:flex;align-items:center;justify-content:center}
 .lb::backdrop{background:#000000b3}
@@ -217,7 +217,9 @@ figcaption{margin-top:8px;font-style:italic;font-size:16px}
 /* credentials */
 .creds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:10px}
 .cred{background:var(--paper);border-radius:14px;padding:20px 22px;border:1px solid light-dark(#D8C9A3,#3D4330);display:flex;flex-direction:column;gap:8px}
-.cred svg{width:34px;height:34px;color:var(--gold)}
+.cred svg{width:34px;height:34px;color:var(--gold);flex:none}
+.cred .ch{display:flex;align-items:center;gap:12px}
+.cred h3{margin:0}
 .cred p{margin:0;font-size:16px}
 .st{align-self:flex-start;font:500 12px/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--gold2);color:#2a2a1c}
 .st.ok{background:var(--deep);color:var(--cream)}
@@ -457,7 +459,7 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <div class="lab">Peace of mind</div>
 <h2>Credentials</h2>
 <p>{{ c.intro }}</p>
-<div class="creds-grid">{% for i in c.items %}<div class="cred"><svg viewBox="0 0 34 34" aria-hidden="true">{% case i.icon %}{% when "hard hat" %}<path d="M5 24h24M8 24v-4a9 9 0 0 1 18 0v4M14 11V8h6v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>{% when "checkmark" %}<rect x="5" y="5" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m11 17 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>{% else %}<path d="M17 3 30 8v9c0 8-6 13-13 15C10 30 4 25 4 17V8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m11 17 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>{% endcase %}</svg><h3>{{ i.title }}</h3>{% if i.description.size > 0 %}<p>{{ i.description }}</p>{% endif %}{% if i.status.size > 0 %}<span class="st{% if i.done %} ok{% endif %}">{{ i.status }}</span>{% endif %}</div>{% endfor %}</div>
+<div class="creds-grid">{% for i in c.items %}<div class="cred"><div class="ch"><svg viewBox="0 0 34 34" aria-hidden="true">{% case i.icon %}{% when "hard hat" %}<path d="M5 24h24M8 24v-4a9 9 0 0 1 18 0v4M14 11V8h6v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>{% when "checkmark" %}<rect x="5" y="5" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m11 17 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>{% else %}<path d="M17 3 30 8v9c0 8-6 13-13 15C10 30 4 25 4 17V8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m11 17 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>{% endcase %}</svg><h3>{{ i.title }}</h3></div>{% if i.description.size > 0 %}<p>{{ i.description }}</p>{% endif %}{% if i.status.size > 0 %}<span class="st{% if i.done %} ok{% endif %}">{{ i.status }}</span>{% endif %}</div>{% endfor %}</div>
 {% if c.note.size > 0 %}<p class="fine">{{ c.note }}</p>{% endif %}
 </div>
 </section>
