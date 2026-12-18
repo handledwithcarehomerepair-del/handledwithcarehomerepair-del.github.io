@@ -28,7 +28,7 @@
 --gold:#CC9D55;--gold2:#E5B35A;--cream:#EFE4CE;--deep:#5D5D3F;--deeper:#393927;--muted:light-dark(#5E5D48,#BDB59B)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:12px;scroll-behavior:smooth}
+html{scroll-padding-top:calc(var(--hh,0px) + 12px);scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lora,Georgia,serif;overflow-x:clip}
 a{color:inherit}
@@ -42,7 +42,9 @@ p{max-width:68ch}
 .draft{background:var(--gold2);color:#2a2a1c;font:500 14px/1.4 Oswald,sans-serif;letter-spacing:.05em;text-align:center;padding:8px 16px}
 .draft b{font-weight:600}
 /* top bar */
-header{position:relative;z-index:5;background:var(--deep);color:var(--cream)}
+header{position:sticky;top:0;z-index:30;background:var(--deep);color:var(--cream);transition:transform .25s ease,box-shadow .25s}
+header.stuck{box-shadow:0 4px 14px #0005}
+@media(max-width:760px){header.hide{transform:translateY(-100%)}}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px max(5vw,16px);max-width:1280px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand svg{width:40px;height:40px;flex:none}
@@ -194,7 +196,7 @@ header,.hero::before{background-image:url("{{ '/assets/paper-light.svg' | relati
 .seasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:10px}
 .season h3{display:flex;align-items:center;gap:10px}
 .season svg{width:28px;height:28px;color:var(--gold);flex:none}
-.faqem{white-space:nowrap;font-size:min(1em,3.7vw);color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}.totop{position:fixed;right:18px;bottom:18px;z-index:20;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:999px;background:var(--gold2);color:#2a2a1c;font:600 14px/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;box-shadow:0 6px 18px #0006;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s}.totop.show{opacity:1;pointer-events:auto;transform:none}.totop:hover{background:#f0c26b}
+.faqem{white-space:nowrap;font-size:min(1em,3.7vw);color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
 .faq details{background:var(--bg);border:1px solid light-dark(#D8C9A3,#3D4330);border-radius:12px;margin-bottom:10px;max-width:860px}
 .faq summary{cursor:pointer;padding:16px 20px;font:600 18px/1.3 Oswald,sans-serif;letter-spacing:.03em;color:var(--olive);list-style:none;min-height:44px}
 .faq summary::-webkit-details-marker{display:none}
@@ -478,8 +480,11 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 {% if b.legal_name.size > 0 %}<p class="legal">© {{ site.time | date: "%Y" }} {{ b.legal_name }}</p>{% endif %}
 </footer>
 <script>(()=>{const mq=matchMedia("(max-width:760px)");const secs=[...document.querySelectorAll(".sgrid section")];const set=(sec,open)=>{sec.classList.toggle("shut",!open);sec.querySelector(".sgt").setAttribute("aria-expanded",open)};const apply=()=>secs.forEach(x=>set(x,!mq.matches));apply();mq.addEventListener("change",apply);secs.forEach(x=>x.querySelector(".sgt").addEventListener("click",()=>{if(mq.matches)set(x,x.classList.contains("shut"))}))})()</script>
-<a class="totop" href="#top" aria-label="Back to the top">&uarr; Back to top</a>
-<script>(()=>{const t=document.querySelector(".totop");const f=()=>t.classList.toggle("show",scrollY>600);addEventListener("scroll",f,{passive:true});f();t.addEventListener("click",e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})})})()</script>
+<script>(()=>{const h=document.querySelector("header");if(!h)return;const r=document.documentElement,mq=matchMedia("(max-width:760px)");let y0=scrollY;
+const hh=()=>r.style.setProperty("--hh",h.offsetHeight+"px");hh();addEventListener("resize",hh);
+addEventListener("scroll",()=>{const y=scrollY;h.classList.toggle("stuck",y>4);if(!mq.matches||y<h.offsetHeight){h.classList.remove("hide")}else if(y>y0+6){h.classList.add("hide")}else if(y<y0-6){h.classList.remove("hide")}if(Math.abs(y-y0)>6||y<h.offsetHeight)y0=y},{passive:true});
+h.addEventListener("focusin",()=>h.classList.remove("hide"));
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||!mq.matches)return;const t=document.getElementById(a.getAttribute("href").slice(1));if(t)r.style.setProperty("--hh",t.getBoundingClientRect().top>0?"0px":h.offsetHeight+"px")},true)})()</script>
 
 {% if b.quote_link.size > 0 %}<dialog id="qd" class="qd" aria-label="Request a quote">
 <button type="button" class="qx" id="qx" aria-label="Close">×</button><div class="qw"><div class="qi"><iframe id="qf" title="Quote request form" loading="lazy"></iframe></div></div>
