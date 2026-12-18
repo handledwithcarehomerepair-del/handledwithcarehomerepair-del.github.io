@@ -261,6 +261,9 @@ a[href^="tel:"]{white-space:nowrap}
 footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 @media(max-width:600px){.strip{gap:16px}.strip figure,.strip figure.wide{flex:0 0 100%;max-width:100%;scroll-snap-stop:always}.strip .shot.one{display:flex;justify-content:center}}
 </style>
+{%- if b.goatcounter_code.size > 0 %}
+<script data-goatcounter="https://{{ b.goatcounter_code }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{%- endif %}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -486,6 +489,13 @@ strip.querySelectorAll(":scope>figure img").forEach(i=>{i.style.cursor="zoom-in"
 document.querySelectorAll(".svlink").forEach(t=>t.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();open(Math.max(0,idx(t.dataset.src)))}));
 strip.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}if(e.key==="ArrowRight"){e.preventDefault();go(1)}});
 }
+</script>
+<script>
+/* Lead tracking: counts quote, call, text and email clicks as events in GoatCounter. */
+document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a||!window.goatcounter||!goatcounter.count)return;
+const h=a.getAttribute("href");let k=null;
+if(/fieldvibe\.com/.test(h))k="quote-click";else if(h.startsWith("tel:"))k="call-click";else if(h.startsWith("sms:"))k="text-click";else if(h.startsWith("mailto:"))k="email-click";
+if(k)goatcounter.count({path:k,title:a.textContent.trim().slice(0,60),event:true});});
 </script>
 </body>
 </html>
