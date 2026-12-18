@@ -1,5 +1,9 @@
 # Handled With Care Home Repair website
 
+## Future website edits
+
+- Add a photo of Jon on the job to the About me section (Pages CMS > About me > Photo). The space for it comes back on its own once a photo is added.
+
 ## Changing text and photos (no code)
 
 1. Go to https://app.pagescms.org and sign in with GitHub.

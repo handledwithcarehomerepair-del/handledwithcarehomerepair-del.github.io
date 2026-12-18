@@ -1,4 +1,4 @@
-intro: Every job gets a written quote before work starts.
+intro: From a single repair to a full room refresh. Don't see your job here? Just ask.
 groups:
 - name: Drywall, painting & finishing
   description: Holes patched, walls finished and paint done with clean lines.
@@ -11,7 +11,7 @@ groups:
   - Caulking & sealing
   - Wallpaper removal
 - name: Carpentry, doors & windows
-  description: The finishing carpentry that makes a room feel done.
+  description: Doors that close properly, trim that lines up, and cabinets that work like new.
   items:
   - Interior door hanging & adjusting
   - Lock & door hardware replacement
@@ -28,7 +28,7 @@ groups:
   - Hardwood install & repair
   - Flooring transitions
 - name: Exterior & outdoor
-  description: Decks, fences, gutters and yards kept in shape through every season.
+  description: Decks, fences, gutters and siding kept in good shape, season after season.
   items:
   - Deck repair
   - Deck staining & sealing
@@ -57,7 +57,7 @@ groups:
   - Window seats & reading nooks
   - Custom closet & pantry builds
 - name: Small renovations
-  description: When a room needs more than a quick fix. We'll walk through it together, plan the work, and you get a written quote before anything starts.
+  description: When a room needs more than a quick fix. We'll walk through it together and plan the work around how you use the space.
   items:
   - Bathroom refresh (tile, paint, trim and accessories)
   - Kitchen refresh (backsplash, cabinets, hardware and paint)
@@ -78,7 +78,7 @@ who_i_help:
 - name: Homeowners
   description: 'The to-do list that keeps growing: repairs, painting and the projects you’ve been meaning to get to.'
 - name: Landlords & property managers
-  description: Rental turnover repairs, seasonal check-ups and fix-ups between tenants, with written quotes and proof of insurance and WSIB on request.
+  description: Repairs between tenants, seasonal check-ups and the ongoing upkeep that keeps your units ready to rent.
 - name: Small commercial
   description: Repairs, painting and maintenance for small offices and shops, with after-hours work available by arrangement.
 seasons_intro: A few jobs at the right time of year save a lot of repairs later. Any of these can go on one visit.
