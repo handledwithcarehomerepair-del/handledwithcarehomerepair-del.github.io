@@ -125,13 +125,15 @@ background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 60p
 .qd::backdrop{background:#14140ecc}
 .qd .qx{position:absolute;z-index:2;top:9px;right:9px;width:32px;height:32px;border:0;border-radius:8px;background:#ffffff1f;color:#EFE4CE;font:400 26px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
 .qd.open .qx{background:#fff;color:#514E54}
-.qd .qw{position:relative;overflow:hidden;height:min(560px,100dvh);background:#191c28;border-radius:16px;box-shadow:0 20px 60px #0008}
+.qd .qw{position:relative;overflow:hidden;height:min(560px,100dvh);background:#191c28;border-radius:16px;box-shadow:0 20px 60px #0008;scrollbar-width:none}
+.qd .qw::-webkit-scrollbar{display:none}
+.qd .qi{position:relative;overflow:hidden;height:100%}
 .qd iframe{position:absolute;left:0;top:-77px;display:block;border:0;width:100%;height:calc(100% + 240px)}
-.qd.open .qw{height:min(700px,100dvh)}
+.qd.open .qw{height:min(700px,100dvh);overflow-y:auto;background:#fff}
+.qd.open .qi{height:700px}
 .qd.open iframe{top:0;height:820px}
 @media(max-width:760px){.qd{width:100vw}.qd .qw{border-radius:0}}
 @media(max-width:599px){.qd .qw{height:calc(560px * var(--qs,.625))}.qd iframe{width:600px;height:877px;top:calc(-77px * var(--qs,.625));transform:scale(var(--qs,.625));transform-origin:0 0}.qd.open .qw{height:min(700px,100dvh)}.qd.open iframe{width:100%;height:820px;top:0;transform:none}}
-@media(max-height:700px){.qd.open iframe{height:100%}}
 .lb{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#14140ef2;color:#EFE4CE}
 .lb[open]{display:flex;align-items:center;justify-content:center}
 .lb::backdrop{background:#000000b3}
@@ -478,7 +480,7 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <script>(()=>{const t=document.querySelector(".totop");const f=()=>t.classList.toggle("show",scrollY>600);addEventListener("scroll",f,{passive:true});f();t.addEventListener("click",e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})})})()</script>
 
 {% if b.quote_link.size > 0 %}<dialog id="qd" class="qd" aria-label="Request a quote">
-<div class="qw"><button type="button" class="qx" id="qx" aria-label="Close">×</button><iframe id="qf" title="Quote request form" loading="lazy"></iframe></div>
+<button type="button" class="qx" id="qx" aria-label="Close">×</button><div class="qw"><div class="qi"><iframe id="qf" title="Quote request form" loading="lazy"></iframe></div></div>
 </dialog>
 <script>(()=>{const d=document.getElementById("qd"),f=document.getElementById("qf");if(!d||!d.showModal)return;
 document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(!f.src)f.src=a.href;d.showModal()}));
