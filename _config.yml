@@ -3,5 +3,6 @@ title: Handled With Care Home Repair
 baseurl: ""
 exclude:
   - README.md
+  - CLAUDE.md
   - .pages.yml
   - scripts
