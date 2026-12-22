@@ -1,4 +1,10 @@
 photos:
+- caption: Kitchen renovation. Before and after.
+  before: ''
+  after: /assets/uploads/kitchen-before-after.jpg
+  video: ''
+  services:
+  - Kitchen refresh (backsplash, cabinets, hardware and paint)
 - caption: Hidden bookshelf door
   before: ''
   after: /assets/uploads/hidden-bookshelf-door.jpg
