@@ -1,7 +1,17 @@
 {
-  "rating": 0,
-  "count": 0,
-  "maps_url": "",
-  "updated": "",
-  "reviews": []
+  "rating": 5.0,
+  "count": 1,
+  "maps_url": "https://g.page/r/Ccb-YDlxD6RSEBM",
+  "updated": "2026-12-22",
+  "reviews": [
+    {
+      "id": "manual-sean-snider-2026-12",
+      "name": "Sean Snider",
+      "author_url": "",
+      "rating": 5,
+      "text": "Quality service, punctual, and a professional attitude. How can anyone not like him?",
+      "published": "2026-12-19T00:00:00Z",
+      "review_url": "https://g.page/r/Ccb-YDlxD6RSEBM"
+    }
+  ]
 }
