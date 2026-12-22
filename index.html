@@ -143,6 +143,7 @@ background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 60p
 .lb::backdrop{background:#000000b3}
 .lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:calc(100vw - 140px)}
 .lb img{max-width:100%;max-height:calc(100dvh - 110px);object-fit:contain;border-radius:8px;display:block}
+.lbw{position:relative;max-width:100%}.lbt{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#000000c7;color:#fff;border-radius:8px;padding:9px 18px;font:700 22px/1.1 "DejaVu Sans",Verdana,Arial,sans-serif;text-transform:uppercase;pointer-events:none}.lbt[hidden]{display:none}
 .lb figcaption{font:italic 17px/1.4 Lora,serif;text-align:center}.lbk{font:500 13px/1 Oswald,sans-serif;letter-spacing:.12em;opacity:.7;margin-left:10px;font-style:normal}
 .lbn,.lbx{position:absolute;background:#EFE4CE1f;color:#EFE4CE;border:1px solid #EFE4CE55;border-radius:999px;width:52px;height:52px;font-size:30px;line-height:1;cursor:pointer}
 .lbn{top:50%;transform:translateY(-50%)}.lbp{left:14px}.lbnx{right:14px}.lbx{top:14px;right:14px}
@@ -500,7 +501,7 @@ const sc=()=>d.style.setProperty("--qs",Math.min(1,(d.clientWidth||innerWidth)/6
 <dialog id="lb" class="lb" aria-label="Photo viewer">
 <button type="button" class="lbx" id="lbx" aria-label="Close">×</button>
 <button type="button" class="lbn lbp" id="lbp" aria-label="Previous photo">‹</button>
-<figure><img id="lbi" alt=""><figcaption><span id="lbc"></span> <span class="lbk" id="lbk"></span></figcaption></figure>
+<figure><div class="lbw"><img id="lbi" alt=""><span class="lbt" id="lbt" hidden></span></div><figcaption><span id="lbc"></span> <span class="lbk" id="lbk"></span></figcaption></figure>
 <button type="button" class="lbn lbnx" id="lbn" aria-label="Next photo">›</button>
 </dialog>
 <script>
@@ -519,10 +520,10 @@ document.getElementById("gfall").addEventListener("click",()=>{show(null);histor
 addEventListener("hashchange",fromHash);fromHash();
 /* A side-by-side photo with full versions opens as two photos: tap the left half for before, the right half for after. */
 const pics=[...strip.querySelectorAll(":scope>figure img")].flatMap(i=>{const tile=i.currentSrc||i.src,cap=(i.closest(".gitem").querySelector("figcaption")||{}).textContent||"";
- if(i.dataset.before&&i.dataset.after)return[["Before",i.dataset.before],["After",i.dataset.after]].map(([t,s])=>({tile,src:new URL(s,location.href).href,alt:i.alt+" ("+t+" photo)",cap:t}));
+ if(i.dataset.before&&i.dataset.after)return[["Before",i.dataset.before],["After",i.dataset.after]].map(([t,s])=>({tile,src:new URL(s,location.href).href,alt:i.alt+" ("+t+" photo)",cap,tag:t}));
  return[{tile,src:tile,alt:i.alt,cap}]});
-const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc"),lbk=document.getElementById("lbk");let at=0;
-const paint=()=>{const p=pics[at];lbi.src=p.src;lbi.alt=p.alt;lbc.textContent=p.cap;lbk.textContent=(at+1)+" of "+pics.length};
+const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc"),lbk=document.getElementById("lbk"),lbt=document.getElementById("lbt");let at=0;
+const paint=()=>{const p=pics[at];lbi.src=p.src;lbi.alt=p.alt;lbc.textContent=p.cap;lbt.textContent=p.tag||"";lbt.hidden=!p.tag;lbk.textContent=(at+1)+" of "+pics.length};
 const open=i=>{if(!pics.length)return;at=(i+pics.length)%pics.length;paint();if(!lb.open)lb.showModal()};
 const step=d=>{at=(at+d+pics.length)%pics.length;paint()};
 document.getElementById("lbp").addEventListener("click",()=>step(-1));
