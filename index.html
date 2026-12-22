@@ -447,7 +447,8 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <h2>Contact us</h2>
 <p><b>Phone:</b> <a href="tel:+1{{ tel }}" aria-label="Call {{ b.phone }}">{{ ph }}</a></p>
 <p><b>Email:</b> {% if b.email.size > 0 %}<a href="mailto:{{ b.email }}">{{ b.email }}</a>{% else %}<span class="blank">Business email to add</span>{% endif %}</p>
-<p><b>Hours:</b> {{ b.hours }}</p>
+{% if b.instagram.size > 0 %}<p><b>Instagram:</b> <a href="https://www.instagram.com/{{ b.instagram }}/" target="_blank" rel="noopener">@{{ b.instagram }}</a></p>
+{% endif %}<p><b>Hours:</b> {{ b.hours }}</p>
 <p><b>Area:</b> {{ b.service_area }}</p>
 <a class="btn gold" href="{{ qhref }}"{% if b.quote_link.size > 0 %} data-quote{% endif %}>Request a quote</a>
 </div>
@@ -478,7 +479,8 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <p class="script">{{ b.business_name_script }}</p>
 <p class="ftag">{{ b.tagline }}</p>
 <p><a href="tel:+1{{ tel }}" aria-label="Call {{ b.phone }}">{{ ph }}</a></p>
-{% if b.legal_name.size > 0 %}<p class="legal">© {{ site.time | date: "%Y" }} {{ b.legal_name }}</p>{% endif %}
+{% if b.instagram.size > 0 %}<p><a href="https://www.instagram.com/{{ b.instagram }}/" target="_blank" rel="noopener">Instagram</a></p>
+{% endif %}{% if b.legal_name.size > 0 %}<p class="legal">© {{ site.time | date: "%Y" }} {{ b.legal_name }}</p>{% endif %}
 </footer>
 <script>(()=>{const mq=matchMedia("(max-width:760px)");const secs=[...document.querySelectorAll(".sgrid section")];const set=(sec,open)=>{sec.classList.toggle("shut",!open);sec.querySelector(".sgt").setAttribute("aria-expanded",open)};const apply=()=>secs.forEach(x=>set(x,!mq.matches));apply();mq.addEventListener("change",apply);secs.forEach(x=>x.querySelector(".sgt").addEventListener("click",()=>{if(mq.matches)set(x,x.classList.contains("shut"))}))})()</script>
 <script>(()=>{const h=document.querySelector("header");if(!h)return;const r=document.documentElement,mq=matchMedia("(max-width:760px)");let y0=scrollY;
