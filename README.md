@@ -21,6 +21,10 @@ When the site is ready for customers, open **Business info & contact** and turn 
 - `assets/uploads/`: photos uploaded through Pages CMS.
 - `.pages.yml`: tells Pages CMS which fields to show.
 
+## Happy client counter
+
+In Pages CMS open **Happy client counter** and type your total of paid invoices from FieldVibe. The Reviews section shows the highest milestone reached (100, 500, 1,000 and so on), with a "+" once you pass it. Nothing shows before the first milestone.
+
 ## Google reviews
 
 The Reviews section shows only 5-star reviews. They come from two places:

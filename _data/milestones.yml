@@ -1,0 +1,9 @@
+paid_invoices: 0
+label: jobs done for happy clients
+milestones:
+- 100
+- 500
+- 1000
+- 2500
+- 5000
+- 10000
