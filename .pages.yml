@@ -160,7 +160,7 @@ content:
           - { name: rating, label: Stars (1 to 5), type: number, description: "Only 5-star reviews show on the site. Leave empty for 5." }
 
   - name: credentials
-    label: Credentials, insurance & WSIB
+    label: Credentials & insurance
     icon: shield-01
     type: file
     path: _data/credentials.yml
