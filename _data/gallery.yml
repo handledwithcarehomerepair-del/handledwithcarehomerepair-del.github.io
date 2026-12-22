@@ -2,6 +2,8 @@ photos:
 - caption: Kitchen renovation. Before and after.
   before: ''
   after: /assets/uploads/kitchen-before-after.jpg
+  before_full: /assets/uploads/kitchen-before-full.jpg
+  after_full: /assets/uploads/kitchen-after-full.jpg
   video: ''
   services:
   - Kitchen refresh (backsplash, cabinets, hardware and paint)
