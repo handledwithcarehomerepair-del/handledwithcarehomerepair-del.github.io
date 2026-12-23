@@ -1,4 +1,35 @@
 photos:
+- caption: Rotted door trim replaced
+  before: ''
+  after: /assets/uploads/door-trim-rot-repair.jpg
+  video: ''
+  services:
+  - Baseboard & trim install
+- caption: Front step tile repair
+  before: ''
+  after: /assets/uploads/front-step-tile-repair.jpg
+  video: ''
+  services:
+  - Tile repair & regrouting
+- caption: Patio doors repainted
+  before: ''
+  after: /assets/uploads/patio-door-painting.jpg
+  video: ''
+  services:
+  - Exterior painting & staining
+- caption: Hidden bookshelf door
+  before: ''
+  after: /assets/uploads/hidden-bookshelf-door.jpg
+  video: ''
+  services:
+  - Hidden bookshelf doors
+  - Interior door hanging & adjusting
+  - Drywall taping & mudding
+- caption: Flagstone path and front steps
+  before: ''
+  after: /assets/uploads/flagstone-path-front-steps.jpg
+  video: ''
+  services: []
 - caption: Kitchen renovation. Before and after.
   before: ''
   after: /assets/uploads/kitchen-before-after.jpg
@@ -15,34 +46,3 @@ photos:
   video: ''
   services:
   - Bathroom refresh (flooring, paint, trim and accessories)
-- caption: Hidden bookshelf door
-  before: ''
-  after: /assets/uploads/hidden-bookshelf-door.jpg
-  video: ''
-  services:
-  - Hidden bookshelf doors
-  - Interior door hanging & adjusting
-  - Drywall taping & mudding
-- caption: Patio doors repainted
-  before: ''
-  after: /assets/uploads/patio-door-painting.jpg
-  video: ''
-  services:
-  - Exterior painting & staining
-- caption: Rotted door trim replaced
-  before: ''
-  after: /assets/uploads/door-trim-rot-repair.jpg
-  video: ''
-  services:
-  - Baseboard & trim install
-- caption: Front step tile repair
-  before: ''
-  after: /assets/uploads/front-step-tile-repair.jpg
-  video: ''
-  services:
-  - Tile repair & regrouting
-- caption: Flagstone path and front steps
-  before: ''
-  after: /assets/uploads/flagstone-path-front-steps.jpg
-  video: ''
-  services: []
