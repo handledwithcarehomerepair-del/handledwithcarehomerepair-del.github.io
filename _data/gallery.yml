@@ -7,6 +7,14 @@ photos:
   video: ''
   services:
   - Kitchen refresh (backsplash, cabinets, hardware and paint)
+- caption: Bathroom renovation. Before and after.
+  before: ''
+  after: /assets/uploads/bathroom-before-after.jpg
+  before_full: /assets/uploads/bathroom-before-full.jpg
+  after_full: /assets/uploads/bathroom-after-full.jpg
+  video: ''
+  services:
+  - Bathroom refresh (flooring, paint, trim and accessories)
 - caption: Hidden bookshelf door
   before: ''
   after: /assets/uploads/hidden-bookshelf-door.jpg
