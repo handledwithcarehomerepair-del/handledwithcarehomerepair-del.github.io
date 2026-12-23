@@ -46,3 +46,9 @@ photos:
   video: ''
   services:
   - Bathroom refresh (flooring, paint, trim and accessories)
+- caption: Bathroom renovation. New shower.
+  before: ''
+  after: /assets/uploads/bathroom-shower.jpg
+  video: ''
+  services:
+  - Bathroom refresh (flooring, paint, trim and accessories)
