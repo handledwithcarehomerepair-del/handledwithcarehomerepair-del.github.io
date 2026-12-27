@@ -301,7 +301,7 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <header>
 <div class="bar">
 <nav aria-label="Sections"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#faq">FAQ</a><a href="#credentials">Credentials</a></nav>
-<a class="btn gold" href="{{ qhref }}"{% if b.quote_link.size > 0 %} data-quote{% endif %}>Request a quote</a>
+<a class="btn gold" href="{{ qhref }}"{% if b.quote_link.size > 0 %} data-quote{% endif %}>Request an estimate</a>
 </div>
 </header>
 
@@ -358,7 +358,7 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 <p class="tag">{{ b.tagline }}</p>
 <p class="lede">{{ b.intro }}</p>
 <div class="ctas">
-<a class="btn gold" href="{{ qhref }}"{% if b.quote_link.size > 0 %} data-quote{% endif %}>Request a quote</a>
+<a class="btn gold" href="{{ qhref }}"{% if b.quote_link.size > 0 %} data-quote{% endif %}>Request an estimate</a>
 <a class="phone" href="tel:+1{{ tel }}" aria-label="Call {{ b.phone }}"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>{{ ph }}</a>
 </div>
 <ul class="facts">{% for h in b.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
@@ -450,7 +450,7 @@ footer .legal{font-size:14px;opacity:.75;margin-top:14px}
 {% if b.instagram.size > 0 %}<p><b>Instagram:</b> <a href="https://www.instagram.com/{{ b.instagram }}/" target="_blank" rel="noopener">@{{ b.instagram }}</a></p>
 {% endif %}<p><b>Hours:</b> {{ b.hours }}</p>
 <p><b>Area:</b> {{ b.service_area }}</p>
-<a class="btn gold" href="{{ qhref }}"{% if b.quote_link.size > 0 %} data-quote{% endif %}>Request a quote</a>
+<a class="btn gold" href="{{ qhref }}"{% if b.quote_link.size > 0 %} data-quote{% endif %}>Request an estimate</a>
 </div>
 </section>
 
@@ -489,8 +489,8 @@ addEventListener("scroll",()=>{const y=scrollY;h.classList.toggle("stuck",y>4);i
 h.addEventListener("focusin",()=>h.classList.remove("hide"));
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||!mq.matches)return;const t=document.getElementById(a.getAttribute("href").slice(1));if(t)r.style.setProperty("--hh",t.getBoundingClientRect().top>0?"0px":h.offsetHeight+"px")},true)})()</script>
 
-{% if b.quote_link.size > 0 %}<dialog id="qd" class="qd" aria-label="Request a quote">
-<button type="button" class="qx" id="qx" aria-label="Close">×</button><div class="qw"><div class="qi"><iframe id="qf" title="Quote request form" loading="lazy"></iframe></div></div>
+{% if b.quote_link.size > 0 %}<dialog id="qd" class="qd" aria-label="Request an estimate">
+<button type="button" class="qx" id="qx" aria-label="Close">×</button><div class="qw"><div class="qi"><iframe id="qf" title="Estimate request form" loading="lazy"></iframe></div></div>
 </dialog>
 <script>(()=>{const d=document.getElementById("qd"),f=document.getElementById("qf");if(!d||!d.showModal)return;
 document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(!f.src)f.src=a.href;d.showModal()}));
