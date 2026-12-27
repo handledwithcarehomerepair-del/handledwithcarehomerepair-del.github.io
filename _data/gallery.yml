@@ -4,7 +4,7 @@ photos:
   after: /assets/uploads/door-trim-rot-repair.jpg
   video: ''
   services:
-  - Baseboard & trim install
+  - Baseboard & trim repair
 - caption: Front step tile repair
   before: ''
   after: /assets/uploads/front-step-tile-repair.jpg
@@ -16,6 +16,7 @@ photos:
   after: /assets/uploads/patio-door-painting.jpg
   video: ''
   services:
+  - Door & trim painting
   - Exterior painting & staining
 - caption: Hidden bookshelf door
   before: ''
@@ -23,7 +24,7 @@ photos:
   video: ''
   services:
   - Hidden bookshelf doors
-  - Interior door hanging & adjusting
+  - Interior door hanging
   - Drywall taping & mudding
 - caption: Flagstone path and front steps
   before: ''

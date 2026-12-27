@@ -1,0 +1,73 @@
+<footer>
+<p class="fname">{{ b.business_name }}</p>
+<p class="script">{{ b.business_name_script }}</p>
+<p class="ftag">{{ b.tagline }}</p>
+<p><a href="tel:+1{{ tel }}" aria-label="Call {{ b.phone }}">{{ ph }}</a></p>
+{% if b.instagram.size > 0 %}<p><a href="https://www.instagram.com/{{ b.instagram }}/" target="_blank" rel="noopener">Instagram</a></p>
+{% endif %}{% if b.legal_name.size > 0 %}<p class="legal">© {{ site.time | date: "%Y" }} {{ b.legal_name }}</p>{% endif %}
+</footer>
+<script>(()=>{const h=document.querySelector("header");if(!h)return;const r=document.documentElement,mq=matchMedia("(max-width:760px)");let y0=scrollY;
+const hh=()=>r.style.setProperty("--hh",h.offsetHeight+"px");hh();addEventListener("resize",hh);
+addEventListener("scroll",()=>{const y=scrollY;h.classList.toggle("stuck",y>4);if(!mq.matches||y<h.offsetHeight){h.classList.remove("hide")}else if(y>y0+6){h.classList.add("hide")}else if(y<y0-6){h.classList.remove("hide")}if(Math.abs(y-y0)>6||y<h.offsetHeight)y0=y},{passive:true});
+h.addEventListener("focusin",()=>h.classList.remove("hide"));
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||!mq.matches)return;const t=document.getElementById(a.getAttribute("href").slice(1));if(t)r.style.setProperty("--hh",t.getBoundingClientRect().top>0?"0px":h.offsetHeight+"px")},true)})()</script>
+
+{% if b.quote_link.size > 0 %}<dialog id="qd" class="qd" aria-label="Request a quote">
+<button type="button" class="qx" id="qx" aria-label="Close">×</button><div class="qw"><div class="qi"><iframe id="qf" title="Quote request form" loading="lazy"></iframe></div></div>
+</dialog>
+<script>(()=>{const d=document.getElementById("qd"),f=document.getElementById("qf");if(!d||!d.showModal)return;
+document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(!f.src)f.src=a.href;d.showModal()}));
+document.getElementById("qx").addEventListener("click",()=>d.close());
+d.addEventListener("close",()=>{if(d.classList.contains("open")){d.classList.remove("open");f.src=f.src}});
+addEventListener("blur",()=>setTimeout(()=>{if(d.open&&document.activeElement===f)d.classList.add("open")},400));
+d.addEventListener("click",e=>{if(e.target===d)d.close()});
+const sc=()=>d.style.setProperty("--qs",Math.min(1,(d.clientWidth||innerWidth)/600));addEventListener("resize",sc);d.addEventListener("toggle",sc);document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click",sc))})()</script>
+{% endif %}
+<dialog id="lb" class="lb" aria-label="Photo viewer">
+<button type="button" class="lbx" id="lbx" aria-label="Close">×</button>
+<button type="button" class="lbn lbp" id="lbp" aria-label="Previous photo">‹</button>
+<figure><div class="lbw"><img id="lbi" alt=""><span class="lbt" id="lbt" hidden></span></div><figcaption><span id="lbc"></span> <span class="lbk" id="lbk"></span></figcaption></figure>
+<button type="button" class="lbn lbnx" id="lbn" aria-label="Next photo">›</button>
+</dialog>
+<script>
+{
+const strip=document.getElementById("strip");
+const go=d=>{const f=strip.querySelector(":scope>figure:not(.off)");if(!f)return;strip.scrollBy({left:d*(f.getBoundingClientRect().width+18),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+document.getElementById("gprev").addEventListener("click",()=>go(-1));
+document.getElementById("gnext").addEventListener("click",()=>go(1));
+
+const gf=document.getElementById("gfilter"),gfn=document.getElementById("gfname");
+const items=[...strip.querySelectorAll(":scope>figure")];
+const show=(slug,name)=>{let n=0;items.forEach(f=>{const on=!slug||f.dataset.services.split(" ").includes(slug);f.classList.toggle("off",!on);if(on)n++});
+ if(slug){gfn.textContent=name||slug.replace(/-/g," ");gf.hidden=false}else{gf.hidden=true}strip.scrollLeft=0;};
+const fromHash=()=>{const m=location.hash.match(/^#work-(.+)$/);if(!m)return;const a=document.querySelector('[data-svc="'+CSS.escape(m[1])+'"]');show(m[1],a&&a.dataset.name);document.getElementById("gallery").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});};
+document.getElementById("gfall").addEventListener("click",()=>{show(null);history.replaceState(null,"","#gallery")});
+addEventListener("hashchange",fromHash);fromHash();
+/* A side-by-side photo with full versions opens as two photos: tap the left half for before, the right half for after. */
+const pics=[...strip.querySelectorAll(":scope>figure img")].flatMap(i=>{const tile=i.currentSrc||i.src,cap=(i.closest(".gitem").querySelector("figcaption")||{}).textContent||"";
+ if(i.dataset.before&&i.dataset.after)return[["Before",i.dataset.before],["After",i.dataset.after]].map(([t,s])=>({tile,src:new URL(s,location.href).href,alt:i.alt+" ("+t+" photo)",cap,tag:t}));
+ return[{tile,src:tile,alt:i.alt,cap}]});
+const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc"),lbk=document.getElementById("lbk"),lbt=document.getElementById("lbt");let at=0;
+const paint=()=>{const p=pics[at];lbi.src=p.src;lbi.alt=p.alt;lbc.textContent=p.cap;lbt.textContent=p.tag||"";lbt.hidden=!p.tag;lbk.textContent=(at+1)+" of "+pics.length};
+const open=i=>{if(!pics.length)return;at=(i+pics.length)%pics.length;paint();if(!lb.open)lb.showModal()};
+const step=d=>{at=(at+d+pics.length)%pics.length;paint()};
+document.getElementById("lbp").addEventListener("click",()=>step(-1));
+document.getElementById("lbn").addEventListener("click",()=>step(1));
+document.getElementById("lbx").addEventListener("click",()=>lb.close());
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+let tx=null;lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+lb.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null});
+const idx=src=>pics.findIndex(p=>p.tile===src||p.tile.endsWith(new URL(src,location.href).pathname));
+strip.querySelectorAll(":scope>figure img").forEach(i=>{i.style.cursor="zoom-in";i.addEventListener("click",e=>{const r=i.getBoundingClientRect(),right=i.dataset.after&&e.clientX>r.left+r.width/2;open(idx(i.currentSrc||i.src)+(right?1:0))})});
+document.querySelectorAll(".svlink").forEach(t=>t.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();open(Math.max(0,idx(t.dataset.src)))}));
+strip.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}if(e.key==="ArrowRight"){e.preventDefault();go(1)}});
+}
+</script>
+<script>
+/* Lead tracking: counts quote, call, text and email clicks as events in GoatCounter. */
+document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a||!window.goatcounter||!goatcounter.count)return;
+const h=a.getAttribute("href");let k=null;
+if(/fieldvibe\.com/.test(h))k="quote-click";else if(h.startsWith("tel:"))k="call-click";else if(h.startsWith("sms:"))k="text-click";else if(h.startsWith("mailto:"))k="email-click";
+if(k)goatcounter.count({path:k,title:a.textContent.trim().slice(0,60),event:true});});
+</script>

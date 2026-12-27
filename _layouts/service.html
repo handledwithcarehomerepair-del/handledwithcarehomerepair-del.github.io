@@ -1,0 +1,45 @@
+{%- for k in site.data.services.pages %}{% if k.url == page.url %}{% assign sp = k %}{% else %}{% assign op = k %}{% endif %}{% endfor -%}
+{% include head.html %}
+<body>
+{% include header.html %}
+{%- assign items = "" | split: "" %}{% for g in sp.groups %}{% assign items = items | concat: g.items %}{% endfor %}
+{%- capture quote %}<a class="btn gold" href="{{ qhref }}"{% if b.quote_link.size > 0 %} data-quote{% endif %}>Request a quote</a>{% endcapture %}
+<main id="top">
+<section class="band shead">
+<div class="wrap">
+<div class="lab">{{ b.service_area }}</div>
+<h1>{{ sp.heading }}</h1>
+<p class="lede">{{ sp.intro }}</p>
+<div class="ctas">{{ quote }}<a class="phone" href="tel:+1{{ tel }}" aria-label="Call {{ b.phone }}">{{ ph }}</a></div>
+<ul class="chips" aria-label="Jump to">{% for g in sp.groups %}<li><a href="#{{ g.name | slugify }}">{{ g.name }}</a></li>{% endfor %}</ul>
+</div>
+</section>
+
+<section class="band services" id="services">
+<div class="wrap">
+<div class="sgrid">{% for g in sp.groups %}<section id="{{ g.name | slugify }}"><h3>{{ g.name }}</h3>{% if g.description.size > 0 %}<p class="desc">{{ g.description }}</p>{% endif %}<ul>
+{%- for i in g.items %}{% assign hits = site.data.gallery.photos | where_exp: "p", "p.services contains i" %}<li>{% if hits.size > 0 %}{% assign h = hits | first %}{% if h.after.size > 0 %}{% assign th = h.after %}{% else %}{% assign th = h.before %}{% endif %}<a class="svlink" href="#work-{{ i | slugify }}" data-svc="{{ i | slugify }}" data-name="{{ i }}" data-src="{{ th | relative_url }}" title="See photos">{{ i }}</a>{% else %}{{ i }}{% endif %}</li>{% endfor %}</ul>
+{%- assign twin = op.groups | where: "name", g.name | first %}{% if twin %}<p class="swap">{{ sp.other_size }} <a href="{{ op.url | relative_url }}#{{ g.name | slugify }}">See {{ g.name | downcase }} under {{ op.name }}</a></p>{% endif %}</section>{% endfor %}</div>
+</div>
+</section>
+
+{% include gallery.html group_items=items heading=sp.photos_heading last_first=sp.big_jobs_first %}
+
+<section class="band">
+<div class="wrap other">
+<div><h2>{{ sp.other_heading }}</h2><p>{{ sp.other_text }}</p></div>
+<a class="btn line" href="{{ op.url | relative_url }}">{{ op.heading }}</a>
+</div>
+</section>
+
+<section class="band quote">
+<div class="wrap">
+<h2>Not sure which one your job is?</h2>
+<p>Send it anyway. It's the same quote form for every job.</p>
+{{ quote }}
+</div>
+</section>
+</main>
+
+{% include footer.html %}</body>
+</html>

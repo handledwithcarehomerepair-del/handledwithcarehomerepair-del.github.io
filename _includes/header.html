@@ -1,0 +1,9 @@
+
+{% if b.show_draft_banner %}<div class="draft">{{ b.draft_banner_text }}</div>{% endif %}
+<header>
+<div class="bar">
+{%- if page.url == "/" %}{% assign home = "" %}{% else %}{% capture home %}{{ '/' | relative_url }}{% endcapture %}{% endif %}
+<nav aria-label="Main">{% if sp %}<a href="{{ home }}">Home</a>{% endif %}{% for k in site.data.services.pages %}<a href="{{ k.url | relative_url }}"{% if k.url == page.url %} aria-current="page"{% endif %}>{{ k.name }}</a>{% endfor %}<a href="{{ home }}#gallery">Gallery</a><a href="{{ home }}#about">About</a><a href="{{ home }}#contact">Contact</a><a href="{{ home }}#faq">FAQ</a><a href="{{ home }}#credentials">Credentials</a></nav>
+<a class="btn gold" href="{{ qhref }}"{% if b.quote_link.size > 0 %} data-quote{% endif %}>Request a quote</a>
+</div>
+</header>

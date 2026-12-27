@@ -1,77 +1,128 @@
 intro: From a single repair to a full room refresh. Don't see your job here? Just ask.
-intro_note: Tap the service you're interested in to see examples of work.
-groups:
-- name: Drywall, painting & finishing
-  description: Holes patched, walls smoothed and a fresh coat of paint.
-  items:
-  - Drywall repair
-  - Drywall taping & mudding
-  - Interior painting
-  - Exterior painting & staining
-  - Trim painting
-  - Caulking & sealing
-- name: Carpentry, doors & windows
-  description: Doors, trim and cabinets, installed and repaired.
-  items:
-  - Interior door hanging & adjusting
-  - Lock & door hardware replacement
-  - Baseboard & trim install
-  - Cabinet installation
-  - Squeaky floor repair
-- name: Flooring & tile
-  description: New floors, tile repairs, and backsplashes.
-  items:
-  - Laminate & vinyl plank install
-  - Tile repair & regrouting
-  - Tile backsplash
-  - Hardwood install & repair
-  - Flooring transitions
-- name: Exterior & outdoor
-  description: Decks, fences, gutters and siding kept in good shape, season after season.
-  items:
-  - Deck repair
-  - Deck staining & sealing
-  - Fence & gate repair
-  - Gutter cleaning
-  - Gutter repair
-  - Siding & exterior caulking repair
-  - Yard clean-up
-- name: Maintenance & seasonal
-  description: The jobs that keep a house running well and catch small problems early.
-  items:
-  - Smoke & CO alarm replacement
-  - Furnace filter changes
-  - Winterizing outdoor taps
-  - Dryer vent cleaning
-  - Gap sealing & pest proofing
-  - Seasonal home check-ups
-- name: Feature walls & custom builds
-  description: One-of-a-kind projects that make a space your own, designed with you and built to fit.
-  items:
-  - Feature walls (trim, wood slat or board and batten)
-  - Hidden bookshelf doors
-  - Mudroom benches & cubbies
-  - Built-in shelving & storage
-  - Window seats & reading nooks
-  - Custom closet & pantry builds
-- name: Small renovations
-  description: When a room needs more than a quick fix. We'll walk through and plan it together to create your dream space.
-  items:
-  - Bathroom refresh (flooring, paint, trim and accessories)
-  - Kitchen refresh (backsplash, cabinets, hardware and paint)
-  - Room makeovers (flooring, trim and paint)
-  - Rental unit refresh between tenants
-- name: Assembly & mounting
-  description: Furniture, TVs, shelves and everything that needs to go on a wall.
-  items:
-  - Flat-pack furniture assembly
-  - TV mounting
-  - Shelving & floating shelves
-  - Curtain rods & blinds
-  - Mirror & picture hanging
-  - Closet organizers & rods
-  - Grab bars & handrails
-  - Playset or shed assembly
+pages:
+- name: Handyman
+  url: /handyman/
+  heading: Handyman services
+  summary: Repairs, small jobs and upkeep.
+  photo: /assets/uploads/door-trim-rot-repair.jpg
+  photo_text: Rotted door trim, before and after the repair
+  intro: A handyman for repairs, small jobs and upkeep. Put a few on one list and have them done in a single visit.
+  search_title: Handyman in London, Ontario
+  search_description: Handyman in London, Ontario for drywall repairs, doors and locks, tile repair, mounting, assembly, gutters and seasonal upkeep. Send photos for an estimate.
+  photos_heading: Repairs
+  other_size: Bigger job?
+  other_heading: Planning something bigger?
+  other_text: Full rooms, new floors, kitchens, bathrooms and custom builds.
+  groups:
+  - name: Drywall
+    description: Holes, cracks and dents patched and smoothed.
+    items:
+    - Drywall repair
+  - name: Painting
+    description: Small paint jobs and touch-ups.
+    items:
+    - Paint touch-ups
+    - Door & trim painting
+  - name: Doors & trim
+    description: Doors that stick, locks that don't and trim that's seen better days.
+    items:
+    - Door adjusting
+    - Lock & door hardware replacement
+    - Baseboard & trim repair
+  - name: Flooring & tile
+    description: Fix the damaged part and keep the rest.
+    items:
+    - Tile repair & regrouting
+    - Hardwood repair
+    - Squeaky floor repair
+    - Flooring transitions
+  - name: Assembly & mounting
+    description: Furniture, TVs, shelves and everything that needs to go on a wall.
+    items:
+    - Flat-pack furniture assembly
+    - TV mounting
+    - Shelving & floating shelves
+    - Curtain rods & blinds
+    - Mirror & picture hanging
+    - Closet organizers & rods
+    - Grab bars & handrails
+    - Playset or shed assembly
+  - name: Outdoor repairs
+    description: Decks, fences, gutters and siding kept in good shape.
+    items:
+    - Deck repair
+    - Deck staining & sealing
+    - Fence & gate repair
+    - Gutter cleaning
+    - Gutter repair
+    - Siding & exterior caulking repair
+    - Yard clean-up
+  - name: Maintenance & seasonal
+    description: The jobs that keep a house running well and catch small problems early.
+    items:
+    - Caulking & sealing
+    - Smoke & CO alarm replacement
+    - Furnace filter changes
+    - Winterizing outdoor taps
+    - Dryer vent cleaning
+    - Gap sealing & pest proofing
+    - Seasonal home check-ups
+  - name: Rentals
+    description: For landlords and property managers.
+    items:
+    - Rental unit refresh between tenants
+- name: Home improvement
+  url: /home-improvement/
+  heading: Home improvement
+  summary: Full rooms, new finishes and custom builds.
+  photo: /assets/uploads/kitchen-before-after.jpg
+  photo_text: Kitchen, before and after the renovation
+  intro: Kitchen and bathroom refreshes, new floors, full-room drywall and paint, and custom builds. We'll walk through it and plan it together.
+  search_title: Home improvement in London, Ontario
+  search_description: Home improvement in London, Ontario. Kitchen and bathroom refreshes, flooring, tile, drywall, painting, feature walls and custom built-ins. Send photos for an estimate.
+  photos_heading: Projects
+  big_jobs_first: true
+  other_size: Just a repair?
+  other_heading: Just need something fixed?
+  other_text: Repairs, mounting, assembly and seasonal upkeep.
+  groups:
+  - name: Kitchens, bathrooms & rooms
+    description: When a room needs more than a quick fix.
+    items:
+    - Kitchen refresh (backsplash, cabinets, hardware and paint)
+    - Bathroom refresh (flooring, paint, trim and accessories)
+    - Room makeovers (flooring, trim and paint)
+    - Cabinet installation
+  - name: Drywall
+    description: A full room, from bare studs to ready for paint.
+    items:
+    - Drywalling a full room
+    - Drywall taping & mudding
+  - name: Painting
+    description: Whole rooms and exteriors.
+    items:
+    - Interior painting
+    - Exterior painting & staining
+  - name: Doors & trim
+    description: New doors and trim, installed and finished.
+    items:
+    - Interior door hanging
+    - Baseboard & trim install
+  - name: Flooring & tile
+    description: New floors and backsplashes.
+    items:
+    - Laminate & vinyl plank install
+    - Hardwood install
+    - Tile backsplash
+  - name: Feature walls & custom builds
+    description: One-of-a-kind projects, designed with you and built to fit.
+    items:
+    - Feature walls (trim, wood slat or board and batten)
+    - Hidden bookshelf doors
+    - Mudroom benches & cubbies
+    - Built-in shelving & storage
+    - Window seats & reading nooks
+    - Custom closet & pantry builds
 who_i_help:
 - name: Homeowners
   description: 'The to-do list that keeps growing: repairs, painting and the projects you’ve been meaning to get to.'

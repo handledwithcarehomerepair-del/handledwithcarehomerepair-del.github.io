@@ -1,0 +1,4 @@
+{%- assign b = site.data.business -%}
+{%- if b.quote_link.size > 0 %}{% assign qhref = b.quote_link %}{% else %}{% assign qhref = "#contact" %}{% endif -%}
+{%- capture ph %}{% if b.phone_word.size > 0 %}{{ b.phone | slice: 1, 3 }}-{{ b.phone | slice: 6, 3 }}-{{ b.phone_word }} <span class="pn">({{ b.phone | slice: 10, 4 }})</span>{% else %}{{ b.phone }}{% endif %}{% endcapture -%}
+{%- assign tel = b.phone | remove: "(" | remove: ")" | remove: " " | remove: "-" | remove: "." -%}
