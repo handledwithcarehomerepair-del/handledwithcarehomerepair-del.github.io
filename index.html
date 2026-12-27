@@ -66,13 +66,12 @@ layout: default
 {%- assign s = site.data.services %}
 <section class="band services" id="services">
 <div class="wrap">
-<div class="lab">What I do</div>
 <h2>Services</h2>
 <p style="margin:0 0 30px">{{ s.intro }}</p>
-<div class="pick">{% for k in s.pages %}<article>{% if k.photo.size > 0 %}<img src="{{ k.photo | relative_url }}" alt="{{ k.photo_text }}" width="1390" height="919">{% endif %}<div class="pb">
+<div class="jobs">{% for k in s.pages %}<article>{% if k.photo.size > 0 %}<a class="jp" href="{{ k.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ k.photo | relative_url }}" alt="{{ k.photo_text }}" width="1390" height="919"></a>{% endif %}<div>
 <h3><a href="{{ k.url | relative_url }}">{{ k.name }}</a></h3>
 <p>{{ k.summary }}</p>
-<ul class="chips">{% for g in k.groups %}<li><a href="{{ k.url | relative_url }}#{{ g.name | slugify }}">{{ g.name }}</a></li>{% endfor %}</ul>
+<ul class="inline">{% for g in k.groups %}<li><a href="{{ k.url | relative_url }}#{{ g.name | slugify }}">{{ g.name }}</a></li>{% endfor %}</ul>
 <a class="btn gold" href="{{ k.url | relative_url }}">{{ k.heading }}</a>
 </div></article>{% endfor %}</div>
 </div>
@@ -85,10 +84,10 @@ layout: default
 <div class="wrap">
 {% if a.photo.size > 0 %}<div class="portrait has-photo"><img src="{{ a.photo | relative_url }}" alt="{{ a.heading | remove: "Hi, " | remove: "I'm " }} on the job"></div>{% endif %}
 <div>
-<div class="lab">About me</div>
 <h2>{{ a.heading }}</h2>
 {% for p in a.paragraphs %}<p>{{ p }}</p>
-{% endfor %}<h3 style="margin-top:22px">How I work</h3>
+{% endfor %}</div>
+<div class="card work"><h3>How I work</h3>
 <ul class="how">{% for h in a.how_i_work %}<li>{{ h }}</li>{% endfor %}</ul>
 </div>
 </div>
@@ -96,7 +95,6 @@ layout: default
 
 <section class="band alt" id="who">
 <div class="wrap">
-<div class="lab">Who I help</div>
 <h2>Homes, rentals and small businesses</h2>
 <div class="who">{% for w in s.who_i_help %}<div><h3>{{ w.name }}</h3><p>{{ w.description }}</p></div>{% endfor %}</div>
 </div>
@@ -105,8 +103,6 @@ layout: default
 {%- assign r = site.data.reviews %}
 <section class="band reviews" id="reviews">
 <div class="wrap">
-<div class="lab">Reviews</div>
-<div class="stars" aria-hidden="true">★★★★★</div>
 <h2>What clients say</h2>
 {%- assign g = site.data.google_reviews %}
 {%- assign shown = 0 %}{% for q in g.reviews %}{% if q.rating == 5 %}{% assign shown = shown | plus: 1 %}{% endif %}{% endfor %}{% for q in r.reviews %}{% unless q.rating and q.rating != 5 %}{% assign shown = shown | plus: 1 %}{% endunless %}{% endfor %}
@@ -122,20 +118,20 @@ layout: default
 
 <section class="band contact" id="contact">
 <div class="wrap">
-<div class="lab">Get in touch</div>
-<h2>Contact us</h2>
-<p><b>Phone:</b> <a href="tel:+1{{ tel }}" aria-label="Call {{ b.phone }}">{{ ph }}</a></p>
+<div class="reach"><h2>Contact us</h2>
+<a class="huge" href="tel:+1{{ tel }}" aria-label="Call {{ b.phone }}">{{ ph }}</a>
+<a class="btn" href="{{ qhref }}"{% if b.quote_link.size > 0 %} data-quote{% endif %}>Request an estimate</a></div>
+<div class="where">
 <p><b>Email:</b> {% if b.email.size > 0 %}<a href="mailto:{{ b.email }}">{{ b.email }}</a>{% else %}<span class="blank">Business email to add</span>{% endif %}</p>
 {% if b.instagram.size > 0 %}<p><b>Instagram:</b> <a href="https://www.instagram.com/{{ b.instagram }}/" target="_blank" rel="noopener">@{{ b.instagram }}</a></p>
 {% endif %}<p><b>Hours:</b> {{ b.hours }}</p>
 <p><b>Area:</b> {{ b.service_area }}</p>
-<a class="btn gold" href="{{ qhref }}"{% if b.quote_link.size > 0 %} data-quote{% endif %}>Request an estimate</a>
+</div>
 </div>
 </section>
 
 <section class="band alt faq" id="faq">
 <div class="wrap">
-<div class="lab">Questions</div>
 <h2>Frequently asked questions</h2>
 {% for q in site.data.faq.questions %}<details><summary>{{ q.question }}</summary>{% capture eml %}<a class="faqem" href="mailto:{{ b.email }}">{{ b.email }}</a>{% endcapture %}<p>{{ q.answer | replace: b.email, eml }}</p></details>
 {% endfor %}</div>
@@ -144,7 +140,6 @@ layout: default
 {%- assign c = site.data.credentials %}
 <section class="band" id="credentials">
 <div class="wrap">
-<div class="lab">Peace of mind</div>
 <h2>Credentials</h2>
 <p>{{ c.intro }}</p>
 <div class="creds-grid">{% for i in c.items %}<div class="cred"><div class="ch"><svg viewBox="0 0 34 34" aria-hidden="true">{% case i.icon %}{% when "hard hat" %}<path d="M5 24h24M8 24v-4a9 9 0 0 1 18 0v4M14 11V8h6v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>{% when "checkmark" %}<rect x="5" y="5" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m11 17 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>{% else %}<path d="M17 3 30 8v9c0 8-6 13-13 15C10 30 4 25 4 17V8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m11 17 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>{% endcase %}</svg><h3>{{ i.title }}</h3></div>{% if i.description.size > 0 %}<p>{{ i.description }}</p>{% endif %}{% if i.status.size > 0 %}<span class="st{% if i.done %} ok{% endif %}">{{ i.status }}</span>{% endif %}</div>{% endfor %}</div>
