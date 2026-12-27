@@ -109,9 +109,8 @@ layout: default
 <div class="stars" aria-hidden="true">★★★★★</div>
 <h2>What clients say</h2>
 {%- assign g = site.data.google_reviews %}
-{% if g.count > 0 %}<p class="gscore"><b>{{ g.rating }}</b> out of 5 on Google · {{ g.count }} review{% if g.count != 1 %}s{% endif %}</p>
-{% elsif r.intro.size > 0 %}<p>{{ r.intro }}</p>{% endif %}
 {%- assign shown = 0 %}{% for q in g.reviews %}{% if q.rating == 5 %}{% assign shown = shown | plus: 1 %}{% endif %}{% endfor %}{% for q in r.reviews %}{% unless q.rating and q.rating != 5 %}{% assign shown = shown | plus: 1 %}{% endunless %}{% endfor %}
+{% if shown == 0 and r.intro.size > 0 %}<p>{{ r.intro }}</p>{% endif %}
 {% if shown > 0 %}<div class="rlist">
 {%- for q in g.reviews %}{% if q.rating == 5 %}<blockquote><div class="rstars" aria-label="5 out of 5 stars">★★★★★</div><p>“{{ q.text | escape | newline_to_br }}”</p><cite>{% if q.author_url.size > 0 %}<a href="{{ q.author_url }}" target="_blank" rel="noopener">{{ q.name | escape }}</a>{% else %}{{ q.name | escape }}{% endif %}<span class="rsrc">{% if q.review_url.size > 0 %}<a href="{{ q.review_url }}" target="_blank" rel="noopener">Google review</a>{% else %}Google review{% endif %}</span></cite></blockquote>{% endif %}{% endfor %}
 {%- for q in r.reviews %}{% unless q.rating and q.rating != 5 %}<blockquote><div class="rstars" aria-label="5 out of 5 stars">★★★★★</div><p>“{{ q.text }}”</p><cite>{{ q.name }}</cite></blockquote>{% endunless %}{% endfor %}
