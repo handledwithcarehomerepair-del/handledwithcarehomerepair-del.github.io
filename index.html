@@ -102,15 +102,6 @@ layout: default
 </div>
 </section>
 
-<section class="band" id="seasons">
-<div class="wrap">
-<div class="lab">Home care through the year</div>
-<h2>A season-by-season checklist</h2>
-<p>{{ s.seasons_intro }}</p>
-<div class="seasons">{% for x in s.seasons %}<div class="season"><h3><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m11 17 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ x.name }}</h3><ul>{% for i in x.items %}<li>{{ i }}</li>{% endfor %}</ul></div>{% endfor %}</div>
-</div>
-</section>
-
 {%- assign r = site.data.reviews %}
 <section class="band reviews" id="reviews">
 <div class="wrap">

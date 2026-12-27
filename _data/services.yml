@@ -136,29 +136,3 @@ who_i_help:
   description: Repairs between tenants, seasonal check-ups and the ongoing upkeep that keeps your units ready to rent.
 - name: Small commercial
   description: Repairs, painting and maintenance for small offices and shops.
-seasons_intro: A few jobs at the right time of year save a lot of repairs later.
-seasons:
-- name: Spring
-  items:
-  - Clean gutters and check downspouts
-  - Yard clean-up after the snow
-  - Exterior painting and staining
-  - A seasonal home check-up
-- name: Summer
-  items:
-  - Exterior paint and trim touch-ups
-  - Gap sealing and pest proofing
-  - Feature walls and trim projects
-  - Flooring and backsplash projects
-- name: Fall
-  items:
-  - Clean gutters after the leaves drop
-  - Winterize outdoor taps
-  - Weatherstrip drafty doors and windows
-  - Change the furnace filter
-- name: Winter
-  items:
-  - Test and replace smoke and CO alarms
-  - Dryer vent cleaning
-  - Interior painting and drywall repairs
-  - Baseboard and trim upgrades

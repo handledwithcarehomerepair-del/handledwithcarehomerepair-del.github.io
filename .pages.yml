@@ -72,14 +72,6 @@ content:
         fields:
           - { name: name, type: string }
           - { name: description, type: text }
-      - { name: seasons_intro, label: Seasonal checklist intro, type: text }
-      - name: seasons
-        label: Seasonal checklist
-        type: object
-        list: true
-        fields:
-          - { name: name, label: Season, type: string }
-          - { name: items, label: Jobs, type: string, list: true }
 
   - name: about
     label: About me
