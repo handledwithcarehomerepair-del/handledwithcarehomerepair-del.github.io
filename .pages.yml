@@ -102,19 +102,19 @@ content:
         label: Jobs
         type: object
         list: true
-        description: Add a before photo, an after photo, or just one of them. A single photo that already shows before and after side by side works too, just put it in After photo. You can also add a short video. Photos are shrunk automatically after you save, so phone photos are fine. Jobs with no photos show a "photo to add" box, so delete those once you have real ones.
+        description: Add a before photo, an after photo, or just one of them. A single photo that already shows before and after side by side works too, just put it in After photo. You can also add a short video. Photos are shrunk automatically after you save, so phone photos are fine. The galleries show the jobs in this order, one photo at a time.
         fields:
           - { name: caption, type: string }
           - { name: before, label: Before photo, type: image }
           - { name: after, label: After photo, type: image }
-          - { name: before_after, label: Before and after in one photo, type: boolean, description: 'Turn on for a side-by-side photo. The home page gallery then shows it a little longer.' }
+          - { name: before_after, label: Before and after in one photo, type: boolean, description: 'Turn on for a side-by-side photo. The gallery then shows it a little longer.' }
           - { name: before_full, label: Full before photo (optional), type: image, description: 'Only for a side-by-side photo. Fill in both full photos and visitors see the whole picture when they click.' }
           - { name: after_full, label: Full after photo (optional), type: image }
           - name: album
             label: Album (optional)
             type: object
             list: true
-            description: For a job with several photos. Add them in order. Put the best one in After photo too, since that is the one people see first. Clicking it opens the album.
+            description: For a job with several photos. Add them in order. Put the best one in After photo too, since that is the one people see first. The gallery shows the album in the order you put it here.
             fields:
               - { name: photo, type: image }
               - { name: caption, type: string }

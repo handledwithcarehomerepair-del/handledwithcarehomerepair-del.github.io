@@ -31,31 +31,18 @@ const sc=()=>d.style.setProperty("--qs",Math.min(1,(d.clientWidth||innerWidth)/6
 </dialog>
 <script>
 {
-/* Service pages show a row of photos (#strip). The home page shows one photo at a time (#slides). */
-const strip=document.getElementById("strip"),slides=document.getElementById("slides"),shots=strip||slides;
-if(strip){
-const go=d=>{const f=strip.querySelector(":scope>figure:not(.off)");if(!f)return;strip.scrollBy({left:d*(f.getBoundingClientRect().width+18),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
-document.getElementById("gprev").addEventListener("click",()=>go(-1));
-document.getElementById("gnext").addEventListener("click",()=>go(1));
-
-const gf=document.getElementById("gfilter"),gfn=document.getElementById("gfname");
-const items=[...strip.querySelectorAll(":scope>figure")];
-const show=(slug,name)=>{let n=0;items.forEach(f=>{const on=!slug||f.dataset.services.split(" ").includes(slug);f.classList.toggle("off",!on);if(on)n++});
- if(slug){gfn.textContent=name||slug.replace(/-/g," ");gf.hidden=false}else{gf.hidden=true}strip.scrollLeft=0;};
-const fromHash=()=>{const m=location.hash.match(/^#work-(.+)$/);if(!m)return;const a=document.querySelector('[data-svc="'+CSS.escape(m[1])+'"]');show(m[1],a&&a.dataset.name);document.getElementById("gallery").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});};
-document.getElementById("gfall").addEventListener("click",()=>{show(null);history.replaceState(null,"","#gallery")});
-addEventListener("hashchange",fromHash);fromHash();
-strip.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}if(e.key==="ArrowRight"){e.preventDefault();go(1)}});
-}
+const slides=document.getElementById("slides");
+if(slides){
 /* A side-by-side photo with full versions opens as two photos: tap the left half for before, the right half for after. */
 const url=i=>i.dataset.src?new URL(i.dataset.src,location.href).href:i.currentSrc||i.src;
-const pics=[...shots.querySelectorAll(":scope>figure img")].flatMap(i=>{const tile=url(i),fc=i.closest("figure").querySelector("figcaption")||(i.closest(".gitem")||i).querySelector("figcaption"),cap=fc?fc.textContent:i.alt;
+const pics=[...slides.querySelectorAll(":scope>figure img")].flatMap(i=>{const tile=url(i),cap=i.closest("figure").dataset.cap;
  if(i.dataset.before&&i.dataset.after)return[["Before",i.dataset.before],["After",i.dataset.after]].map(([t,s])=>({tile,src:new URL(s,location.href).href,alt:i.alt+" ("+t+" photo)",cap,tag:t}));
  return[{tile,src:tile,alt:i.alt,cap}]});
-const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc"),lbk=document.getElementById("lbk"),lbt=document.getElementById("lbt");let at=0,set=pics;
-const paint=()=>{const p=set[at];lbi.src=p.src;lbi.alt=p.alt;lbc.textContent=p.cap;lbt.textContent=p.tag||"";lbt.hidden=!p.tag;lbk.textContent=(at+1)+" of "+set.length};
-const open=(i,list=pics)=>{set=list;if(!set.length)return;at=(i+set.length)%set.length;paint();if(!lb.open)lb.showModal()};
-const step=d=>{at=(at+d+set.length)%set.length;paint()};
+const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc"),lbk=document.getElementById("lbk"),lbt=document.getElementById("lbt");let at=0;
+lbi.addEventListener("load",()=>{lbi.style.setProperty("--ar",lbi.naturalWidth/lbi.naturalHeight);lbi.style.setProperty("--nw",lbi.naturalWidth)});
+const paint=()=>{const p=pics[at];lbi.src=p.src;lbi.alt=p.alt;lbc.textContent=p.cap;lbt.textContent=p.tag||"";lbt.hidden=!p.tag;lbk.textContent=(at+1)+" of "+pics.length};
+const open=i=>{if(!pics.length)return;at=(i+pics.length)%pics.length;paint();if(!lb.open)lb.showModal()};
+const step=d=>{at=(at+d+pics.length)%pics.length;paint()};
 document.getElementById("lbp").addEventListener("click",()=>step(-1));
 document.getElementById("lbn").addEventListener("click",()=>step(1));
 document.getElementById("lbx").addEventListener("click",()=>lb.close());
@@ -63,17 +50,14 @@ lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
 lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
 let tx=null;lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
 lb.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null});
-/* A job with an album opens its own photos, in order, instead of the whole gallery. */
-const album=i=>i.dataset.album?JSON.parse(i.dataset.album).map(p=>({src:p.photo,alt:p.caption,cap:p.caption})):null;
 const idx=src=>pics.findIndex(p=>p.tile===src||p.tile.endsWith(new URL(src,location.href).pathname));
-shots.querySelectorAll(":scope>figure img").forEach(i=>{i.style.cursor="zoom-in";i.addEventListener("click",e=>{const al=album(i);if(al)return open(0,al);const r=i.getBoundingClientRect(),right=i.dataset.after&&e.clientX>r.left+r.width/2;open(idx(url(i))+(right?1:0))})});
-document.querySelectorAll(".svlink").forEach(t=>t.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const al=[...shots.querySelectorAll("img[data-album]")].filter(i=>i.closest(".gitem").dataset.services.split(" ").includes(t.dataset.svc)).map(album)[0];if(al)open(0,al);else open(Math.max(0,idx(t.dataset.src)))}));
-if(slides){
-/* Fades by itself while on screen: 6 seconds a photo, 9 for before and after pairs. Stops once someone takes over. Never moves by itself for reduced motion. */
+slides.querySelectorAll(":scope>figure img").forEach(i=>{i.style.cursor="zoom-in";i.addEventListener("click",e=>{const r=i.getBoundingClientRect(),right=i.dataset.after&&e.clientX>r.left+r.width/2;open(idx(url(i))+(right?1:0))})});
+document.querySelectorAll(".svlink").forEach(t=>t.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();open(Math.max(0,idx(t.dataset.src)))}));
+/* Fades by itself while on screen: 5.4 seconds a photo, 8.1 for before and after pairs. Stops once someone takes over. Never moves by itself for reduced motion. */
 const fs=[...slides.children],pb=document.getElementById("gsp"),cap=document.getElementById("gsc"),num=document.getElementById("gsn");
 let now=0,off=matchMedia("(prefers-reduced-motion:reduce)").matches,seen=false,t=0;pb.hidden=off;
 const load=k=>{const i=fs[(k+fs.length)%fs.length].firstElementChild;if(!i.getAttribute("src"))i.src=i.dataset.src;return i};
-const to=k=>{now=(k+fs.length)%fs.length;t=0;load(now);load(now+1);load(now-1);fs.forEach((f,j)=>f.classList.toggle("on",j===now));cap.textContent=fs[now].firstElementChild.alt;num.textContent=(now+1)+" of "+fs.length};
+const to=k=>{now=(k+fs.length)%fs.length;t=0;load(now);load(now+1);load(now-1);fs.forEach((f,j)=>{f.classList.toggle("on",j===now);const v=f.querySelector("video");if(v&&j!==now)v.pause()});cap.textContent=fs[now].dataset.cap;num.textContent=(now+1)+" of "+fs.length};
 const hold=v=>{off=v;t=0;pb.textContent=off?"Play":"Pause";cap.setAttribute("aria-live",off?"polite":"off")};
 const by=d=>{hold(true);to(now+d)};
 pb.addEventListener("click",()=>hold(!off));
@@ -83,8 +67,8 @@ let sx=null,sy=0;slides.addEventListener("touchstart",e=>{sx=e.touches.length===
 slides.addEventListener("touchend",e=>{if(sx===null)return;const p=e.changedTouches[0],dx=p.clientX-sx;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(p.clientY-sy))by(dx<0?1:-1);sx=null});
 slides.addEventListener("click",()=>hold(true));
 new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen)load(now+1)},{threshold:.4}).observe(slides);
-const tick=setInterval(()=>{if(!slides.isConnected)return clearInterval(tick);if(off||!seen||document.hidden||document.querySelector("dialog[open]"))return;t+=500;
-if(t>=("pair" in fs[now].dataset?9000:6000)){const i=load(now+1);if(i.complete&&i.naturalWidth)to(now+1);else if(t>20000)to(now+2)}},500);
+const tick=setInterval(()=>{if(!slides.isConnected)return clearInterval(tick);if(off||!seen||document.hidden||document.querySelector("dialog[open]"))return;t+=100;
+if(t>=("pair" in fs[now].dataset?8100:5400)){const i=load(now+1);if(i.tagName==="VIDEO"||i.complete&&i.naturalWidth)to(now+1);else if(t>20000)to(now+2)}},100);
 const work=()=>{const m=location.hash.match(/^#work-(.+)$/);if(!m)return;const k=fs.findIndex(f=>f.dataset.services.split(" ").includes(m[1]));if(k<0)return;hold(true);to(k);document.getElementById("gallery").scrollIntoView()};
 addEventListener("hashchange",work);work();
 }
