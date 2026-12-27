@@ -35,15 +35,36 @@ content:
     path: _data/services.yml
     fields:
       - { name: intro, label: Intro line, type: string }
-      - { name: intro_note, label: Second intro line, type: string }
-      - name: groups
-        label: Service list (groups)
+      - name: pages
+        label: Service pages (Handyman, Home improvement)
         type: object
         list: true
+        description: The two service pages. A group with the same name on both pages gets a link to its twin. Don't add or remove a page here.
         fields:
-          - { name: name, type: string }
-          - { name: description, type: string }
-          - { name: items, label: Services in this group, type: string, list: true }
+          - { name: name, label: Page name, type: string }
+          - { name: url, label: Page address (do not change), type: string }
+          - { name: heading, label: Main heading, type: string }
+          - { name: summary, label: Short line on the home page, type: string }
+          - { name: photo, label: Photo on the home page, type: image }
+          - { name: photo_text, label: What the photo shows, type: string }
+          - { name: intro, label: Opening lines, type: text }
+          - { name: search_title, label: Title in Google results, type: string }
+          - { name: search_description, label: Description in Google results, type: text }
+          - { name: photos_heading, label: Heading above the photos, type: string }
+          - { name: photos_by_group, label: Show the photos in the same order as the service groups, type: boolean }
+          - { name: closing_heading, label: Heading above the last button, type: string }
+          - { name: closing_text, label: Text above the last button, type: string }
+          - { name: other_size, label: Question before the link to the same trade on the other page, type: string }
+          - { name: other_heading, label: Heading that points to the other page, type: string }
+          - { name: other_text, label: Text that points to the other page, type: string }
+          - name: groups
+            label: Service list (groups)
+            type: object
+            list: true
+            fields:
+              - { name: name, type: string }
+              - { name: description, type: string }
+              - { name: items, label: Services in this group, type: string, list: true }
       - name: who_i_help
         label: Who I help
         type: object
@@ -51,14 +72,6 @@ content:
         fields:
           - { name: name, type: string }
           - { name: description, type: text }
-      - { name: seasons_intro, label: Seasonal checklist intro, type: text }
-      - name: seasons
-        label: Seasonal checklist
-        type: object
-        list: true
-        fields:
-          - { name: name, label: Season, type: string }
-          - { name: items, label: Jobs, type: string, list: true }
 
   - name: about
     label: About me
@@ -88,6 +101,14 @@ content:
           - { name: after, label: After photo, type: image }
           - { name: before_full, label: Full before photo (optional), type: image, description: 'Only for a side-by-side photo. Fill in both full photos and visitors see the whole picture when they click.' }
           - { name: after_full, label: Full after photo (optional), type: image }
+          - name: album
+            label: Album (optional)
+            type: object
+            list: true
+            description: For a job with several photos. Add them in order. Put the best one in After photo too, since that is the one people see first. Clicking it opens the album.
+            fields:
+              - { name: photo, type: image }
+              - { name: caption, type: string }
           - { name: video, label: Video (optional), type: file, description: 'A short video clip (MP4 from your phone works). Keep it under about 1 minute; GitHub refuses files over 100 MB. For longer videos, put them on YouTube and add the link to a caption instead.' }
           - name: services
             label: Services shown in this photo
@@ -96,6 +117,16 @@ content:
             options:
               multiple: true
               values:
+                - "Drywall repair"
+                - "Paint touch-ups"
+                - "Door & trim painting"
+                - "Door adjusting"
+                - "Lock & door hardware replacement"
+                - "Baseboard & trim repair"
+                - "Tile repair & regrouting"
+                - "Hardwood repair"
+                - "Squeaky floor repair"
+                - "Flooring transitions"
                 - "Flat-pack furniture assembly"
                 - "TV mounting"
                 - "Shelving & floating shelves"
@@ -104,22 +135,7 @@ content:
                 - "Closet organizers & rods"
                 - "Grab bars & handrails"
                 - "Playset or shed assembly"
-                - "Drywall repair"
-                - "Drywall taping & mudding"
-                - "Interior painting"
-                - "Exterior painting & staining"
-                - "Trim painting"
-                - "Caulking & sealing"
-                - "Interior door hanging & adjusting"
-                - "Lock & door hardware replacement"
-                - "Baseboard & trim install"
-                - "Cabinet installation"
-                - "Squeaky floor repair"
-                - "Laminate & vinyl plank install"
-                - "Tile repair & regrouting"
-                - "Tile backsplash"
-                - "Hardwood install & repair"
-                - "Flooring transitions"
+                - "Concrete repair"
                 - "Deck repair"
                 - "Deck staining & sealing"
                 - "Fence & gate repair"
@@ -127,22 +143,34 @@ content:
                 - "Gutter repair"
                 - "Siding & exterior caulking repair"
                 - "Yard clean-up"
+                - "Caulking & sealing"
                 - "Smoke & CO alarm replacement"
                 - "Furnace filter changes"
                 - "Winterizing outdoor taps"
                 - "Dryer vent cleaning"
                 - "Gap sealing & pest proofing"
                 - "Seasonal home check-ups"
+                - "Rental unit refresh between tenants"
+                - "Kitchen refresh (backsplash, cabinets, hardware and paint)"
+                - "Bathroom refresh (flooring, paint, trim and accessories)"
+                - "Room makeovers (flooring, trim and paint)"
+                - "Cabinet installation"
+                - "Drywalling a full room"
+                - "Drywall taping & mudding"
+                - "Interior painting"
+                - "Exterior painting & staining"
+                - "Interior door hanging"
+                - "Baseboard & trim install"
+                - "Laminate & vinyl plank install"
+                - "Hardwood install"
+                - "Tile backsplash"
                 - "Feature walls (trim, wood slat or board and batten)"
+                - "Custom sheds"
                 - "Hidden bookshelf doors"
                 - "Mudroom benches & cubbies"
                 - "Built-in shelving & storage"
                 - "Window seats & reading nooks"
                 - "Custom closet & pantry builds"
-                - "Bathroom refresh (flooring, paint, trim and accessories)"
-                - "Kitchen refresh (backsplash, cabinets, hardware and paint)"
-                - "Room makeovers (flooring, trim and paint)"
-                - "Rental unit refresh between tenants"
 
   - name: reviews
     label: Reviews

@@ -7,4 +7,12 @@ layout: null
     <loc>https://handledwithcarehomerepair-del.github.io/</loc>
     <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
   </url>
+  <url>
+    <loc>https://handledwithcarehomerepair-del.github.io/handyman/</loc>
+    <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
+  </url>
+  <url>
+    <loc>https://handledwithcarehomerepair-del.github.io/home-improvement/</loc>
+    <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
+  </url>
 </urlset>

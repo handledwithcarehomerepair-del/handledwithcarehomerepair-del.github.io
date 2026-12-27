@@ -16,7 +16,8 @@ When the site is ready for customers, open **Business info & contact** and turn 
 
 ## Where things live
 
-- `index.html`: the page design and layout. Change only if you are comfortable with HTML.
+- `index.html`: the home page. `handyman/` and `home-improvement/`: the two service pages, both built from `_layouts/service.html`.
+- `_includes/`: the parts every page shares (styles, top menu, gallery, footer). Change these and the layouts only if you are comfortable with HTML.
 - `_data/*.yml`: all the text, one file per section. Pages CMS edits these.
 - `assets/uploads/`: photos uploaded through Pages CMS.
 - `.pages.yml`: tells Pages CMS which fields to show.
