@@ -12,10 +12,20 @@ addEventListener("scroll",()=>{const y=scrollY;h.classList.toggle("stuck",y>4);i
 h.addEventListener("focusin",()=>h.classList.remove("hide"));
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||!mq.matches)return;const t=document.getElementById(a.getAttribute("href").slice(1));if(t)r.style.setProperty("--hh",t.getBoundingClientRect().top>0?"0px":h.offsetHeight+"px")},true)})()</script>
 
+{% if b.quote_link.size > 0 %}<dialog id="qd" class="qd" aria-label="Request an estimate">
+<div class="qb"><b>Request an estimate</b><a href="{{ b.quote_link }}" target="_blank" rel="noopener">Open in a new tab</a><button type="button" id="qx" aria-label="Close">×</button></div>
+<iframe id="qf" title="Estimate request form"></iframe>
+</dialog>
 <script>
-/* Request an estimate opens the form's own page: a new tab on computers, the same tab on phones. (A pop-up hid the send button once photos were added.) */
-document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click",()=>{if(matchMedia("(min-width:761px) and (pointer:fine)").matches){a.target="_blank";a.rel="noopener"}else a.removeAttribute("target")}));
+/* Request an estimate: a pop-up on computers, the form's own page on phones and tablets.
+   The form's frame is exactly as tall as the space it shows in, so the form scrolls inside it and the send button is never cut off. Don't crop it or give it a taller height. */
+(()=>{const d=document.getElementById("qd"),f=document.getElementById("qf");let y=0;if(!d.showModal)return;
+document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||!matchMedia("(min-width:761px) and (pointer:fine)").matches)return;e.preventDefault();if(!f.src)f.src=a.href;y=scrollY;d.showModal()}));
+d.addEventListener("close",()=>scrollTo({top:y,behavior:"instant"}));
+document.getElementById("qx").addEventListener("click",()=>d.close());
+d.addEventListener("click",e=>{if(e.target===d)d.close()})})();
 </script>
+{% endif %}
 <dialog id="lb" class="lb" aria-label="Photo viewer">
 <button type="button" class="lbx" id="lbx" aria-label="Close">×</button>
 <button type="button" class="lbn lbp" id="lbp" aria-label="Previous photo">‹</button>
