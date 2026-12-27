@@ -18,6 +18,8 @@ content:
       - { name: top_line, label: Small line above the name, type: string }
       - { name: tagline, label: Tagline, type: string }
       - { name: intro, label: Intro paragraph, type: text }
+      - { name: search_title, label: Home page title in Google results, type: string }
+      - { name: search_description, label: Home page description in Google results, type: text }
       - { name: highlights, label: Highlights under the buttons, type: string, list: true }
       - { name: phone, label: Phone number, type: string, description: "Write it like (519) 521-2273. The call and text buttons use this number." }
       - { name: email, label: Business email, type: string, description: Leave empty to show "to add". }
@@ -54,7 +56,7 @@ content:
               - { name: photo, type: image }
               - { name: caption, type: string }
           - { name: intro, label: Opening lines, type: text }
-          - { name: search_title, label: Title in Google results, type: string }
+          - { name: search_title, label: Title in Google results, type: string, description: 'The business name is added to the end, unless the title already has a | in it.' }
           - { name: search_description, label: Description in Google results, type: text }
           - { name: photos_heading, label: Heading above the photos, type: string }
           - { name: photos_by_group, label: Show the photos in the same order as the service groups, type: boolean }
