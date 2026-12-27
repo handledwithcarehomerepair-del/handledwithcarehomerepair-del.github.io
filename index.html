@@ -50,8 +50,8 @@ layout: default
 <img class="mini" src="{{ '/assets/logo.png' | relative_url }}" width="480" height="480" alt="{{ b.business_name }} {{ b.business_name_script }} logo">
 <h1 class="name">{{ b.business_name }}</h1>
 <div class="script">{{ b.business_name_script }}</div>
-{% assign tl = b.top_line | split: " · " %}<div class="lab toplab">{% for x in tl %}{% unless forloop.first %}<span class="tlsep"> · </span>{% endunless %}<span class="tlp">{{ x }}</span>{% endfor %}</div>
 <p class="tag">{{ b.tagline }}</p>
+{% assign tl = b.top_line | split: " · " %}<div class="lab toplab">{% for x in tl %}{% unless forloop.first %}<span class="tlsep"> · </span>{% endunless %}<span class="tlp">{{ x }}</span>{% endfor %}</div>
 <p class="lede">{{ b.intro }}</p>
 <div class="ctas">
 <a class="btn gold" href="{{ qhref }}"{% if b.quote_link.size > 0 %} data-quote{% endif %}>Request an estimate</a>
@@ -71,8 +71,8 @@ layout: default
 <div class="jobs">{% for k in s.pages %}<article>{% if k.photo.size > 0 %}<a class="jp" href="{{ k.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ k.photo | relative_url }}" alt="{{ k.photo_text }}" width="1390" height="919"></a>{% endif %}<div>
 <h3><a href="{{ k.url | relative_url }}">{{ k.name }}</a></h3>
 <p>{{ k.summary }}</p>
-<ul class="inline">{% for g in k.groups %}<li><a href="{{ k.url | relative_url }}#{{ g.name | slugify }}">{{ g.name }}</a></li>{% endfor %}</ul>
-<a class="btn gold" href="{{ k.url | relative_url }}">{{ k.heading }}</a>
+<ul class="inline">{% for g in k.groups %}{% if g.on_home %}<li><a href="{{ k.url | relative_url }}#{{ g.name | slugify }}">{{ g.name }}</a></li>{% endif %}{% endfor %}</ul>
+<a class="btn gold" href="{{ k.url | relative_url }}">More {{ k.name | downcase }} services</a>
 </div></article>{% endfor %}</div>
 </div>
 </section>

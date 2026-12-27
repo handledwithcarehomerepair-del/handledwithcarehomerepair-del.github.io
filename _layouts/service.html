@@ -20,7 +20,7 @@
 <div class="wrap">
 <div class="list">{% for g in sp.groups %}<section id="{{ g.name | slugify }}"><div><h2>{{ g.name }}</h2>{% if g.description.size > 0 %}<p class="desc">{{ g.description }}</p>{% endif %}</div><div><ul>
 {%- for i in g.items %}{% assign hits = site.data.gallery.photos | where_exp: "p", "p.services contains i" %}<li>{% if hits.size > 0 %}{% assign h = hits | first %}{% if h.after.size > 0 %}{% assign th = h.after %}{% else %}{% assign th = h.before %}{% endif %}<a class="svlink" href="#work-{{ i | slugify }}" data-svc="{{ i | slugify }}" data-name="{{ i }}" data-src="{{ th | relative_url }}" title="See photos">{{ i }}</a>{% else %}{{ i }}{% endif %}</li>{% endfor %}</ul>
-{%- assign twin = op.groups | where: "name", g.name | first %}{% if twin %}<p class="swap">{{ sp.other_size }} <a href="{{ op.url | relative_url }}#{{ g.name | slugify }}">See {{ g.name | downcase }} under {{ op.name }}</a></p>{% endif %}</div></section>{% endfor %}</div>
+{%- assign tn = g.twin | default: g.name %}{% assign twin = op.groups | where: "name", tn | first %}{% if twin %}<p class="swap">{{ sp.other_size }} <a href="{{ op.url | relative_url }}#{{ twin.name | slugify }}">See {{ twin.name | downcase }} under {{ op.name }}</a></p>{% endif %}</div></section>{% endfor %}</div>
 </div>
 </section>
 
