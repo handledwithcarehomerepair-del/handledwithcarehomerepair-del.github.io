@@ -1,11 +1,15 @@
-<section class="band gallery" id="gallery">
+{%- comment %} One photo at a time, albums included. The home page shows every job; a service page shows its own (group_items), grouped if by_group is on. {% endcomment -%}
+{%- assign all = site.data.gallery.photos %}{% assign n = 0 %}{% assign first = "" %}
+<section class="band gallery{% if include.dark %} dark{% endif %}" id="gallery">
 <div class="wrap">
-<div class="ghead">
-<div><h2>{{ include.heading | default: "Gallery" }}</h2></div>
-<div class="gnav"><button type="button" id="gprev" aria-label="Previous photo">‹</button><button type="button" id="gnext" aria-label="Next photo">›</button></div>
+<h2>{{ include.heading | default: "Gallery" }}</h2>
+<div class="gs">
+<div class="stage" id="slides" tabindex="0" role="group" aria-label="Photo gallery. Use the left and right arrow keys to change photos.">
+{%- if include.by_group %}{% assign done = "|" %}{% for grp in include.groups %}{% for p in all %}{% assign on = false %}{% for x in p.services %}{% if grp.items contains x %}{% assign on = true %}{% endif %}{% endfor %}{% capture key %}|{{ p.after }}{{ p.before }}{{ p.video }}|{% endcapture %}{% if on %}{% unless done contains key %}{% assign done = done | append: key %}{% include photo.html %}{% endunless %}{% endif %}{% endfor %}{% endfor %}
+{%- else %}{% for p in all %}{% assign on = true %}{% if include.group_items %}{% assign on = false %}{% for x in p.services %}{% if include.group_items contains x %}{% assign on = true %}{% endif %}{% endfor %}{% endif %}{% if on %}{% include photo.html %}{% endif %}{% endfor %}{% endif %}
 </div>
-<div class="gfilter" id="gfilter" hidden><span>Showing photos of <b id="gfname"></b></span><button type="button" id="gfall">Show all photos</button></div>
-<div class="strip" id="strip" tabindex="0" aria-label="Photo gallery">
-{% assign all = site.data.gallery.photos %}{% if include.by_group %}{% assign done = "|" %}{% for grp in include.groups %}{% for p in all %}{% assign on = false %}{% for x in p.services %}{% if grp.items contains x %}{% assign on = true %}{% endif %}{% endfor %}{% capture key %}|{{ p.after }}{{ p.before }}|{% endcapture %}{% if on %}{% unless done contains key %}{% assign done = done | append: key %}{% include photo.html photo=p %}{% endunless %}{% endif %}{% endfor %}{% endfor %}{% else %}{% for p in all %}{% assign on = true %}{% if include.group_items %}{% assign on = false %}{% for x in p.services %}{% if include.group_items contains x %}{% assign on = true %}{% endif %}{% endfor %}{% endif %}{% if on %}{% include photo.html photo=p %}{% endif %}{% endfor %}{% endif %}</div>
+<div class="gsi"><div class="gst"><p class="gsc" id="gsc">{{ first }}</p><p class="gsn"><span id="gsn">1 of {{ n }}</span><button type="button" class="fp" id="gsp" hidden>Pause</button></p></div>
+<div class="gnav"><button type="button" id="gprev" aria-label="Previous photo">‹</button><button type="button" id="gnext" aria-label="Next photo">›</button></div></div>
+</div>
 </div>
 </section>
