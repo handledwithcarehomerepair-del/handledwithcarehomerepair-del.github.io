@@ -51,7 +51,7 @@ content:
           - { name: search_title, label: Title in Google results, type: string }
           - { name: search_description, label: Description in Google results, type: text }
           - { name: photos_heading, label: Heading above the photos, type: string }
-          - { name: big_jobs_first, label: Show the last gallery photos first on this page, type: boolean }
+          - { name: photos_by_group, label: Show the photos in the same order as the service groups, type: boolean }
           - { name: closing_heading, label: Heading above the last button, type: string }
           - { name: closing_text, label: Text above the last button, type: string }
           - { name: other_size, label: Question before the link to the same trade on the other page, type: string }

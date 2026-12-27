@@ -86,7 +86,7 @@ pages:
   photos_heading: Projects
   closing_heading: Have a project in mind?
   closing_text: Send photos and a short description. The form is the same for every size of job.
-  big_jobs_first: true
+  photos_by_group: true
   other_size: Just a repair?
   other_heading: Just need something fixed?
   other_text: Repairs, mounting, assembly and seasonal upkeep.
@@ -98,6 +98,16 @@ pages:
     - Bathroom refresh (flooring, paint, trim and accessories)
     - Room makeovers (flooring, trim and paint)
     - Cabinet installation
+  - name: Feature walls & custom builds
+    description: One-of-a-kind projects, designed with you and built to fit.
+    items:
+    - Feature walls (trim, wood slat or board and batten)
+    - Custom sheds
+    - Hidden bookshelf doors
+    - Mudroom benches & cubbies
+    - Built-in shelving & storage
+    - Window seats & reading nooks
+    - Custom closet & pantry builds
   - name: Drywall
     description: A full room, from bare studs to ready for paint.
     items:
@@ -119,16 +129,6 @@ pages:
     - Laminate & vinyl plank install
     - Hardwood install
     - Tile backsplash
-  - name: Feature walls & custom builds
-    description: One-of-a-kind projects, designed with you and built to fit.
-    items:
-    - Feature walls (trim, wood slat or board and batten)
-    - Custom sheds
-    - Hidden bookshelf doors
-    - Mudroom benches & cubbies
-    - Built-in shelving & storage
-    - Window seats & reading nooks
-    - Custom closet & pantry builds
 who_i_help:
 - name: Homeowners
   description: 'The to-do list that keeps growing: repairs, painting and the projects you’ve been meaning to get to.'
