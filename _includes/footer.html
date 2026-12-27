@@ -15,7 +15,7 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
 {% if b.quote_link.size > 0 %}<dialog id="qd" class="qd" aria-label="Request an estimate">
 <button type="button" class="qx" id="qx" aria-label="Close">×</button><div class="qw"><div class="qi"><iframe id="qf" title="Estimate request form" loading="lazy"></iframe></div></div>
 </dialog>
-<script>/* Once the form is open its frame must be exactly as tall as the box. FieldVibe's form scrolls by itself, so a taller, cropped frame hides the Send request button when photos are added. */
+<script>/* Once the form is open its frame is 60px taller than the box, which cuts FieldVibe's "Powered by" strip off the bottom. The strip and the space around it are 78px, so 60px never reaches the Send request button. Don't make it more: the form scrolls by itself, so a bigger cut hides the button when photos are added. */
 (()=>{const d=document.getElementById("qd"),f=document.getElementById("qf");if(!d||!d.showModal)return;
 /* Phones: keep the page behind from scrolling along with the form. */
 const B=document.body.style;let y=null;const hold=()=>{if(!matchMedia("(max-width:760px),(pointer:coarse)").matches)return;y=scrollY;B.position="fixed";B.top=-y+"px";B.width="100%"};
