@@ -9,7 +9,9 @@ pages:
   intro: A handyman for repairs, small jobs and upkeep. Put a few on one list and have them done in a single visit.
   search_title: Handyman in London, Ontario
   search_description: Handyman in London, Ontario for drywall repairs, doors and locks, tile repair, mounting, assembly, gutters and seasonal upkeep. Send photos for an estimate.
-  photos_heading: Repairs
+  photos_heading: Handyman repairs
+  closing_heading: Need a handyman in London?
+  closing_text: Send photos and a short description. The form is the same for every size of job.
   other_size: Bigger job?
   other_heading: Planning something bigger?
   other_text: Full rooms, new floors, kitchens, bathrooms and custom builds.
@@ -48,8 +50,9 @@ pages:
     - Grab bars & handrails
     - Playset or shed assembly
   - name: Outdoor repairs
-    description: Decks, fences, gutters and siding kept in good shape.
+    description: Decks, fences, concrete, gutters and siding kept in good shape.
     items:
+    - Concrete repair
     - Deck repair
     - Deck staining & sealing
     - Fence & gate repair
@@ -68,7 +71,7 @@ pages:
     - Gap sealing & pest proofing
     - Seasonal home check-ups
   - name: Rentals
-    description: For landlords and property managers.
+    description: A handyman for landlords and property managers.
     items:
     - Rental unit refresh between tenants
 - name: Home improvement
@@ -81,6 +84,8 @@ pages:
   search_title: Home improvement in London, Ontario
   search_description: Home improvement in London, Ontario. Kitchen and bathroom refreshes, flooring, tile, drywall, painting, feature walls and custom built-ins. Send photos for an estimate.
   photos_heading: Projects
+  closing_heading: Have a project in mind?
+  closing_text: Send photos and a short description. The form is the same for every size of job.
   big_jobs_first: true
   other_size: Just a repair?
   other_heading: Just need something fixed?
@@ -118,6 +123,7 @@ pages:
     description: One-of-a-kind projects, designed with you and built to fit.
     items:
     - Feature walls (trim, wood slat or board and batten)
+    - Custom sheds
     - Hidden bookshelf doors
     - Mudroom benches & cubbies
     - Built-in shelving & storage

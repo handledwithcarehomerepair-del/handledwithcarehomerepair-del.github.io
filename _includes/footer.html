@@ -12,8 +12,8 @@ addEventListener("scroll",()=>{const y=scrollY;h.classList.toggle("stuck",y>4);i
 h.addEventListener("focusin",()=>h.classList.remove("hide"));
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||!mq.matches)return;const t=document.getElementById(a.getAttribute("href").slice(1));if(t)r.style.setProperty("--hh",t.getBoundingClientRect().top>0?"0px":h.offsetHeight+"px")},true)})()</script>
 
-{% if b.quote_link.size > 0 %}<dialog id="qd" class="qd" aria-label="Request a quote">
-<button type="button" class="qx" id="qx" aria-label="Close">×</button><div class="qw"><div class="qi"><iframe id="qf" title="Quote request form" loading="lazy"></iframe></div></div>
+{% if b.quote_link.size > 0 %}<dialog id="qd" class="qd" aria-label="Request an estimate">
+<button type="button" class="qx" id="qx" aria-label="Close">×</button><div class="qw"><div class="qi"><iframe id="qf" title="Estimate request form" loading="lazy"></iframe></div></div>
 </dialog>
 <script>(()=>{const d=document.getElementById("qd"),f=document.getElementById("qf");if(!d||!d.showModal)return;
 document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(!f.src)f.src=a.href;d.showModal()}));
@@ -47,10 +47,10 @@ addEventListener("hashchange",fromHash);fromHash();
 const pics=[...strip.querySelectorAll(":scope>figure img")].flatMap(i=>{const tile=i.currentSrc||i.src,cap=(i.closest(".gitem").querySelector("figcaption")||{}).textContent||"";
  if(i.dataset.before&&i.dataset.after)return[["Before",i.dataset.before],["After",i.dataset.after]].map(([t,s])=>({tile,src:new URL(s,location.href).href,alt:i.alt+" ("+t+" photo)",cap,tag:t}));
  return[{tile,src:tile,alt:i.alt,cap}]});
-const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc"),lbk=document.getElementById("lbk"),lbt=document.getElementById("lbt");let at=0;
-const paint=()=>{const p=pics[at];lbi.src=p.src;lbi.alt=p.alt;lbc.textContent=p.cap;lbt.textContent=p.tag||"";lbt.hidden=!p.tag;lbk.textContent=(at+1)+" of "+pics.length};
-const open=i=>{if(!pics.length)return;at=(i+pics.length)%pics.length;paint();if(!lb.open)lb.showModal()};
-const step=d=>{at=(at+d+pics.length)%pics.length;paint()};
+const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc"),lbk=document.getElementById("lbk"),lbt=document.getElementById("lbt");let at=0,set=pics;
+const paint=()=>{const p=set[at];lbi.src=p.src;lbi.alt=p.alt;lbc.textContent=p.cap;lbt.textContent=p.tag||"";lbt.hidden=!p.tag;lbk.textContent=(at+1)+" of "+set.length};
+const open=(i,list=pics)=>{set=list;if(!set.length)return;at=(i+set.length)%set.length;paint();if(!lb.open)lb.showModal()};
+const step=d=>{at=(at+d+set.length)%set.length;paint()};
 document.getElementById("lbp").addEventListener("click",()=>step(-1));
 document.getElementById("lbn").addEventListener("click",()=>step(1));
 document.getElementById("lbx").addEventListener("click",()=>lb.close());
@@ -58,9 +58,11 @@ lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
 lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
 let tx=null;lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
 lb.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null});
+/* A job with an album opens its own photos, in order, instead of the whole gallery. */
+const album=i=>i.dataset.album?JSON.parse(i.dataset.album).map(p=>({src:p.photo,alt:p.caption,cap:p.caption})):null;
 const idx=src=>pics.findIndex(p=>p.tile===src||p.tile.endsWith(new URL(src,location.href).pathname));
-strip.querySelectorAll(":scope>figure img").forEach(i=>{i.style.cursor="zoom-in";i.addEventListener("click",e=>{const r=i.getBoundingClientRect(),right=i.dataset.after&&e.clientX>r.left+r.width/2;open(idx(i.currentSrc||i.src)+(right?1:0))})});
-document.querySelectorAll(".svlink").forEach(t=>t.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();open(Math.max(0,idx(t.dataset.src)))}));
+strip.querySelectorAll(":scope>figure img").forEach(i=>{i.style.cursor="zoom-in";i.addEventListener("click",e=>{const al=album(i);if(al)return open(0,al);const r=i.getBoundingClientRect(),right=i.dataset.after&&e.clientX>r.left+r.width/2;open(idx(i.currentSrc||i.src)+(right?1:0))})});
+document.querySelectorAll(".svlink").forEach(t=>t.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const al=[...strip.querySelectorAll("img[data-album]")].filter(i=>i.closest(".gitem").dataset.services.split(" ").includes(t.dataset.svc)).map(album)[0];if(al)open(0,al);else open(Math.max(0,idx(t.dataset.src)))}));
 strip.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}if(e.key==="ArrowRight"){e.preventDefault();go(1)}});
 }
 </script>

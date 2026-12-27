@@ -31,6 +31,12 @@ photos:
   after: /assets/uploads/flagstone-path-front-steps.jpg
   video: ''
   services: []
+- caption: Engineered hardwood floor
+  before: ''
+  after: /assets/uploads/engineered-hardwood-floor.jpg
+  video: ''
+  services:
+  - Hardwood install
 - caption: Kitchen renovation. Before and after.
   before: ''
   after: /assets/uploads/kitchen-before-after.jpg
@@ -53,3 +59,18 @@ photos:
   video: ''
   services:
   - Bathroom refresh (flooring, paint, trim and accessories)
+- caption: Custom shed
+  before: ''
+  after: /assets/uploads/custom-shed-4-finished.jpg
+  album:
+  - photo: /assets/uploads/custom-shed-1-pad.jpg
+    caption: The concrete pad
+  - photo: /assets/uploads/custom-shed-2-wrap.jpg
+    caption: Roof on, walls wrapped
+  - photo: /assets/uploads/custom-shed-3-siding.jpg
+    caption: Siding going on
+  - photo: /assets/uploads/custom-shed-4-finished.jpg
+    caption: Finished shed
+  video: ''
+  services:
+  - Custom sheds

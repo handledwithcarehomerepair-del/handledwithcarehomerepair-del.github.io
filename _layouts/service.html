@@ -3,10 +3,11 @@
 <body>
 {% include header.html %}
 {%- assign items = "" | split: "" %}{% for g in sp.groups %}{% assign items = items | concat: g.items %}{% endfor %}
-{%- capture quote %}<a class="btn gold" href="{{ qhref }}"{% if b.quote_link.size > 0 %} data-quote{% endif %}>Request a quote</a>{% endcapture %}
+{%- capture quote %}<a class="btn gold" href="{{ qhref }}"{% if b.quote_link.size > 0 %} data-quote{% endif %}>Request an estimate</a>{% endcapture %}
 <main id="top">
 <section class="band shead">
 <div class="wrap">
+<div class="switch" role="navigation" aria-label="Switch service page">{% for k in site.data.services.pages %}<a href="{{ k.url | relative_url }}"{% if k.url == page.url %} aria-current="page"{% endif %}>{{ k.name }}</a>{% endfor %}</div>
 <div class="lab">{{ b.service_area }}</div>
 <h1>{{ sp.heading }}</h1>
 <p class="lede">{{ sp.intro }}</p>
@@ -34,8 +35,8 @@
 
 <section class="band quote">
 <div class="wrap">
-<h2>Not sure which one your job is?</h2>
-<p>Send it anyway. It's the same quote form for every job.</p>
+<h2>{{ sp.closing_heading }}</h2>
+<p>{{ sp.closing_text }}</p>
 {{ quote }}
 </div>
 </section>
