@@ -39,7 +39,7 @@ content:
         label: Service pages (Handyman, Home improvement)
         type: object
         list: true
-        description: The two service pages. A group with the same name on both pages gets a link to its twin. Don't add or remove a page here.
+        description: The two service pages. A group with the same name on both pages, or with the other one's name in Matching group, gets a link to its twin. Don't add or remove a page here.
         fields:
           - { name: name, label: Page name, type: string }
           - { name: url, label: Page address (do not change), type: string }
@@ -63,6 +63,8 @@ content:
             list: true
             fields:
               - { name: name, type: string }
+              - { name: on_home, label: Show on the home page, type: boolean }
+              - { name: twin, label: "Matching group on the other page (only if its name is different)", type: string }
               - { name: description, type: string }
               - { name: items, label: Services in this group, type: string, list: true }
       - name: who_i_help
@@ -117,7 +119,8 @@ content:
             options:
               multiple: true
               values:
-                - "Drywall repair"
+                - "Hole patching"
+                - "Crack & dent repair"
                 - "Paint touch-ups"
                 - "Door & trim painting"
                 - "Door adjusting"

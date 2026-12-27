@@ -16,16 +16,21 @@ pages:
   other_heading: Planning something bigger?
   other_text: Full rooms, new floors, kitchens, bathrooms and custom builds.
   groups:
-  - name: Drywall
-    description: Holes, cracks and dents patched and smoothed.
+  - name: Drywall repair
+    on_home: true
+    twin: Drywall
+    description: Patched, smoothed and ready for paint.
     items:
-    - Drywall repair
+    - Hole patching
+    - Crack & dent repair
   - name: Painting
+    on_home: true
     description: Small paint jobs and touch-ups.
     items:
     - Paint touch-ups
     - Door & trim painting
   - name: Doors & trim
+    on_home: true
     description: Doors that stick, locks that don't and trim that's seen better days.
     items:
     - Door adjusting
@@ -39,6 +44,7 @@ pages:
     - Squeaky floor repair
     - Flooring transitions
   - name: Assembly & mounting
+    on_home: true
     description: Furniture, TVs, shelves and everything that needs to go on a wall.
     items:
     - Flat-pack furniture assembly
@@ -50,6 +56,7 @@ pages:
     - Grab bars & handrails
     - Playset or shed assembly
   - name: Outdoor repairs
+    on_home: true
     description: Decks, fences, concrete, gutters and siding kept in good shape.
     items:
     - Concrete repair
@@ -92,6 +99,7 @@ pages:
   other_text: Repairs, mounting, assembly and seasonal upkeep.
   groups:
   - name: Kitchens, bathrooms & rooms
+    on_home: true
     description: When a room needs more than a quick fix.
     items:
     - Kitchen refresh (backsplash, cabinets, hardware and paint)
@@ -99,6 +107,7 @@ pages:
     - Room makeovers (flooring, trim and paint)
     - Cabinet installation
   - name: Feature walls & custom builds
+    on_home: true
     description: One-of-a-kind projects, designed with you and built to fit.
     items:
     - Feature walls (trim, wood slat or board and batten)
@@ -109,6 +118,8 @@ pages:
     - Window seats & reading nooks
     - Custom closet & pantry builds
   - name: Drywall
+    on_home: true
+    twin: Drywall repair
     description: A full room, from bare studs to ready for paint.
     items:
     - Drywalling a full room
@@ -124,6 +135,7 @@ pages:
     - Interior door hanging
     - Baseboard & trim install
   - name: Flooring & tile
+    on_home: true
     description: New floors and backsplashes.
     items:
     - Laminate & vinyl plank install
