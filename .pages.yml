@@ -45,8 +45,14 @@ content:
           - { name: url, label: Page address (do not change), type: string }
           - { name: heading, label: Main heading, type: string }
           - { name: summary, label: Short line on the home page, type: string }
-          - { name: photo, label: Photo on the home page, type: image }
-          - { name: photo_text, label: What the photo shows, type: string }
+          - name: home_photos
+            label: Photos on the home page
+            type: object
+            list: true
+            description: These fade from one to the next. Three is plenty. Wide photos fit best, since each one is cropped to the same shape.
+            fields:
+              - { name: photo, type: image }
+              - { name: caption, type: string }
           - { name: intro, label: Opening lines, type: text }
           - { name: search_title, label: Title in Google results, type: string }
           - { name: search_description, label: Description in Google results, type: text }
@@ -101,6 +107,7 @@ content:
           - { name: caption, type: string }
           - { name: before, label: Before photo, type: image }
           - { name: after, label: After photo, type: image }
+          - { name: before_after, label: Before and after in one photo, type: boolean, description: 'Turn on for a side-by-side photo. The home page gallery then shows it a little longer.' }
           - { name: before_full, label: Full before photo (optional), type: image, description: 'Only for a side-by-side photo. Fill in both full photos and visitors see the whole picture when they click.' }
           - { name: after_full, label: Full after photo (optional), type: image }
           - name: album

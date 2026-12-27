@@ -68,7 +68,7 @@ layout: default
 <div class="wrap">
 <h2>Services</h2>
 <p style="margin:0 0 30px">{{ s.intro }}</p>
-<div class="jobs">{% for k in s.pages %}<article>{% if k.photo.size > 0 %}<a class="jp" href="{{ k.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ k.photo | relative_url }}" alt="{{ k.photo_text }}" width="1390" height="919"></a>{% endif %}<div>
+<div class="jobs">{% for k in s.pages %}<article><figure class="jp"><a class="fade" href="{{ k.url | relative_url }}" tabindex="-1" aria-hidden="true">{% for h in k.home_photos %}<img src="{{ h.photo | relative_url }}" alt="" data-cap="{{ h.caption | escape }}" width="1390" height="919"{% if forloop.first %} class="on"{% else %} loading="lazy"{% endif %}>{% endfor %}</a><figcaption><span>{{ k.home_photos[0].caption }}</span>{% if k.home_photos.size > 1 %}<button type="button" class="fp" hidden>Pause</button>{% endif %}</figcaption></figure><div>
 <h3><a href="{{ k.url | relative_url }}">{{ k.name }}</a></h3>
 <p>{{ k.summary }}</p>
 <ul class="inline">{% for g in k.groups %}{% if g.on_home %}<li><a href="{{ k.url | relative_url }}#{{ g.name | slugify }}">{{ g.name }}</a></li>{% endif %}{% endfor %}</ul>
@@ -76,8 +76,19 @@ layout: default
 </div></article>{% endfor %}</div>
 </div>
 </section>
-
-{% include gallery.html %}
+<script>{
+/* Home page photos: a slow fade every 6 seconds, the second set 3 seconds behind the first.
+   Stays still for reduced motion, while paused, off screen or pointed at. */
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.querySelectorAll(".jobs .jp").forEach((f,n)=>{
+const im=[...f.querySelectorAll("img")],cap=f.querySelector("figcaption span"),b=f.querySelector(".fp");if(im.length<2)return;
+let at=0,off=false,seen=false;b.hidden=false;
+b.addEventListener("click",()=>{off=!off;b.textContent=off?"Play":"Pause"});
+new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(f);
+const step=()=>{const nx=im[(at+1)%im.length];nx.loading="eager";
+if(off||!seen||document.hidden||f.querySelector(".fade").matches(":hover")||!nx.complete||!nx.naturalWidth)return;
+im[at].classList.remove("on");nx.classList.add("on");at=(at+1)%im.length;cap.textContent=nx.dataset.cap};
+setTimeout(()=>{const t=setInterval(()=>f.isConnected?step():clearInterval(t),6000)},n*3000)})
+}</script>
 
 {%- assign a = site.data.about %}
 <section class="band about{% if a.photo.size == 0 %} no-photo{% endif %}" id="about">
@@ -92,6 +103,8 @@ layout: default
 </div>
 </div>
 </section>
+
+{% include slides.html %}
 
 <section class="band alt" id="who">
 <div class="wrap">
