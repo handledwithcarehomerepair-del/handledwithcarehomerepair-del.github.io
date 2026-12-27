@@ -13,18 +13,19 @@ h.addEventListener("focusin",()=>h.classList.remove("hide"));
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||!mq.matches)return;const t=document.getElementById(a.getAttribute("href").slice(1));if(t)r.style.setProperty("--hh",t.getBoundingClientRect().top>0?"0px":h.offsetHeight+"px")},true)})()</script>
 
 {% if b.quote_link.size > 0 %}<dialog id="qd" class="qd" aria-label="Request an estimate">
-<div class="qb"><b>Request an estimate</b><a href="{{ b.quote_link }}" target="_blank" rel="noopener">Open in a new tab</a><button type="button" id="qx" aria-label="Close">×</button></div>
-<iframe id="qf" title="Estimate request form"></iframe>
+<button type="button" class="qx" id="qx" aria-label="Close">×</button><div class="qw"><div class="qi"><iframe id="qf" title="Estimate request form" loading="lazy"></iframe></div></div>
 </dialog>
-<script>
-/* Request an estimate: a pop-up on computers, the form's own page on phones and tablets.
-   The form's frame is exactly as tall as the space it shows in, so the form scrolls inside it and the send button is never cut off. Don't crop it or give it a taller height. */
-(()=>{const d=document.getElementById("qd"),f=document.getElementById("qf");let y=0;if(!d.showModal)return;
-document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||!matchMedia("(min-width:761px) and (pointer:fine)").matches)return;e.preventDefault();if(!f.src)f.src=a.href;y=scrollY;d.showModal()}));
-d.addEventListener("close",()=>scrollTo({top:y,behavior:"instant"}));
+<script>/* Once the form is open its frame must be exactly as tall as the box. FieldVibe's form scrolls by itself, so a taller, cropped frame hides the Send request button when photos are added. */
+(()=>{const d=document.getElementById("qd"),f=document.getElementById("qf");if(!d||!d.showModal)return;
+/* Phones: keep the page behind from scrolling along with the form. */
+const B=document.body.style;let y=null;const hold=()=>{if(!matchMedia("(max-width:760px),(pointer:coarse)").matches)return;y=scrollY;B.position="fixed";B.top=-y+"px";B.width="100%"};
+d.addEventListener("close",()=>{if(y===null)return;B.position=B.top=B.width="";scrollTo({top:y,behavior:"instant"});y=null});
+document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(!f.src)f.src=a.href;hold();d.showModal()}));
 document.getElementById("qx").addEventListener("click",()=>d.close());
-d.addEventListener("click",e=>{if(e.target===d)d.close()})})();
-</script>
+d.addEventListener("close",()=>{if(d.classList.contains("open")){d.classList.remove("open");f.src=f.src}});
+const into=()=>{if(d.open&&document.activeElement===f)d.classList.add("open")};addEventListener("blur",()=>setTimeout(into,400));setInterval(into,1000);
+d.addEventListener("click",e=>{if(e.target===d)d.close()});
+const sc=()=>d.style.setProperty("--qs",Math.min(1,(d.clientWidth||innerWidth)/600));addEventListener("resize",sc);d.addEventListener("toggle",sc);document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click",sc))})()</script>
 {% endif %}
 <dialog id="lb" class="lb" aria-label="Photo viewer">
 <button type="button" class="lbx" id="lbx" aria-label="Close">×</button>
