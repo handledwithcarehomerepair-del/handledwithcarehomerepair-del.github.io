@@ -85,7 +85,7 @@ let at=0,off=false,seen=false;b.hidden=false;
 b.addEventListener("click",()=>{off=!off;b.textContent=off?"Play":"Pause"});
 new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(f);
 const step=()=>{const nx=im[(at+1)%im.length];nx.loading="eager";
-if(off||!seen||document.hidden||f.querySelector(".fade").matches(":hover")||!nx.complete||!nx.naturalWidth)return;
+if(off||!seen||document.hidden||document.querySelector("dialog[open]")||f.querySelector(".fade").matches(":hover")||!nx.complete||!nx.naturalWidth)return;
 im[at].classList.remove("on");nx.classList.add("on");at=(at+1)%im.length;cap.textContent=nx.dataset.cap};
 setTimeout(()=>{const t=setInterval(()=>f.isConnected?step():clearInterval(t),5400)},n*2700)})
 }</script>

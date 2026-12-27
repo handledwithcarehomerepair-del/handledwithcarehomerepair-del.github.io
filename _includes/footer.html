@@ -16,7 +16,9 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
 <button type="button" class="qx" id="qx" aria-label="Close">×</button><div class="qw"><div class="qi"><iframe id="qf" title="Estimate request form" loading="lazy"></iframe></div></div>
 </dialog>
 <script>(()=>{const d=document.getElementById("qd"),f=document.getElementById("qf");if(!d||!d.showModal)return;
-document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(!f.src)f.src=a.href;d.showModal()}));
+/* Phones and tablets go to the form's own page: inside the pop-up they could not scroll to the send button. */
+const touch=matchMedia("(max-width:760px),(pointer:coarse)");
+document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||touch.matches)return;e.preventDefault();if(!f.src)f.src=a.href;d.showModal()}));
 document.getElementById("qx").addEventListener("click",()=>d.close());
 d.addEventListener("close",()=>{if(d.classList.contains("open")){d.classList.remove("open");f.src=f.src}});
 addEventListener("blur",()=>setTimeout(()=>{if(d.open&&document.activeElement===f)d.classList.add("open")},400));
@@ -31,6 +33,10 @@ const sc=()=>d.style.setProperty("--qs",Math.min(1,(d.clientWidth||innerWidth)/6
 </dialog>
 <script>
 {
+/* While a pop-up is open the page behind it holds still, so typing in the estimate form stays quick on phones. */
+const pops=[...document.querySelectorAll("dialog")],rest=new MutationObserver(()=>document.documentElement.classList.toggle("busy",pops.some(d=>d.open)));
+pops.forEach(d=>rest.observe(d,{attributes:true,attributeFilter:["open"]}));
+const hero=document.querySelector(".hero");if(hero)new IntersectionObserver(e=>hero.classList.toggle("idle",!e[e.length-1].isIntersecting)).observe(hero);
 const slides=document.getElementById("slides");
 if(slides){
 /* A side-by-side photo with full versions opens as two photos: tap the left half for before, the right half for after. */
