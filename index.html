@@ -90,8 +90,6 @@ im[at].classList.remove("on");nx.classList.add("on");at=(at+1)%im.length;cap.tex
 setTimeout(()=>{const t=setInterval(()=>f.isConnected?step():clearInterval(t),6000)},n*3000)})
 }</script>
 
-{% include gallery.html %}
-
 {%- assign a = site.data.about %}
 <section class="band about{% if a.photo.size == 0 %} no-photo{% endif %}" id="about">
 <div class="wrap">
@@ -105,6 +103,8 @@ setTimeout(()=>{const t=setInterval(()=>f.isConnected?step():clearInterval(t),60
 </div>
 </div>
 </section>
+
+{% include slides.html %}
 
 <section class="band alt" id="who">
 <div class="wrap">

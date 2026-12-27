@@ -1,47 +1,10 @@
 photos:
-- caption: Rotted door trim replaced
-  before: ''
-  after: /assets/uploads/door-trim-rot-repair.jpg
-  video: ''
-  services:
-  - Baseboard & trim repair
-- caption: Front step tile repair
-  before: ''
-  after: /assets/uploads/front-step-tile-repair.jpg
-  video: ''
-  services:
-  - Tile repair & regrouting
-- caption: Patio doors repainted
-  before: ''
-  after: /assets/uploads/patio-door-painting.jpg
-  video: ''
-  services:
-  - Door & trim painting
-  - Exterior painting & staining
-- caption: Hidden bookshelf door
-  before: ''
-  after: /assets/uploads/hidden-bookshelf-door.jpg
-  video: ''
-  services:
-  - Hidden bookshelf doors
-  - Interior door hanging
-  - Drywall taping & mudding
-- caption: Flagstone path and front steps
-  before: ''
-  after: /assets/uploads/flagstone-path-front-steps.jpg
-  video: ''
-  services: []
-- caption: Engineered hardwood floor, in progress
-  before: ''
-  after: /assets/uploads/hardwood-floor-edited.jpg
-  video: ''
-  services:
-  - Hardwood install
 - caption: Kitchen renovation. Before and after.
   before: ''
   after: /assets/uploads/kitchen-before-after.jpg
   before_full: /assets/uploads/kitchen-before-full.jpg
   after_full: /assets/uploads/kitchen-after-full.jpg
+  before_after: true
   video: ''
   services:
   - Kitchen refresh (backsplash, cabinets, hardware and paint)
@@ -50,6 +13,7 @@ photos:
   after: /assets/uploads/bathroom-before-after.jpg
   before_full: /assets/uploads/bathroom-before-full.jpg
   after_full: /assets/uploads/bathroom-after-full.jpg
+  before_after: true
   video: ''
   services:
   - Bathroom refresh (flooring, paint, trim and accessories)
@@ -74,3 +38,45 @@ photos:
   video: ''
   services:
   - Custom sheds
+- caption: Rotted door trim replaced
+  before: ''
+  after: /assets/uploads/door-trim-rot-repair.jpg
+  before_after: true
+  video: ''
+  services:
+  - Baseboard & trim repair
+- caption: Patio doors repainted
+  before: ''
+  after: /assets/uploads/patio-door-painting.jpg
+  before_after: true
+  video: ''
+  services:
+  - Door & trim painting
+  - Exterior painting & staining
+- caption: Hidden bookshelf door
+  before: ''
+  after: /assets/uploads/hidden-bookshelf-door.jpg
+  before_after: true
+  video: ''
+  services:
+  - Hidden bookshelf doors
+  - Interior door hanging
+  - Drywall taping & mudding
+- caption: Front step tile repair
+  before: ''
+  after: /assets/uploads/front-step-tile-repair.jpg
+  before_after: true
+  video: ''
+  services:
+  - Tile repair & regrouting
+- caption: Flagstone path and front steps
+  before: ''
+  after: /assets/uploads/flagstone-path-front-steps.jpg
+  video: ''
+  services: []
+- caption: Engineered hardwood floor, in progress
+  before: ''
+  after: /assets/uploads/hardwood-floor-edited.jpg
+  video: ''
+  services:
+  - Hardwood install
