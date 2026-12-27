@@ -306,7 +306,12 @@ h2{font-size:clamp(30px,4vw,44px)}
 .shead .inline{margin:26px 0 0}
 .jobs article{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(28px,4vw,56px)}
 .jobs article:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}.jobs article:nth-child(even) .jp{order:2}
-.jobs img{display:block;width:100%;height:auto}
+.jp{margin:0}.fade{display:grid;overflow:hidden}
+.fade img{grid-area:1/1;display:block;width:100%;height:auto;aspect-ratio:1390/919;object-fit:cover;opacity:0;transition:opacity 1.6s ease-in-out}.fade img.on{opacity:1;z-index:1}
+.jp figcaption{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;margin:0}
+.jobs article:nth-child(odd) .jp figcaption{padding-left:max(5vw,16px,(100vw - 1180px)/2)}.jobs article:nth-child(even) .jp figcaption{padding-right:max(5vw,16px,(100vw - 1180px)/2)}
+.fp{background:none;border:0;color:inherit;font:500 15px/1 Oswald,sans-serif;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px;cursor:pointer}.fp[hidden]{display:none}
+@media(max-width:760px){.jobs article .jp figcaption,.jobs article:nth-child(odd) .jp figcaption,.jobs article:nth-child(even) .jp figcaption{padding-inline:max(5vw,16px)}}
 .jobs article:nth-child(odd) .jp{margin-left:calc(-1*max(0px,(100vw - 1180px)/2,5vw))}
 .jobs article:nth-child(even) .jp{margin-right:calc(-1*max(0px,(100vw - 1180px)/2,5vw))}
 .jobs h3{font:400 clamp(28px,3.4vw,40px)/1.08 Bevan,Georgia,serif;letter-spacing:0;color:var(--gold2);margin:0 0 10px}.jobs h3 a{text-decoration:none}

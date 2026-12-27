@@ -4,8 +4,13 @@ pages:
   url: /handyman/
   heading: Handyman services
   summary: Repairs, small jobs and upkeep.
-  photo: /assets/uploads/door-trim-rot-repair.jpg
-  photo_text: Rotted door trim, before and after the repair
+  home_photos:
+  - photo: /assets/uploads/door-trim-rot-repair.jpg
+    caption: Rotted door trim replaced
+  - photo: /assets/uploads/front-step-after.jpg
+    caption: Front step tile repaired
+  - photo: /assets/uploads/patio-door-painting.jpg
+    caption: Patio doors repainted
   intro: A handyman for repairs, small jobs and upkeep. Put a few on one list and have them done in a single visit.
   search_title: Handyman in London, Ontario
   search_description: Handyman in London, Ontario for drywall repairs, doors and locks, tile repair, mounting, assembly, gutters and seasonal upkeep. Send photos for an estimate.
@@ -85,8 +90,13 @@ pages:
   url: /home-improvement/
   heading: Home improvement
   summary: Full rooms, new finishes and custom builds.
-  photo: /assets/uploads/kitchen-before-after.jpg
-  photo_text: Kitchen, before and after the renovation
+  home_photos:
+  - photo: /assets/uploads/kitchen-before-after.jpg
+    caption: Kitchen renovation
+  - photo: /assets/uploads/bathroom-before-after.jpg
+    caption: Bathroom renovation
+  - photo: /assets/uploads/custom-shed-4-finished.jpg
+    caption: Custom shed
   intro: Kitchen and bathroom refreshes, new floors, full-room drywall and paint, and custom builds. We'll walk through it and plan it together.
   search_title: Home improvement in London, Ontario
   search_description: Home improvement in London, Ontario. Kitchen and bathroom refreshes, flooring, tile, drywall, painting, feature walls and custom built-ins. Send photos for an estimate.
