@@ -12,19 +12,10 @@ addEventListener("scroll",()=>{const y=scrollY;h.classList.toggle("stuck",y>4);i
 h.addEventListener("focusin",()=>h.classList.remove("hide"));
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||!mq.matches)return;const t=document.getElementById(a.getAttribute("href").slice(1));if(t)r.style.setProperty("--hh",t.getBoundingClientRect().top>0?"0px":h.offsetHeight+"px")},true)})()</script>
 
-{% if b.quote_link.size > 0 %}<dialog id="qd" class="qd" aria-label="Request an estimate">
-<button type="button" class="qx" id="qx" aria-label="Close">×</button><div class="qw"><div class="qi"><iframe id="qf" title="Estimate request form" loading="lazy"></iframe></div></div>
-</dialog>
-<script>(()=>{const d=document.getElementById("qd"),f=document.getElementById("qf");if(!d||!d.showModal)return;
-/* Phones and tablets go to the form's own page: inside the pop-up they could not scroll to the send button. */
-const touch=matchMedia("(max-width:760px),(pointer:coarse)");
-document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||touch.matches)return;e.preventDefault();if(!f.src)f.src=a.href;d.showModal()}));
-document.getElementById("qx").addEventListener("click",()=>d.close());
-d.addEventListener("close",()=>{if(d.classList.contains("open")){d.classList.remove("open");f.src=f.src}});
-addEventListener("blur",()=>setTimeout(()=>{if(d.open&&document.activeElement===f)d.classList.add("open")},400));
-d.addEventListener("click",e=>{if(e.target===d)d.close()});
-const sc=()=>d.style.setProperty("--qs",Math.min(1,(d.clientWidth||innerWidth)/600));addEventListener("resize",sc);d.addEventListener("toggle",sc);document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click",sc))})()</script>
-{% endif %}
+<script>
+/* Request an estimate opens the form's own page: a new tab on computers, the same tab on phones. (A pop-up hid the send button once photos were added.) */
+document.querySelectorAll("a[data-quote]").forEach(a=>a.addEventListener("click",()=>{if(matchMedia("(min-width:761px) and (pointer:fine)").matches){a.target="_blank";a.rel="noopener"}else a.removeAttribute("target")}));
+</script>
 <dialog id="lb" class="lb" aria-label="Photo viewer">
 <button type="button" class="lbx" id="lbx" aria-label="Close">×</button>
 <button type="button" class="lbn lbp" id="lbp" aria-label="Previous photo">‹</button>
@@ -33,7 +24,7 @@ const sc=()=>d.style.setProperty("--qs",Math.min(1,(d.clientWidth||innerWidth)/6
 </dialog>
 <script>
 {
-/* While a pop-up is open the page behind it holds still, so typing in the estimate form stays quick on phones. */
+/* While a pop-up is open the page behind it holds still, so phones stay quick. */
 const pops=[...document.querySelectorAll("dialog")],rest=new MutationObserver(()=>document.documentElement.classList.toggle("busy",pops.some(d=>d.open)));
 pops.forEach(d=>rest.observe(d,{attributes:true,attributeFilter:["open"]}));
 const hero=document.querySelector(".hero");if(hero)new IntersectionObserver(e=>hero.classList.toggle("idle",!e[e.length-1].isIntersecting)).observe(hero);
