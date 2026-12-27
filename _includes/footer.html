@@ -39,6 +39,7 @@ const pics=[...slides.querySelectorAll(":scope>figure img")].flatMap(i=>{const t
  if(i.dataset.before&&i.dataset.after)return[["Before",i.dataset.before],["After",i.dataset.after]].map(([t,s])=>({tile,src:new URL(s,location.href).href,alt:i.alt+" ("+t+" photo)",cap,tag:t}));
  return[{tile,src:tile,alt:i.alt,cap}]});
 const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc"),lbk=document.getElementById("lbk"),lbt=document.getElementById("lbt");let at=0;
+lbi.addEventListener("load",()=>{lbi.style.setProperty("--ar",lbi.naturalWidth/lbi.naturalHeight);lbi.style.setProperty("--nw",lbi.naturalWidth)});
 const paint=()=>{const p=pics[at];lbi.src=p.src;lbi.alt=p.alt;lbc.textContent=p.cap;lbt.textContent=p.tag||"";lbt.hidden=!p.tag;lbk.textContent=(at+1)+" of "+pics.length};
 const open=i=>{if(!pics.length)return;at=(i+pics.length)%pics.length;paint();if(!lb.open)lb.showModal()};
 const step=d=>{at=(at+d+pics.length)%pics.length;paint()};
