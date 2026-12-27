@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="{{ '/assets/favicon.png' | relative_url }}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if sp %}{{ sp.search_title }} | {{ b.business_name }} {{ b.business_name_script }}{% else %}{{ b.business_name }} {{ b.business_name_script }} | {{ b.top_line | split: "·" | last | strip }}{% endif %}</title>
-<meta name="description" content="{% if sp %}{{ sp.search_description }}{% else %}{{ b.tagline }} {{ b.intro }}{% endif %}">
+<title>{% if sp %}{{ sp.search_title }}{% unless sp.search_title contains "|" %} | {{ b.business_name }} {{ b.business_name_script }}{% endunless %}{% else %}{{ b.search_title }}{% endif %}</title>
+<meta name="description" content="{% if sp %}{{ sp.search_description }}{% else %}{{ b.search_description }}{% endif %}">
 <link rel="canonical" href="https://handledwithcarehomerepair-del.github.io{{ page.url }}">
 <meta name="google-site-verification" content="hxlzapzfBsFy4H-Jt-eaeOpiwSCKsRMb_8yj6WDXRRc" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
