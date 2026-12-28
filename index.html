@@ -98,11 +98,20 @@ setTimeout(()=>{const t=setInterval(()=>f.isConnected?step():clearInterval(t),54
 <h2>{{ a.heading }}</h2>
 {% for p in a.paragraphs %}<p>{{ p }}</p>
 {% endfor %}</div>
-<div class="card work"><h3>How I work</h3>
-<ul class="how">{% for h in a.how_i_work %}<li>{{ h }}</li>{% endfor %}</ul>
+<div class="card work"><span class="ticks" aria-hidden="true"></span><h3>How I work</h3>
+<ul class="how">{% for h in a.how_i_work %}<li><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="19" height="19"/><path pathLength="1" d="M6 14.5l5 5.5L23.5 3.5"/></svg>{{ h }}</li>{% endfor %}</ul>
 </div>
 </div>
 </section>
+<script>{
+/* How I work: each box gets checked once, one after another, as it scrolls into view.
+   Without this script, or for reduced motion, the boxes are simply already checked. */
+const how=document.querySelector(".how");
+if(how&&!matchMedia("(prefers-reduced-motion:reduce)").matches){let next=0;how.classList.add("todo");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+const now=performance.now(),at=Math.max(now+400,next);next=at+1300;setTimeout(()=>e.target.classList.add("done"),at-now)}),{threshold:.6});
+how.querySelectorAll("li").forEach(l=>io.observe(l))}
+}</script>
 
 {% include gallery.html dark=true %}
 
