@@ -1,7 +1,6 @@
 <footer>
 <p class="fname">{{ b.business_name }}</p>
 <p class="script">{{ b.business_name_script }}</p>
-<p class="ftag">{{ b.tagline }}</p>
 <p><a href="tel:+1{{ tel }}" aria-label="Call {{ b.phone }}">{{ ph }}</a></p>
 {% if b.instagram.size > 0 %}<p><a href="https://www.instagram.com/{{ b.instagram }}/" target="_blank" rel="noopener">Instagram</a></p>
 {% endif %}{% if b.legal_name.size > 0 %}<p class="legal">© {{ site.time | date: "%Y" }} {{ b.legal_name }}</p>{% endif %}
