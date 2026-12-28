@@ -93,11 +93,12 @@ setTimeout(()=>{const t=setInterval(()=>f.isConnected?step():clearInterval(t),54
 {%- assign a = site.data.about %}
 <section class="band about{% if a.photo.size == 0 %} no-photo{% endif %}" id="about">
 <div class="wrap">
-{% if a.photo.size > 0 %}<div class="portrait has-photo"><img src="{{ a.photo | relative_url }}" alt="{{ a.heading | remove: "Hi, " | remove: "I'm " }} on the job"></div>{% endif %}
+{% if a.photo.size > 0 %}<div class="portrait has-photo"><img src="{{ a.photo | relative_url }}" alt="Jon Evans on the job"></div>{% endif %}
 <div>
 <h2>{{ a.heading }}</h2>
 {% for p in a.paragraphs %}<p>{{ p }}</p>
-{% endfor %}</div>
+{% endfor %}{% if a.closing.size > 0 %}<p><strong>{{ a.closing }}</strong></p>
+{% endif %}</div>
 <div class="card work"><span class="ticks" aria-hidden="true"></span><h3>How I work</h3>
 <ul class="how">{% for h in a.how_i_work %}<li><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="19" height="19"/><path pathLength="1" d="M6 14.5l5 5.5L23.5 3.5"/></svg>{{ h }}</li>{% endfor %}</ul>
 </div>

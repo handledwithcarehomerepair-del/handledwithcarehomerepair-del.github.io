@@ -84,7 +84,7 @@ content:
           - { name: description, type: text }
 
   - name: about
-    label: About me
+    label: About us
     icon: user
     type: file
     path: _data/about.yml
@@ -92,6 +92,7 @@ content:
       - { name: heading, type: string }
       - { name: photo, label: Your photo, type: image, description: A photo of you on the job. Leave empty to show a placeholder. }
       - { name: paragraphs, type: text, list: true }
+      - { name: closing, label: Closing line (bold), type: string }
       - { name: how_i_work, label: How I work, type: string, list: true }
 
   - name: gallery

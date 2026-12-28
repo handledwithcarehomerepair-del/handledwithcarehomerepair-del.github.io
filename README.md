@@ -2,13 +2,13 @@
 
 ## Future website edits
 
-- Add a photo of Jon on the job to the About me section (Pages CMS > About me > Photo). The space for it comes back on its own once a photo is added.
+- Add a photo of Jon on the job to the About us section (Pages CMS > About us > Photo). The space for it comes back on its own once a photo is added.
 
 ## Changing text and photos (no code)
 
 1. Go to https://app.pagescms.org and sign in with GitHub.
 2. Open this repository.
-3. Pick a section on the left: Business info & contact, Services, About me, Gallery, Reviews, Credentials, FAQ.
+3. Pick a section on the left: Business info & contact, Services, About us, Gallery, Reviews, Credentials, FAQ.
 4. Change what you need, upload photos, and click **Save**.
 5. The live site updates on its own in a minute or two.
 
