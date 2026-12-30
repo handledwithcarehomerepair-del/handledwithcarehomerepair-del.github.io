@@ -38,6 +38,31 @@ photos:
   video: ''
   services:
   - Custom sheds
+- caption: Concrete ledge repaired and painted
+  before: ''
+  after: /assets/uploads/concrete-ledge-before-after.jpg
+  before_full: /assets/uploads/concrete-ledge-before-full.jpg
+  after_full: /assets/uploads/concrete-ledge-after-full.jpg
+  before_after: true
+  video: ''
+  services:
+  - Concrete repair
+- caption: Basement window
+  before: ''
+  after: /assets/uploads/basement-window-1-outside.jpg
+  album:
+  - photo: /assets/uploads/basement-window-1-outside.jpg
+    caption: Finished, outside
+  - photo: /assets/uploads/basement-window-1-inside.jpg
+    caption: Finished, inside
+  video: ''
+  services: []
+- caption: Second basement window
+  before: ''
+  after: /assets/uploads/basement-window-2-during-finished.jpg
+  before_after: true
+  video: ''
+  services: []
 - caption: Rotted door trim replaced
   before: ''
   after: /assets/uploads/door-trim-rot-repair.jpg
