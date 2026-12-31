@@ -5,11 +5,11 @@ pages:
   heading: Handyman services
   summary: Repairs, small jobs and upkeep.
   home_photos:
-  - photo: /assets/uploads/door-trim-rot-repair.jpg
+  - photo: /assets/uploads/door-trim-rot-repair.webp
     caption: Rotted door trim replaced
   - photo: /assets/uploads/front-step-after.jpg
     caption: Front step tile repaired
-  - photo: /assets/uploads/patio-door-painting.jpg
+  - photo: /assets/uploads/patio-door-painting.webp
     caption: Patio doors repainted
   intro: A handyman for repairs, small jobs and upkeep. Put a few on one list and have them done in a single visit.
   search_title: 'Handyman Services: Repairs, Doors, Drywall | London, Ontario'
@@ -91,9 +91,9 @@ pages:
   heading: Home improvement
   summary: Full rooms, new finishes and custom builds.
   home_photos:
-  - photo: /assets/uploads/kitchen-before-after.jpg
+  - photo: /assets/uploads/kitchen-before-after.webp
     caption: Kitchen renovation
-  - photo: /assets/uploads/bathroom-before-after.jpg
+  - photo: /assets/uploads/bathroom-before-after.webp
     caption: Bathroom renovation
   - photo: /assets/uploads/custom-shed-4-finished.jpg
     caption: Custom shed

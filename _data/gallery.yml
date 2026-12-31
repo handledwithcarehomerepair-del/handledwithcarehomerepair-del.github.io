@@ -1,7 +1,7 @@
 photos:
 - caption: Kitchen renovation. Before and after.
   before: ''
-  after: /assets/uploads/kitchen-before-after.jpg
+  after: /assets/uploads/kitchen-before-after.webp
   before_full: /assets/uploads/kitchen-before-full.jpg
   after_full: /assets/uploads/kitchen-after-full.jpg
   before_after: true
@@ -10,7 +10,7 @@ photos:
   - Kitchen refresh (backsplash, cabinets, hardware and paint)
 - caption: Bathroom renovation. Before and after.
   before: ''
-  after: /assets/uploads/bathroom-before-after.jpg
+  after: /assets/uploads/bathroom-before-after.webp
   before_full: /assets/uploads/bathroom-before-full.jpg
   after_full: /assets/uploads/bathroom-after-full.jpg
   before_after: true
@@ -40,7 +40,7 @@ photos:
   - Custom sheds
 - caption: Concrete ledge repaired and painted
   before: ''
-  after: /assets/uploads/concrete-ledge-before-after.jpg
+  after: /assets/uploads/concrete-ledge-before-after.webp
   before_full: /assets/uploads/concrete-ledge-before-full.jpg
   after_full: /assets/uploads/concrete-ledge-after-full.jpg
   before_after: true
@@ -59,20 +59,20 @@ photos:
   services: []
 - caption: Second basement window
   before: ''
-  after: /assets/uploads/basement-window-2-during-finished.jpg
+  after: /assets/uploads/basement-window-2-during-finished.webp
   before_after: true
   video: ''
   services: []
 - caption: Rotted door trim replaced
   before: ''
-  after: /assets/uploads/door-trim-rot-repair.jpg
+  after: /assets/uploads/door-trim-rot-repair.webp
   before_after: true
   video: ''
   services:
   - Baseboard & trim repair
 - caption: Patio doors repainted
   before: ''
-  after: /assets/uploads/patio-door-painting.jpg
+  after: /assets/uploads/patio-door-painting.webp
   before_after: true
   video: ''
   services:
@@ -80,7 +80,7 @@ photos:
   - Exterior painting & staining
 - caption: Hidden bookshelf door
   before: ''
-  after: /assets/uploads/hidden-bookshelf-door.jpg
+  after: /assets/uploads/hidden-bookshelf-door.webp
   before_after: true
   video: /assets/uploads/hidden-bookshelf-door-video.mp4
   video_poster: /assets/uploads/hidden-bookshelf-door-video.jpg
@@ -90,7 +90,7 @@ photos:
   - Drywall taping & mudding
 - caption: Front step tile repair
   before: ''
-  after: /assets/uploads/front-step-tile-repair.jpg
+  after: /assets/uploads/front-step-tile-repair.webp
   before_after: true
   video: ''
   services:
