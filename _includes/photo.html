@@ -2,7 +2,7 @@
 {%- capture sv %}{% for x in p.services %}{{ x | slugify }} {% endfor %}{% endcapture %}
 {%- if p.after.size > 0 %}{% assign one = p.after %}{% else %}{% assign one = p.before %}{% endif %}
 {%- assign held = p.album | where: "photo", one %}
-{%- if p.video.size > 0 %}{% include slide.html video=p.video cap=p.caption %}{% endif %}
+{%- if p.video.size > 0 %}{% include slide.html video=p.video poster=p.video_poster cap=p.caption %}{% endif %}
 {%- if p.before.size > 0 and p.after.size > 0 %}{% capture c %}{{ p.caption }}. Before.{% endcapture %}{% include slide.html src=p.before cap=c %}{% capture c %}{{ p.caption }}. After.{% endcapture %}{% include slide.html src=p.after cap=c %}
 {%- elsif one.size > 0 %}{% unless held.size > 0 %}{% include slide.html src=one cap=p.caption full=true %}{% endunless %}{% endif %}
 {%- for x in p.album %}{% capture c %}{{ p.caption }}. {{ x.caption }}{% endcapture %}{% include slide.html src=x.photo cap=c %}{% endfor -%}

@@ -82,7 +82,8 @@ photos:
   before: ''
   after: /assets/uploads/hidden-bookshelf-door.jpg
   before_after: true
-  video: ''
+  video: /assets/uploads/hidden-bookshelf-door-video.mp4
+  video_poster: /assets/uploads/hidden-bookshelf-door-video.jpg
   services:
   - Hidden bookshelf doors
   - Interior door hanging
